@@ -67,6 +67,7 @@ import { uiStore, useUi } from '@/store/ui';
 import { useLang } from '@/i18n';
 import { LangToggle } from './ui/LangToggle';
 import { openDeepLink } from './deeplink';
+import { initCloud } from './cloud';
 import { startPlaybackLoop } from './playback';
 import { Timeline } from './timeline/Timeline';
 import { DockColumn } from './DockColumn';
@@ -670,6 +671,7 @@ export function App() {
           if (settingsStore.get().showWelcome) uiStore.patch({ welcomeOpen: true });
         }
       });
+    initCloud(window.location.search);
     const warn = (e: BeforeUnloadEvent) => {
       if (docStore.dirty) e.preventDefault();
     };
