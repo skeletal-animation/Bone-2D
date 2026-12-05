@@ -1937,11 +1937,23 @@ button.crumb:hover {
   color: var(--kind-physics);
 }
 
-/* interface language switch (EN / RU) */
-.seg.lang button {
-  padding: 0 9px;
+/* interface language switch: a dropdown, so the list can grow */
+select.lang {
+  height: var(--h-button);
+  padding: 0 18px 0 8px;
   font-size: var(--fs-sm);
   letter-spacing: 0.02em;
+  color: var(--text);
+  background: var(--sunken);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+select.lang:hover {
+  border-color: var(--accent-line);
+}
+select.lang option {
+  background: var(--panel-2);
 }
 
 /* ---------------------------------------------------------------- updates and feedback windows */

@@ -1,8 +1,16 @@
 import { LANGS, setLang, useLang } from '@/i18n';
-import { Segmented } from './Segmented';
+import type { Lang } from '@/i18n';
 
-/** The language switch (EN / RU / 中文): in the top bar and in the welcome window, so the first screen can already be read in the right language. */
+/** The language switch (EN / RU / 中文): a dropdown in the top bar and in the welcome window, so the first screen can already be read in the right language. */
 export function LangToggle() {
   const lang = useLang();
-  return <Segmented className="lang" label="Language" value={lang} onChange={setLang} options={LANGS} />;
+  return (
+    <select className="lang" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+      {LANGS.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
 }
