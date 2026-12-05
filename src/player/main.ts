@@ -257,6 +257,20 @@ async function main() {
   const mine = $('mine');
   const boneRow = $('bonerow');
   const comments: ReviewComment[] = [];
+  // cloud review: embedded in a review page, comments go to the parent (which stores them) instead of a file
+  const cloud = new URLSearchParams(location.search).has('cloud') && window.parent !== window;
+  const putToParent = cloud
+    ? (msg: Record<string, unknown>) => window.parent.postMessage({ channel: 'bone2d', ...msg }, '*')
+    : null;
+  if (putToParent) {
+    window.addEventListener('message', (e) => {
+      if (e.source !== window.parent) return;
+      const m = e.data as { channel?: unknown; type?: unknown; comments?: unknown } | null;
+      if (!m || typeof m !== 'object' || m.channel !== 'bone2d' || m.type !== 'comments' || !Array.isArray(m.comments)) return;
+      for (const c of m.comments as ReviewComment[]) comments.push(c);
+      listMine();
+    });
+  }
   const setPicked = (name: string | null) => {
     picked = name;
     boneRow.hidden = !name;
@@ -347,12 +361,17 @@ async function main() {
     setPicked(null);
     what.value = '';
     listMine();
+    putToParent?.({ type: 'comment', review: serializeReview(payload.title, comments) });
     what.focus();
   };
   dlg.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeDialog();
   });
   send.onclick = () => {
+    if (putToParent) {
+      putToParent({ type: 'comment', review: serializeReview(payload.title, comments) });
+      return;
+    }
     const blob = new Blob([serializeReview(payload.title, comments)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -396,6 +415,7 @@ async function main() {
     canvas,
   };
   document.body.dataset.ready = '1';
+  putToParent?.({ type: 'ready-player' });
 }
 
 main().catch((e: unknown) => {
