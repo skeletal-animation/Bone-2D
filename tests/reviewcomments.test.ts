@@ -30,6 +30,16 @@ describe('serialize and parse', () => {
     ]);
   });
 
+  it('round-trips the resolved flag', () => {
+    const c = [
+      { ...makeComment('a1', 'walk', 0.5, 'arm', 'Mia', undefined, 1000), resolved: true },
+      makeComment('a2', 'walk', 1.1, 'foot', '', undefined, 2000),
+    ];
+    const back = parseReview(serializeReview('Hero', c))!;
+    expect(back.comments[0].resolved).toBe(true);
+    expect(back.comments[1].resolved).toBeUndefined();
+  });
+
   it('is not a review file unless it says so', () => {
     for (const t of [
       '',
@@ -106,6 +116,14 @@ describe('applyReview', () => {
     expect(m).toMatchObject({ time: 0.2, text: 'first', author: 'Mia', bone: 'armUpper', review: true, resolved: false, name: 'Mia' });
     const times = a.markers!.map((x) => x.time);
     expect(times).toEqual([...times].sort((x, y) => x - y));
+  });
+
+  it('puts a resolved comment on the timeline as a resolved marker', () => {
+    const doc = buildFixture().project.skeleton;
+    const a = anim(doc);
+    applyReview(doc, [{ ...makeComment('rz', 'walk', 0.4, 'dealt with', 'Mia'), resolved: true }]);
+    const m = a.markers!.find((x) => x.id === markerIdOf({ id: 'rz' }))!;
+    expect(m.resolved).toBe(true);
   });
 
   it('skips a comment about an animation that is not there and keeps a time inside the animation', () => {

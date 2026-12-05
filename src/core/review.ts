@@ -31,6 +31,8 @@ export interface ReviewComment {
   bone?: string;
   /** When it was written (milliseconds since 1970), for sorting. */
   at: number;
+  /** When the owner already marked it dealt with (optional; only true is ever written). */
+  resolved?: boolean;
 }
 
 interface ReviewFile {
@@ -130,6 +132,7 @@ export function parseReview(text: string): ParsedReview | null {
     };
     const bone = clip(c.bone, MAX_NAME);
     if (bone) comment.bone = bone;
+    if (c.resolved === true) comment.resolved = true;
     out.push(comment);
   }
   return { title: clip((data as { title?: unknown }).title, MAX_NAME), comments: out, dropped };
@@ -175,7 +178,7 @@ export function applyReview(doc: SkeletonDoc, comments: ReviewComment[]): Review
         text: c.text,
         review: true,
         author: c.author,
-        resolved: false,
+        resolved: c.resolved === true,
       };
       if (c.bone) m.bone = c.bone;
       list.push(m);
