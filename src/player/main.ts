@@ -265,10 +265,14 @@ async function main() {
   if (putToParent) {
     window.addEventListener('message', (e) => {
       if (e.source !== window.parent) return;
-      const m = e.data as { channel?: unknown; type?: unknown; comments?: unknown } | null;
-      if (!m || typeof m !== 'object' || m.channel !== 'bone2d' || m.type !== 'comments' || !Array.isArray(m.comments)) return;
-      for (const c of m.comments as ReviewComment[]) comments.push(c);
-      listMine();
+      const m = e.data as { channel?: unknown; type?: unknown; comments?: unknown; animation?: unknown; time?: unknown } | null;
+      if (!m || typeof m !== 'object' || m.channel !== 'bone2d') return;
+      if (m.type === 'comments' && Array.isArray(m.comments)) {
+        for (const c of m.comments as ReviewComment[]) comments.push(c);
+        listMine();
+      } else if (m.type === 'seek' && typeof m.animation === 'string' && typeof m.time === 'number') {
+        seekTo(m.animation, m.time);
+      }
     });
   }
   const setPicked = (name: string | null) => {
@@ -316,22 +320,23 @@ async function main() {
     else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
     return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
   };
+  const seekTo = (animation: string, t: number) => {
+    const a = doc.animations.find((x) => x.name === animation);
+    if (a && a !== anim) {
+      animSel.value = a.id;
+      choose(a);
+    }
+    playing = false;
+    time = t;
+    pose(time, 0, true);
+    showTime();
+  };
   const listMine = () => {
     mine.textContent = '';
     for (const c of comments) {
       const li = document.createElement('li');
       li.textContent = `${c.animation} ${c.time.toFixed(2)} s${c.bone ? ` [${c.bone}]` : ''}: ${c.text}`;
-      li.onclick = () => {
-        const a = doc.animations.find((x) => x.name === c.animation);
-        if (a && a !== anim) {
-          animSel.value = a.id;
-          choose(a);
-        }
-        playing = false;
-        time = c.time;
-        pose(time, 0, true);
-        showTime();
-      };
+      li.onclick = () => seekTo(c.animation, c.time);
       mine.appendChild(li);
     }
     send.hidden = comments.length === 0;
