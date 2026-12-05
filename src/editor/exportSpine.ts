@@ -8,6 +8,7 @@ import { findAliases, makeRegion, scaledSize, skinAtlasGroups, usedImages } from
 import type { AtlasFilter, AtlasPage, PackInput } from '@/core/export/atlas';
 import { mixesToText } from '@/core/export/mixes';
 import { createZip } from '@/core/export/zip';
+import { wechatGuideEntry } from '@/core/export/wechat';
 import { safeZipPath } from '@/core/export/packageProject';
 import { withBaseSkin } from '@/core/export/spineEditor';
 import { activeIndex, skeletonList } from '@/core/skeletons';
@@ -55,6 +56,8 @@ export interface ExportOptions {
   skeletonIndex?: number;
   /** Skins as the Spine editor takes them (see `withBaseSkin`). */
   editorSkins?: boolean;
+  /** Add the Chinese WeChat mini game setup guide (README.wechat.md) to the zip. */
+  wechat?: boolean;
   /** Animations left out of the export (an animation a slider uses always stays). */
   excludeAnimations?: string[];
   baseName?: string;
@@ -270,6 +273,13 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
       `Exported from Bone 2D.\n\n${skeletonFile.padEnd(base.length + 5)}  Spine 4.3 skeleton data (${binary ? 'binary' : 'JSON'})\n${atlasFiles.length > 1 ? `${atlasFiles.join(', ')}  texture atlases, one for the default skin and one for each other skin (load the default one and the one of the skin you show; ${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})` : `${base}.atlas         texture atlas (${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})`}\n${base}-preview.html  open in a browser: plays the animations with the official Spine 4.3 web player (needs internet for the player script)\n${opts.nonessential ? 'images/  the pictures one by one: after Import Data in the Spine editor, set the path of the Images node to this folder\n' : ''}${mixText ? `${base}.mixes.json  crossfade times between animations (defaultMix and setMix of AnimationStateData)\n` : ''}\nLoad with the official Spine 4.3 runtimes (spine-ts, Unity, Godot, ...).\n`,
     ),
   });
+  if (opts.wechat)
+    files.push(
+      wechatGuideEntry(
+        base,
+        files.map((f) => f.name),
+      ),
+    );
   const zip = createZip(files);
   return {
     zip,
@@ -294,7 +304,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
     let folder = (d.name || 'skeleton').replace(/[^\w-]+/g, '_') || 'skeleton';
     while (used.has(folder)) folder += '_';
     used.add(folder);
-    const r = await buildSpineExport({ ...opts, skeletonIndex: i, baseName: folder, includePreview: opts.includePreview });
+    const r = await buildSpineExport({ ...opts, skeletonIndex: i, baseName: folder, includePreview: opts.includePreview, wechat: false });
     json ??= r.json;
     pages += r.pages;
     r.missing.forEach((m) => missing.add(m));
@@ -306,6 +316,14 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
       `Exported from Bone 2D: ${list.length} skeletons, one folder each. Every folder holds Spine 4.3 skeleton data, its texture atlas and a preview page.\n`,
     ),
   });
+  if (opts.wechat)
+    entries.push(
+      wechatGuideEntry(
+        'skeleton',
+        entries.map((e) => e.name),
+        `本压缩包包含 ${list.length} 个骨架，每个骨架一个文件夹。下面的接入说明以文件夹里的文件为准（文件名与骨架同名）。`,
+      ),
+    );
   return {
     zip: createZip(entries),
     files: entries.map((e) => ({ name: e.name, size: e.data.length })),

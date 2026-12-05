@@ -32,6 +32,7 @@ import { migrateProject } from '@/core/model';
 import type { Project } from '@/core/model';
 import { countKeys } from '@/core/stats';
 import { mixesToText } from '@/core/export/mixes';
+import { wechatGuide } from '@/core/export/wechat';
 import { skeletonList } from '@/core/skeletons';
 import { repairProject } from '@/core/validate';
 import { decodePng, encodePng, resizePixels } from './png';
@@ -61,6 +62,7 @@ const HELP = `Bone 2D command line
       --square                pages as wide as they are tall
       --multiple-of-4         page sizes divisible by four (with --no-pot)
       --alias                 identical pictures take one place in the atlas
+      --wechat               like --alias, and also write README.wechat.md (Chinese WeChat mini game setup guide)
       --pma                   premultiplied alpha pages (the atlas says pma:true)
       --filter linear|nearest how the engine should smooth the atlas (default linear)
   unpack <atlas> [outDir]     cut the pictures out of an atlas and its pages (PNG pages only), trimmed borders restored
@@ -188,6 +190,14 @@ function exportCommand(p: Parsed, io: Io): number {
       code = Math.max(code, r);
     }
   }
+  if (p.flags.has('wechat')) {
+    const intro =
+      chosen.length > 1 ? `本文件夹包含 ${chosen.length} 个骨架，每个骨架一组文件。下面的接入说明以每个骨架自己的文件名为准。` : '';
+    const base =
+      chosen.length === 1 ? (chosen[0].name || basename(input, extname(input))).replace(/[^\w-]+/g, '_') || 'skeleton' : 'skeleton';
+    writeFileSync(join(outDir, 'README.wechat.md'), wechatGuide(base, intro));
+    io.out('README.wechat.md  Chinese WeChat mini game setup guide\n');
+  }
   if (p.flags.has('atlas')) return code;
   let written = 0;
   if (!p.flags.has('no-images')) {
@@ -242,7 +252,7 @@ function atlasStep(p: Parsed, file: ProjectFile, doc: Project['skeleton'], base:
     io.err('export: no pictures to pack\n');
     return 1;
   }
-  if (p.flags.has('alias')) {
+  if (p.flags.has('alias') || p.flags.has('wechat')) {
     const aliases = findAliases(
       inputs.map((i) => ({
         name: i.name,

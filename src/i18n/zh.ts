@@ -1944,6 +1944,9 @@ export const ZH: Record<string, string> = {
   'Power-of-two pages': '2 的幂页面',
   'Atlas page sizes are powers of two': '图集页尺寸为 2 的幂',
   'Preview page': '预览页面',
+  'WeChat mini game': '微信小游戏',
+  'Recommended atlas settings for WeChat mini games (2048 px page, power of two, aliasing, padding 2) and a Chinese README.wechat.md with the platform limits and the setup guide':
+    '针对微信小游戏推荐的图集设置（2048 px 页面、2 的幂、相同图片合并、内边距 2），并附带中文 README.wechat.md：平台限制与接入指南',
   'A page that plays the export with the official Spine player': '用官方 Spine 播放器播放导出结果的页面',
   'Animations to export': '要导出的动画',
   'Welcome screen': '欢迎界面',

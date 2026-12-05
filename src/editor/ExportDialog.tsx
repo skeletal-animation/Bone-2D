@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, FileCode, Gamepad2, FolderOpen, Package, Save } from 'lucide-react';
 import { exportSettingsFromText, exportSettingsToText, loadExportSettings, rememberExportSettings } from '@/core/export/settings';
 import type { ExportSettings } from '@/core/export/settings';
+import { WECHAT_PRESET } from '@/core/export/wechat';
 import { useProject } from '@/store/doc';
 import { noteExport } from '@/store/learn';
 import { downloadBlob } from '@/store/project';
@@ -48,6 +49,7 @@ export function ExportDialog() {
   } = settings;
   const change = (patch: Partial<ExportSettings>) => setSettings((s) => ({ ...s, ...patch }));
   const [excluded, setExcluded] = useState<string[]>([]);
+  const [wechat, setWechat] = useState(false);
   const [tab, setTab] = useState<'data' | 'animation'>('data');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ExportResult | null>(null);
@@ -84,6 +86,7 @@ export function ExportDialog() {
       includeMixes: mixes,
       excludeAnimations: excluded,
       skeletonIndex: picked,
+      wechat,
     })
       .then((r) => alive && setResult(r))
       .catch((e: Error) => alive && (setError(e.message), setResult(null)))
@@ -116,6 +119,7 @@ export function ExportDialog() {
     tab,
     all,
     picked,
+    wechat,
   ]);
 
   /** One HTML file with the skeleton, the pictures and a player in it: opens offline, for sending to a client. */
@@ -343,6 +347,15 @@ export function ExportDialog() {
               on={includePreview}
               onChange={(v) => change({ includePreview: v })}
               title="A page that plays the export with the official Spine player"
+            />
+            <label>WeChat mini game</label>
+            <Toggle
+              on={wechat}
+              onChange={(v) => {
+                setWechat(v);
+                if (v) change(WECHAT_PRESET);
+              }}
+              title="Recommended atlas settings for WeChat mini games (2048 px page, power of two, aliasing, padding 2) and a Chinese README.wechat.md with the platform limits and the setup guide"
             />
           </div>
           {doc.animations.length > 0 && (

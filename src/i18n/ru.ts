@@ -2038,6 +2038,9 @@ export const RU: Record<string, string> = {
   'Power-of-two pages': 'Страницы атласа степени двойки',
   'Atlas page sizes are powers of two': 'Размеры страниц атласа — степени двойки',
   'Preview page': 'Страница предпросмотра',
+  'WeChat mini game': 'Мини-игра WeChat',
+  'Recommended atlas settings for WeChat mini games (2048 px page, power of two, aliasing, padding 2) and a Chinese README.wechat.md with the platform limits and the setup guide':
+    'Рекомендуемые настройки атласа для мини-игр WeChat (страница 2048 px, степень двойки, алиасинг, отступ 2) и китайский README.wechat.md с ограничениями платформы и инструкцией по подключению',
   'A page that plays the export with the official Spine player': 'Страница, которая играет экспорт официальным плеером Spine',
   'Animations to export': 'Анимации для экспорта',
   'Welcome screen': 'Экран приветствия',
