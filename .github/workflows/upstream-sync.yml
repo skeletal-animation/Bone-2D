@@ -1,0 +1,45 @@
+# Keeps this fork's `main` in sync with upstream (iamgatz/Bone-2D).
+# Runs weekly (Monday 03:00 UTC) and on manual dispatch ("Run workflow").
+#
+# How it works:
+# - If the fork is behind upstream, it opens a PR titled "chore: sync with upstream main".
+# - Merge the PR to sync. Pages deployment (pages.yml) and CI run after merge.
+# - If upstream force-pushed or histories diverge, the PR is left open with conflicts
+#   so a human can decide; nothing is force-pushed automatically.
+#
+# Note: PRs created with the default GITHUB_TOKEN do not trigger `on: pull_request`
+# workflows (GitHub limitation). CI still runs on the merge push. If you want CI on
+# the sync PR itself, replace GITHUB_TOKEN with a PAT with `workflow` scope.
+name: Sync with upstream
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync fork with upstream
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_branch: main
+          upstream_repo_url: https://github.com/iamgatz/Bone-2D.git
+          target_sync_branch: main
+          target_repo_url: https://github.com/skeletal-animation/Bone-2D.git
+          pr_title: 'chore: sync with upstream main'
+          pr_message: |
+            Automated weekly sync with upstream.
+            - [ ] Review the upstream changes before merging.
+          # GITHUB_TOKEN is a pull-triggered token; it cannot trigger the fork's own
+          # CI on the created PR, so review the merge commit's CI run instead.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
