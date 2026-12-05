@@ -4,12 +4,15 @@
  * the parent page owns authentication and storage, the editor only opens and hands back project files.
  *
  * Protocol (channel "bone2d"):
- *   editor -> parent  { type: "ready" }                                        the editor is up and listens
+ *   editor -> parent  { type: "ready", lang }                                  the editor is up and listens
  *   parent -> editor  { type: "load", project: "<project file text>" }         open this project
  *   editor -> parent  { type: "loaded" | "error", ... }                        how the load went
  *   parent -> editor  { type: "save-request" }                                 hand the project back
  *   editor -> parent  { type: "save", project: "<project file text>" }         the answer to save-request
+ *   editor -> parent  { type: "lang", lang }                                   the user switched the language in the editor
+ *   parent -> editor  { type: "lang", lang }                                   the user switched it in the host page
  */
+import { getLang, setLang, subscribeLang } from '@/i18n';
 import { loadProjectText, serializeProject } from '@/store/project';
 
 const CHANNEL = 'bone2d';
@@ -18,6 +21,7 @@ interface CloudMessage {
   channel?: unknown;
   type?: unknown;
   project?: unknown;
+  lang?: unknown;
   message?: unknown;
 }
 
@@ -26,8 +30,10 @@ export function initCloud(search: string) {
   const params = new URLSearchParams(search);
   if (!params.has('cloud') || window.parent === window) return;
   const send = (msg: Record<string, unknown>) => window.parent.postMessage({ channel: CHANNEL, ...msg }, '*');
-  send({ type: 'ready' });
+  send({ type: 'ready', lang: getLang() });
+  const stopLang = subscribeLang(() => send({ type: 'lang', lang: getLang() }));
   window.addEventListener('message', (e) => {
+    if (e.source !== window.parent) return; // only the page that embeds us may talk to us
     const msg = e.data as CloudMessage | null;
     if (!msg || typeof msg !== 'object' || msg.channel !== CHANNEL) return;
     if (msg.type === 'load' && typeof msg.project === 'string') {
@@ -38,6 +44,9 @@ export function initCloud(search: string) {
       serializeProject()
         .then((project) => send({ type: 'save', project }))
         .catch((err: Error) => send({ type: 'error', message: err.message }));
+    } else if (msg.type === 'lang' && (msg.lang === 'en' || msg.lang === 'ru' || msg.lang === 'zh')) {
+      setLang(msg.lang);
     }
   });
+  return stopLang;
 }

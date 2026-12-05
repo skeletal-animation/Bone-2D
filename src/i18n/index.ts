@@ -81,6 +81,11 @@ function subscribe(l: () => void) {
   return () => void state.listeners.delete(l);
 }
 
+/** Runs the callback when the interface language changes (the embedder follows the editor's language switch). */
+export function subscribeLang(l: () => void): () => void {
+  return subscribe(l);
+}
+
 /** Re-renders the component when the language changes. */
 export function useLang(): Lang {
   return useSyncExternalStore(subscribe, getLang, getLang);
