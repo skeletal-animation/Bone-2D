@@ -11,9 +11,12 @@
  *   editor -> parent  { type: "save", project: "<project file text>" }         the answer to save-request
  *   editor -> parent  { type: "lang", lang }                                   the user switched the language in the editor
  *   parent -> editor  { type: "lang", lang }                                   the user switched it in the host page
+ *   parent -> editor  { type: "comments", comments }                           review comments from the project's shares: imported onto the timelines
  */
 import { getLang, setLang, subscribeLang } from '@/i18n';
 import { loadProjectText, serializeProject } from '@/store/project';
+import { importReviewComments } from '@/store/reviewActions';
+import type { ReviewComment } from '@/core/review';
 
 const CHANNEL = 'bone2d';
 
@@ -23,6 +26,7 @@ interface CloudMessage {
   project?: unknown;
   lang?: unknown;
   message?: unknown;
+  comments?: unknown;
 }
 
 /** Registers the cloud protocol. Does nothing unless the page is embedded and asked for it. */
@@ -46,6 +50,8 @@ export function initCloud(search: string) {
         .catch((err: Error) => send({ type: 'error', message: err.message }));
     } else if (msg.type === 'lang' && (msg.lang === 'en' || msg.lang === 'ru' || msg.lang === 'zh')) {
       setLang(msg.lang);
+    } else if (msg.type === 'comments' && Array.isArray(msg.comments)) {
+      importReviewComments(msg.comments as ReviewComment[]);
     }
   });
   return stopLang;

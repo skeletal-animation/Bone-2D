@@ -1,6 +1,6 @@
 /** Review comments in the editor: import the file a reviewer sent back (see core/review.ts); the comments become markers on the timelines. */
-import { applyReview, parseReview } from '@/core/review';
-import type { ReviewResult } from '@/core/review';
+import { applyReview, parseReview, serializeReview } from '@/core/review';
+import type { ReviewComment, ReviewResult } from '@/core/review';
 import { docStore } from './doc';
 import { toast } from './ui';
 
@@ -23,6 +23,11 @@ export function importReviewText(text: string): ReviewResult | null {
   if (!r.added && !r.updated) toast('No comment fits an animation of this skeleton', 'info');
   else toast(`Review: ${r.added} new, ${r.updated} updated, ${r.skipped + parsed.dropped} left out`, 'ok');
   return r;
+}
+
+/** Applies comments that arrived over the cloud protocol (the shell collects them from the project's shares). */
+export function importReviewComments(comments: ReviewComment[]): ReviewResult | null {
+  return importReviewText(serializeReview(docStore.get().skeleton.name, comments));
 }
 
 /** Asks for a review file and imports it. */
