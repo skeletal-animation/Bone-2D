@@ -35,36 +35,35 @@ const words = (alternatives: string) => new RegExp(`(?:^| )(?:${alternatives})(?
 
 /** The first pattern that matches names the part, so the specific ones stand before the general ones. */
 const PATTERNS: [Part, RegExp, RegExp?][] = [
-  ['keep', words('background|bg|shadows?|фон|тень'), /背景|影/],
-  ['upperArm', words('upper ?arms?|arms? upper|biceps?|плечо'), /上臂|大臂/],
-  ['forearm', words('fore ?arms?|lower ?arms?|arms? lower|предплеч[а-я]*'), /前臂|小臂/],
-  ['thigh', words('thighs?|upper ?legs?|legs? upper|бедро|бедра'), /大腿/],
-  ['shin', words('shins?|calf|calves|lower ?legs?|legs? lower|голен[а-я]*'), /小腿/],
+  ['keep', words('background|bg|shadows?'), /背景|影/],
+  ['upperArm', words('upper ?arms?|arms? upper|biceps?'), /上臂|大臂/],
+  ['forearm', words('fore ?arms?|lower ?arms?|arms? lower'), /前臂|小臂/],
+  ['thigh', words('thighs?|upper ?legs?|legs? upper'), /大腿/],
+  ['shin', words('shins?|calf|calves|lower ?legs?|legs? lower'), /小腿/],
   [
     'face',
     words(
       'eyes?|eyelids?|eyelashes|eyebrows?|brows?|pupils?|iris|mouth|lips?|nose|ears?|hair|hairs|ponytails?|pigtails?|bangs|fringe|' +
-        'hats?|helmet|face|teeth|tooth|tongue|beard|m(?:o)?ustache|глаза?|зрач[а-я]*|веки?|бров[а-я]*|рот|губ[а-я]*|нос|носик|ухо|уши|' +
-        'волос[а-я]*|челка|шляпа|шапка|шлем|лицо|зубы?|язык|борода|усы',
+        'hats?|helmet|face|teeth|tooth|tongue|beard|m(?:o)?ustache',
     ),
     /眼|睫|瞳|眉|嘴|唇|鼻|耳|发|髮|帽|脸|臉|牙|舌|胡/,
   ],
-  ['arm', words('arms?|рука|руки|руку'), /手臂|胳膊|臂/],
-  ['hand', words('hands?|palms?|fists?|fingers?|thumbs?|кисть|кисти|ладон[а-я]*|пал[ье]ц[а-я]*'), /手/],
-  ['foot', words('foot|feet|shoes?|boots?|toes?|ступн[а-я]*|стопа|стопы|ботин[а-я]*|сапог[а-я]*|туфл[а-я]*'), /脚|腳|足|鞋|靴/],
-  ['leg', words('legs?|нога|ноги|ногу'), /腿/],
-  ['neck', words('neck|шея|шею'), /脖|颈|頸/],
-  ['head', words('head|skull|голова|голову|головы'), /头|頭/],
-  ['hips', words('hips?|pelvis|waist|таз'), /胯|臀|腰|髋/],
-  ['torso', words('torso|body|chest|trunk|spine|abdomen|тело|туловище|торс|корпус|грудь'), /身|躯|軀|胸/],
-  ['tail', words('tails?|хвост[а-я]*'), /尾/],
+  ['arm', words('arms?'), /手臂|胳膊|臂/],
+  ['hand', words('hands?|palms?|fists?|fingers?|thumbs?'), /手/],
+  ['foot', words('foot|feet|shoes?|boots?|toes?'), /脚|腳|足|鞋|靴/],
+  ['leg', words('legs?'), /腿/],
+  ['neck', words('neck'), /脖|颈|頸/],
+  ['head', words('head|skull'), /头|頭/],
+  ['hips', words('hips?|pelvis|waist'), /胯|臀|腰|髋/],
+  ['torso', words('torso|body|chest|trunk|spine|abdomen'), /身|躯|軀|胸/],
+  ['tail', words('tails?'), /尾/],
 ];
 
 const SIDES: [Side, RegExp, RegExp?][] = [
-  ['l', words('left|l|лев[а-я]*|л'), /左/],
-  ['r', words('right|r|прав[а-я]*|п'), /右/],
-  ['front', words('front|near|передн[а-я]*|ближн[а-я]*'), /前(?!臂)/],
-  ['back', words('back|rear|far|задн[а-я]*|дальн[а-я]*'), /后|後/],
+  ['l', words('left|l'), /左/],
+  ['r', words('right|r'), /右/],
+  ['front', words('front|near'), /前(?!臂)/],
+  ['back', words('back|rear|far'), /后|後/],
 ];
 
 const SIDED: ReadonlySet<Part> = new Set(['upperArm', 'forearm', 'hand', 'arm', 'thigh', 'shin', 'foot', 'leg', 'tail']);
@@ -72,10 +71,9 @@ const SIDED: ReadonlySet<Part> = new Set(['upperArm', 'forearm', 'hand', 'arm', 
 /** A layer name as words: "ArmUpper_L-2" → "arm upper l". */
 const asWords = (s: string) =>
   s
-    .replace(/([a-zа-яё])([A-ZА-ЯЁ])/g, '$1 $2')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
     .toLowerCase()
-    .replace(/ё/g, 'е')
-    .replace(/[^a-zа-я㐀-鿿]+/g, ' ')
+    .replace(/[^a-z㐀-鿿]+/g, ' ')
     .trim();
 
 /** The part and the side a layer name speaks of. The name itself counts first, then the groups it sits in. */
@@ -90,13 +88,10 @@ export function guessPart(name: string): { part: Part; side: Side } {
 }
 
 /** How a piece of the head turns: hair swings from its top, ears and hats stand on their bottom, the rest turns about its middle. */
-const HANGING: [RegExp, RegExp] = [
-  words('hair|hairs|ponytails?|pigtails?|bangs|fringe|beard|волос[а-я]*|челка|коса|косы|хвостики?|борода'),
-  /发|髮|胡|辫/,
-];
-const STANDING: [RegExp, RegExp] = [words('ears?|hats?|helmet|horns?|ухо|уши|шляпа|шапка|шлем|рога?'), /耳(?!环)|帽|角/];
+const HANGING: [RegExp, RegExp] = [words('hair|hairs|ponytails?|pigtails?|bangs|fringe|beard'), /发|髮|胡|辫/];
+const STANDING: [RegExp, RegExp] = [words('ears?|hats?|helmet|horns?'), /耳(?!环)|帽|角/];
 /** The picture of the face itself, which is the head and gets no bone of its own. */
-const FACE_BASE = /^(?:face|лицо|脸|臉|面部)$/;
+const FACE_BASE = /^(?:face|脸|臉|面部)$/;
 
 export interface RigLayer {
   id: Id;

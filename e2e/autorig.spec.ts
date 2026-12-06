@@ -204,22 +204,22 @@ test('a layered character gets its skeleton from the dialog, and one Undo takes 
   expect(errors).toEqual([]);
 });
 
-test('the dialog is opened again from the command palette, in Russian', async ({ page }) => {
-  await openEmpty(page, 'ru');
+test('the dialog is opened again from the command palette, in Chinese', async ({ page }) => {
+  await openEmpty(page, 'zh');
   await page.locator('input[accept="image/*,.psd,.ora"]').setInputFiles(figure());
-  const dialog = page.getByRole('dialog', { name: 'Авториг' });
+  const dialog = page.getByRole('dialog', { name: '自动绑定' });
   await expect(dialog).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   expect((await rig(page)).bones).toEqual(['root']);
   await page.keyboard.press('Control+k');
-  await page.keyboard.type('авториг');
+  await page.keyboard.type('自动绑定');
   await page.keyboard.press('Enter');
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('combobox', { name: 'torso: часть' })).toHaveValue('torso');
-  await dialog.getByRole('combobox', { name: 'mystery: часть' }).selectOption('face');
-  await expect(dialog.getByRole('switch', { name: 'Кости лица' })).toBeChecked();
-  await page.screenshot({ path: 'test-results/autorig-ru.png' });
+  await expect(dialog.getByRole('combobox', { name: 'torso：部位' })).toHaveValue('torso');
+  await dialog.getByRole('combobox', { name: 'mystery：部位' }).selectOption('face');
+  await expect(dialog.getByRole('switch', { name: '面部骨骼' })).toBeChecked();
+  await page.screenshot({ path: 'test-results/autorig-zh.png' });
 });
 
 /** A head with a closed mouth, an open one switched off, and a sketch switched off. */

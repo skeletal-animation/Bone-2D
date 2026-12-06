@@ -10,24 +10,23 @@ import { buildFixture } from './fixture';
 describe('the words of the page', () => {
   it('every text exists in every language and none is empty', () => {
     const en = Object.keys(PLAYER_TEXTS.en).sort();
-    for (const lang of ['ru', 'zh'] as const) expect(Object.keys(PLAYER_TEXTS[lang]).sort()).toEqual(en);
-    for (const lang of ['en', 'ru', 'zh'] as const)
+    for (const lang of ['zh'] as const) expect(Object.keys(PLAYER_TEXTS[lang]).sort()).toEqual(en);
+    for (const lang of ['en', 'zh'] as const)
       for (const key of en as PlayerKey[]) expect(PLAYER_TEXTS[lang][key].trim().length, `${lang}.${key}`).toBeGreaterThan(0);
   });
 
   it('a translated text is not the English one', () => {
     const keys = Object.keys(PLAYER_TEXTS.en) as PlayerKey[];
-    for (const lang of ['ru', 'zh'] as const) expect(keys.filter((k) => PLAYER_TEXTS.en[k] === PLAYER_TEXTS[lang][k])).toEqual([]);
+    for (const lang of ['zh'] as const) expect(keys.filter((k) => PLAYER_TEXTS.en[k] === PLAYER_TEXTS[lang][k])).toEqual([]);
   });
 
   it('the places to fill have the same names in every language', () => {
     const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
     for (const key of Object.keys(PLAYER_TEXTS.en) as PlayerKey[])
-      for (const lang of ['ru', 'zh'] as const) expect(slots(PLAYER_TEXTS[lang][key]), key).toBe(slots(PLAYER_TEXTS.en[key]));
+      for (const lang of ['zh'] as const) expect(slots(PLAYER_TEXTS[lang][key]), key).toBe(slots(PLAYER_TEXTS.en[key]));
   });
 
-  it('follows the language of the browser: Russian, Chinese, and English for the rest', () => {
-    for (const l of ['ru', 'ru-RU', 'RU', 'ru_RU', ' ru-UA ']) expect(playerLang(l), l).toBe('ru');
+  it('follows the language of the browser: Chinese, and English for the rest', () => {
     for (const l of ['zh', 'zh-CN', 'ZH_cn', 'zh-TW', 'zh-Hans-SG']) expect(playerLang(l), l).toBe('zh');
     for (const l of ['en', 'en-US', 'de', 'uk', 'rus', 'ruby', 'zha', '', null, undefined])
       expect(playerLang(l as never), String(l)).toBe('en');
@@ -35,15 +34,12 @@ describe('the words of the page', () => {
 
   it('fills the places and leaves a place nobody filled as it is', () => {
     expect(playerText('en', 'send', { n: 3 })).toBe('Send comments (3)');
-    expect(playerText('ru', 'send', { n: 3 })).toBe('Отправить комментарии (3)');
     expect(playerText('zh', 'send', { n: 3 })).toBe('发送评论（3）');
     expect(playerText('en', 'bone', { name: 'arm' })).toBe('Bone: arm');
     expect(playerText('en', 'bone')).toBe('Bone: {name}');
   });
 
   it('the page script carries the translated words, and the shell has the places the script fills', () => {
-    expect(playerScript).toContain('Отправить комментарии');
-    expect(playerScript).toContain('Щёлкните кость');
     // the bundler may write the characters as escapes
     expect(playerScript.replace(/\\u([0-9a-fA-F]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)))).toContain('发送评论');
     const html = playerPageHtml({ title: 'Hero', skeleton: buildFixture().project.skeleton, images: {}, smooth: true }, 'x');

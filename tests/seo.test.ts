@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-const SITE = 'https://iamgatz.github.io/Bone-2D/';
+const SITE = 'https://editor.bone2d.cloud/';
 const html = readFileSync('index.html', 'utf8');
 const meta = (key: string): string | undefined => new RegExp(`<meta\\s+(?:name|property)="${key}"\\s+content="([^"]*)"`).exec(html)?.[1];
 

@@ -15,8 +15,6 @@ describe('the state a layer name speaks of', () => {
     ['eye_l half', 'eye l', true],
     ['hand-r fist', 'hand r', true],
     ['mouth', 'mouth', false],
-    ['рот открытый', 'рот', true],
-    ['Глаз_л закрыт', 'глаз л', true],
     ['嘴张开', '嘴', true],
     ['左眼闭', '左眼', true],
     ['sword 2', 'sword 2', false],

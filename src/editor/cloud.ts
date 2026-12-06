@@ -48,7 +48,7 @@ export function initCloud(search: string) {
       serializeProject()
         .then((project) => send({ type: 'save', project }))
         .catch((err: Error) => send({ type: 'error', message: err.message }));
-    } else if (msg.type === 'lang' && (msg.lang === 'en' || msg.lang === 'ru' || msg.lang === 'zh')) {
+    } else if (msg.type === 'lang' && (msg.lang === 'en' || msg.lang === 'zh')) {
       setLang(msg.lang);
     } else if (msg.type === 'comments' && Array.isArray(msg.comments)) {
       importReviewComments(msg.comments as ReviewComment[]);

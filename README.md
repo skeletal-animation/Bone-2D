@@ -1,6 +1,6 @@
 # Bone 2D
 
-**English** · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 <p align="center"><img src="docs/media/kit-walk.gif" alt="The demo fox Kit walking: IK legs, a physics tail, ears and scarf" width="280"></p>
 
@@ -9,8 +9,8 @@
 **A free 2D skeletal animation editor that runs in your browser.** Open a link, rig, animate, export. Nothing to install, and your files never leave your machine.
 An open-source (MIT) Spine alternative. It writes the **Spine 4.3** format (`.json` or binary `.skel`, `.atlas`, `.png`), and the result is checked against the official `spine-core` runtime.
 
-**[Open the editor →](https://iamgatz.github.io/Bone-2D/)** The demo rig "Kit" is one click away.
-Direct links: [`?demo`](https://iamgatz.github.io/Bone-2D/?demo) opens the fox, [`?demo=wave`](https://iamgatz.github.io/Bone-2D/?demo=wave) opens it playing the `wave` animation (also `walk`, `jump`, `idle`). The interface is in English, Russian and Simplified Chinese.
+**[Open the editor →](https://editor.bone2d.cloud/)** The demo rig "Kit" is one click away.
+Direct links: [`?demo`](https://editor.bone2d.cloud/?demo) opens the fox, [`?demo=wave`](https://editor.bone2d.cloud/?demo=wave) opens it playing the `wave` animation (also `walk`, `jump`, `idle`). The interface is in English and Simplified Chinese.
 The first time you open the demo, a two-minute interactive lesson ("Bring the fox to life") leads you through the main loop; Help brings it back, and the Learn menu holds seven lessons in all (rigging, meshes, IK, curves, skins and events, export).
 
 ## Features
@@ -23,7 +23,7 @@ The first time you open the demo, a two-minute interactive lesson ("Bring the fo
 - **Safe to experiment:** 300 undo steps, checkpoints to compare with and take parts from, automatic backups.
 - **No account, no server:** also usable from the command line (`npm run cli`).
 
-Press `Ctrl+K` in the editor for the command palette. What Spine has and Bone 2D has, row by row: [docs/SPINE_PARITY.md](docs/SPINE_PARITY.md) (in Russian).
+Press `Ctrl+K` in the editor for the command palette. What Spine has and Bone 2D has, row by row: [docs/SPINE_PARITY.md](docs/SPINE_PARITY.md).
 
 ## Run it locally
 

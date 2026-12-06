@@ -49,7 +49,7 @@ import { TOOLS, hotkeyOf } from './tools';
 import { viewportApi } from './viewport/Viewport';
 
 /** A lesson is named in the palette with its title in the current language. */
-const LESSON_PREFIX: Record<Lang, string> = { en: 'Lesson: ', ru: 'Урок: ', zh: '课程：' };
+const LESSON_PREFIX: Record<Lang, string> = { en: 'Lesson: ', zh: '课程：' };
 
 export interface Command {
   id: string;

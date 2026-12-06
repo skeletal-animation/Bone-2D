@@ -1,6 +1,6 @@
 # Bone 2D
 
-[English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · **日本語**
+[English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
 <p align="center"><img src="docs/media/kit-walk.gif" alt="歩くデモ用のキツネ Kit：IK の脚、物理演算のしっぽ、耳とスカーフ" width="280"></p>
 
@@ -9,8 +9,8 @@
 **ブラウザで動く無料の 2D スケルタルアニメーションエディターです。** リンクを開いて、リグを組み、アニメーションを付けて、エクスポートするだけです。インストールは不要で、ファイルがあなたのマシンの外に出ることはありません。
 オープンソース（MIT）の Spine 代替ツールです。**Spine 4.3** 形式（`.json` またはバイナリの `.skel`、`.atlas`、`.png`）で書き出し、その結果は公式の `spine-core` ランタイムで検証されています。
 
-**[エディターを開く →](https://iamgatz.github.io/Bone-2D/)** デモ用のリグ「Kit」はワンクリックで開けます。
-直接リンク：[`?demo`](https://iamgatz.github.io/Bone-2D/?demo) でキツネを開き、[`?demo=wave`](https://iamgatz.github.io/Bone-2D/?demo=wave) で `wave` アニメーションを再生した状態で開きます（`walk`、`jump`、`idle` もあります）。インターフェースは英語、ロシア語、簡体字中国語に対応しています。
+**[エディターを開く →](https://editor.bone2d.cloud/)** デモ用のリグ「Kit」はワンクリックで開けます。
+直接リンク：[`?demo`](https://editor.bone2d.cloud/?demo) でキツネを開き、[`?demo=wave`](https://editor.bone2d.cloud/?demo=wave) で `wave` アニメーションを再生した状態で開きます（`walk`、`jump`、`idle` もあります）。インターフェースは英語、ロシア語、簡体字中国語に対応しています。
 初めてデモを開くと、2分間のインタラクティブなレッスン（"Bring the fox to life"）が基本的な作業の流れを案内します。Help からいつでも呼び出せ、Learn メニューには全部で7つのレッスン（リギング、メッシュ、IK、カーブ、スキンとイベント、エクスポート）が用意されています。
 
 ## 機能
@@ -23,7 +23,7 @@
 - **安心して試せる：** 300 ステップの元に戻す、比較したり一部を取り込んだりできるチェックポイント、自動バックアップ。
 - **アカウントもサーバーも不要：** コマンドラインからも使えます（`npm run cli`）。
 
-エディターで `Ctrl+K` を押すとコマンドパレットが開きます。Spine にある機能と Bone 2D にある機能の項目ごとの比較：[docs/SPINE_PARITY.md](docs/SPINE_PARITY.md)（ロシア語）。
+エディターで `Ctrl+K` を押すとコマンドパレットが開きます。Spine にある機能と Bone 2D にある機能の項目ごとの比較：[docs/SPINE_PARITY.md](docs/SPINE_PARITY.md)。
 
 ## ローカルで実行する
 

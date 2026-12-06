@@ -136,7 +136,7 @@ export function sheetBuilder(width: number, height: number, origin: [number, num
             ),
             animations: Object.fromEntries(clips.filter((c) => c.frames.every((n) => pageOf.get(n) === i)).map((c) => [c.name, c.frames])),
             meta: {
-              app: 'https://iamgatz.github.io/Bone-2D/',
+              app: 'https://editor.bone2d.cloud/',
               image: `${file(i)}.png`,
               format: 'RGBA8888',
               size: { w: page.width, h: page.height },

@@ -55,6 +55,6 @@ const state = new spine.AnimationState(new spine.AnimationStateData(skeletonData
 
 ## 6. 相关链接
 
-- Bone 2D 在线编辑器：<https://iamgatz.github.io/Bone-2D/>
+- Bone 2D 在线编辑器：<https://editor.bone2d.cloud/>
 - Spine 官方运行时：<https://github.com/esotericsoftware/spine-runtimes>
 - 微信小游戏官方文档（包大小/分包）：<https://developers.weixin.qq.com/minigame/dev/guide/>

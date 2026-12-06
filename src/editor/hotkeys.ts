@@ -107,7 +107,7 @@ const CODE_CHARS: Record<string, string> = {
 };
 
 /**
- * The key a shortcut means. With a Russian (or any non-Latin) layout `e.key` is "я" where Ctrl+Z is pressed, and every shortcut would be dead:
+ * The key a shortcut means. With a non-Latin layout `e.key` is a letter of that script where Ctrl+Z is pressed, and every shortcut would be dead:
  * a letter or a punctuation mark that is not ASCII is read from the position of the key (`e.code`: KeyZ, BracketLeft…) instead.
  */
 export function latinKey(e: { key: string; code?: string }): string {

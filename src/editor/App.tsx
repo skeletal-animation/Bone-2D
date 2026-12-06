@@ -658,19 +658,25 @@ export function App() {
   useLang(); // the whole tree re-renders when the language changes: strings are translated while rendering
 
   useEffect(() => {
+    const cloudMode = new URLSearchParams(window.location.search).has('cloud');
     const stopPlayback = startPlaybackLoop();
-    const stopAutosave = startAutosave();
+    // cloud embedding: the parent shell owns the document and its storage. Autosave and
+    // deep-link/autosave restore are local-file features and must stay off, otherwise a
+    // brand-new cloud project would resurrect the last locally edited file.
+    const stopAutosave = cloudMode ? undefined : startAutosave();
     const stopLayout = startLayoutPersist();
     const stopSanitize = docStore.subscribe(sanitizeSelection); // undo / redo can remove what is selected
     const stopSelHistory = startSelectionHistory();
-    void openDeepLink(window.location.search)
-      .then((opened) => opened || restoreAutosave())
-      .then((ok) => {
-        if (!ok) {
-          setTimeout(() => viewportApi.frame(), 60);
-          if (settingsStore.get().showWelcome) uiStore.patch({ welcomeOpen: true });
-        }
-      });
+    if (!cloudMode) {
+      void openDeepLink(window.location.search)
+        .then((opened) => opened || restoreAutosave())
+        .then((ok) => {
+          if (!ok) {
+            setTimeout(() => viewportApi.frame(), 60);
+            if (settingsStore.get().showWelcome) uiStore.patch({ welcomeOpen: true });
+          }
+        });
+    }
     initCloud(window.location.search);
     const warn = (e: BeforeUnloadEvent) => {
       if (docStore.dirty) e.preventDefault();
@@ -783,7 +789,7 @@ export function App() {
     window.addEventListener('keydown', onKey);
     return () => {
       stopPlayback();
-      stopAutosave();
+      stopAutosave?.();
       stopLayout();
       void stopSanitize();
       stopSelHistory();

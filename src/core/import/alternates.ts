@@ -18,18 +18,16 @@ interface Placed {
 const STATE = new RegExp(
   '^(?:open|opened|close|closed|shut|half|blink|wink|smile|smiling|laugh|grin|frown|pout|happy|sad|angry|mad|surprised|shock|shocked|' +
     'scared|cry|crying|talk|talking|wide|narrow|neutral|normal|default|idle|alt|fist|grip|point|pointing|relaxed|flat|aa|ee|ih|oh|ou|' +
-    'a|e|i|o|u|открыт[а-я]*|закрыт[а-я]*|полуоткрыт[а-я]*|прикрыт[а-я]*|улыб[а-я]*|груст[а-я]*|злой|злая|злые|злость|удивл[а-я]*|' +
-    'обычн[а-я]*|кулак|морг[а-я]*|зажмур[а-я]*)$',
+    'a|e|i|o|u)$',
 );
 const HAN_STATE = /张开|睁开|闭合|半开|微笑|默认|普通|正常|张|睁|开|闭|合|半|笑|怒|哀|悲|惊|哭|拳/g;
 
 /** What a layer name speaks of without the state it shows, and whether it spoke of a state. */
 export function stateOf(name: string): { base: string; state: boolean } {
   const words = name
-    .replace(/([a-zа-яё])([A-ZА-ЯЁ])/g, '$1 $2')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
     .toLowerCase()
-    .replace(/ё/g, 'е')
-    .replace(/[^a-zа-я0-9㐀-鿿]+/g, ' ')
+    .replace(/[^a-z0-9㐀-鿿]+/g, ' ')
     .replace(/([^0-9 ])(?=[0-9])/g, '$1 ')
     .trim()
     .split(' ');

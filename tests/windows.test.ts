@@ -96,7 +96,7 @@ describe('history and the command palette', () => {
     expect(filterCommands(all, 'dup', id).map((c) => c.title)).toEqual(['Duplicate bones']);
     expect(filterCommands(all, 'view onion', id).map((c) => c.title)).toEqual(['Onion skin']);
     expect(filterCommands(all, '', id)).toBe(all);
-    const ru = (s: string) => ({ 'Onion skin': 'Призраки кадров', View: 'Вид' })[s] ?? s;
-    expect(filterCommands(all, 'призр', ru).map((c) => c.title)).toEqual(['Onion skin']);
+    const translated = (s: string) => ({ 'Onion skin': 'Onion skin (tr)', View: 'View (tr)' })[s] ?? s;
+    expect(filterCommands(all, 'skin (tr)', translated).map((c) => c.title)).toEqual(['Onion skin']);
   });
 });

@@ -59,7 +59,6 @@ const state = (over: Partial<LessonState> = {}): LessonState => ({
 });
 
 const TARGETS = ['tree', 'viewport', 'inspector', 'mode', 'play', 'export', 'images', 'toolIk', 'timeline', 'graph'];
-const russian = (s: string) => /[а-яё]/i.test(s);
 const chinese = (s: string) => /[\u4e00-\u9fff]/.test(s);
 
 describe('lesson data', () => {
@@ -70,10 +69,8 @@ describe('lesson data', () => {
       ids.add(lesson.id);
       for (const t of [lesson.title, lesson.intro, lesson.outro]) {
         expect(t.en.trim().length).toBeGreaterThan(3);
-        expect(russian(t.ru), `Russian text: ${t.ru}`).toBe(true);
-        expect(russian(t.en), `English text: ${t.en}`).toBe(false);
         expect(chinese(t.zh), `Chinese text: ${t.zh}`).toBe(true);
-        expect(chinese(t.en) || russian(t.zh), `languages mixed: ${t.en}`).toBe(false);
+        expect(chinese(t.en), `languages mixed: ${t.en}`).toBe(false);
       }
       const stepIds = new Set<string>();
       for (const step of lesson.steps) {
@@ -82,10 +79,8 @@ describe('lesson data', () => {
         expect(TARGETS).toContain(step.target);
         for (const t of [step.title, step.text]) {
           expect(t.en.trim().length).toBeGreaterThan(3);
-          expect(russian(t.ru), `Russian text: ${t.ru}`).toBe(true);
-          expect(russian(t.en), `English text: ${t.en}`).toBe(false);
           expect(chinese(t.zh), `Chinese text: ${t.zh}`).toBe(true);
-          expect(chinese(t.en) || russian(t.zh), `languages mixed: ${t.en}`).toBe(false);
+          expect(chinese(t.en), `languages mixed: ${t.en}`).toBe(false);
         }
       }
     }

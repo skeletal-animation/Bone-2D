@@ -1,39 +1,47 @@
 /**
- * Interface language (English / Русский / 中文).
+ * Interface language (English / 中文).
  *
  * The strings in the components stay English. `tr()` translates a string when it is displayed: the custom JSX runtime
  * (`jsx-runtime.ts`, selected by `jsxImportSource` in vite.config.ts and tsconfig.json) runs every string child and the text props
  * (`title`, `label`, `placeholder`, ...) through it, so components need no `t()` calls. Strings built in code (toasts, undo labels)
  * are translated the same way when they are rendered.
  *
- * To translate something new, add it to `ru.ts` and `zh.ts` (`{}` in a key matches any text and `{#}` a number; the matched parts are
- * translated too). `tests/i18n.test.ts` fails when a static UI string in the sources has no text in one of the languages.
+ * To translate something new, add it to `zh.ts` (`{}` in a key matches any text and `{#}` a number; the matched parts are
+ * translated too). `tests/i18n.test.ts` fails when a static UI string in the sources has no Chinese text.
  */
 import { useSyncExternalStore } from 'react';
-import { RU } from './ru';
 import { ZH } from './zh';
 
-export type Lang = 'en' | 'ru' | 'zh';
+export type Lang = 'en' | 'zh';
 
 /** The languages with the names the switches show. */
 export const LANGS: { value: Lang; label: string }[] = [
   { value: 'en', label: 'EN' },
-  { value: 'ru', label: 'RU' },
   { value: 'zh', label: '中文' },
 ];
 
 const STORAGE_KEY = 'bone2d.lang';
 const TITLE: Record<Lang, string> = {
   en: 'Bone 2D — free 2D skeletal animation editor, a Spine alternative',
-  ru: 'Bone 2D — бесплатный редактор 2D-скелетной анимации, аналог Spine',
   zh: 'Bone 2D — 免费的 2D 骨骼动画编辑器，Spine 替代工具',
 };
 /** What `<html lang>` says: the browser picks the glyphs of a Chinese text by it. */
-const HTML_LANG: Record<Lang, string> = { en: 'en', ru: 'ru', zh: 'zh-CN' };
+const HTML_LANG: Record<Lang, string> = { en: 'en', zh: 'zh-CN' };
 
 const isLang = (v: unknown): v is Lang => LANGS.some((l) => l.value === v);
 
+/**
+ * `?lang=en|zh` in the address: a host page that embeds the editor (the cloud demo) picks the interface
+ * language this way, since a cross-origin frame cannot read the host's choice and the host cannot write ours.
+ */
+export function langFromSearch(search: string): Lang | null {
+  const v = new URLSearchParams(search).get('lang');
+  return isLang(v) ? v : null;
+}
+
 function detect(): Lang {
+  const fromUrl = typeof location === 'undefined' ? null : langFromSearch(location.search);
+  if (fromUrl) return fromUrl;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLang(saved)) return saved;
@@ -42,7 +50,7 @@ function detect(): Lang {
   }
   const browser = typeof navigator !== 'undefined' ? navigator.language : '';
   // every Chinese browser gets the Simplified text: closer to a reader of the Traditional script than English is
-  return /^ru\b/i.test(browser) ? 'ru' : /^zh\b/i.test(browser) ? 'zh' : 'en';
+  return /^zh\b/i.test(browser) ? 'zh' : 'en';
 }
 
 interface State {
@@ -134,7 +142,6 @@ function compile(table: Record<string, string>, comma: string): Dictionary {
 }
 
 const tables: Record<Exclude<Lang, 'en'>, () => Dictionary> = {
-  ru: () => compile(RU, ', '),
   zh: () => compile(ZH, '，'),
 };
 const compiled: Partial<Record<Lang, Dictionary>> = {};

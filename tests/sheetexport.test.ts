@@ -113,11 +113,11 @@ describe('sprite sheet export', () => {
 
   it('keeps animation names apart and safe for files', () => {
     const b = sheetBuilder(W, H, [0, 0]);
-    for (const name of ['run/fast', 'run fast', 'бег', '']) {
+    for (const name of ['run/fast', 'run fast', '跑步', '']) {
       b.animation(name, 1);
       b.add(frame(1, 1, 3, 3));
     }
-    expect(Object.keys((JSON.parse(b.build('x').data[0]) as Data).animations)).toEqual(['run_fast', 'run_fast_2', 'бег', 'animation']);
+    expect(Object.keys((JSON.parse(b.build('x').data[0]) as Data).animations)).toEqual(['run_fast', 'run_fast_2', '跑步', 'animation']);
   });
 
   it('says which frame does not fit', () => {

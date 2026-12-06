@@ -7,7 +7,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 /**
  * plugin-react pre-bundles `${jsxImportSource}/jsx-runtime` like an npm package. Ours is a source module (src/i18n), and a pre-bundled
- * copy would keep an old dictionary until the dependency cache is cleared: take it out of the optimizer, so edits to ru.ts show up.
+ * copy would keep an old dictionary until the dependency cache is cleared: take it out of the optimizer, so edits to zh.ts show up.
  */
 const ownJsxRuntime: Plugin = {
   name: 'bone2d:own-jsx-runtime',
@@ -61,7 +61,10 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: true,
     rollupOptions: {
-      input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), player: fileURLToPath(new URL('./player.html', import.meta.url)) },
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        player: fileURLToPath(new URL('./player.html', import.meta.url)),
+      },
     },
   },
 });

@@ -789,7 +789,7 @@ body.moving-panel * {
 }
 .group-title {
   display: flex;
-  flex-wrap: wrap; /* a narrow panel or a long Russian label: the action buttons drop to a second line instead of spilling out */
+  flex-wrap: wrap; /* a narrow panel or a long translated label: the action buttons drop to a second line instead of spilling out */
   align-items: center;
   min-height: 28px;
   font-weight: var(--fw-heading);
@@ -1016,7 +1016,7 @@ body.moving-panel * {
     grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
   }
 }
-/* a button with a long label (often a Russian one) wraps onto a second line in a panel instead of sticking out of it */
+/* a button with a long label (often a translated one) wraps onto a second line in a panel instead of sticking out of it */
 .panel-body .btn,
 .float-body .btn {
   max-width: 100%;

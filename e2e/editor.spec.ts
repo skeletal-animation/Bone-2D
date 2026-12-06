@@ -21,7 +21,7 @@ test('the demo rig loads and the hierarchy lists its bones', async ({ page }) =>
   await expect.poll(() => page.locator('.row .label').count()).toBeGreaterThan(5);
 });
 
-test('Ctrl+Z undoes an edit on a Russian keyboard layout too', async ({ page }) => {
+test('Ctrl+Z undoes an edit on a non-Latin keyboard layout too', async ({ page }) => {
   await openDemo(page);
   const fps = () => page.evaluate(async (url) => ((await import(url)) as DocModule).docStore.get().skeleton.fps, DOC);
   const before = await fps();
@@ -32,8 +32,8 @@ test('Ctrl+Z undoes an edit on a Russian keyboard layout too', async ({ page }) 
     });
   }, DOC);
   expect(await fps()).toBe(12);
-  // the key that is Z on a Latin layout types "я" on a Russian one
-  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'я', code: 'KeyZ', ctrlKey: true, bubbles: true })));
+  // the key that is Z on a Latin layout types another script's letter on a Greek one
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ζ', code: 'KeyZ', ctrlKey: true, bubbles: true })));
   await expect.poll(fps).toBe(before);
 });
 
@@ -53,7 +53,7 @@ test('the icon of every icon button sits in the middle of the button', async ({ 
   expect(off).toBeLessThan(0.75);
 });
 
-for (const locale of ['en-US', 'ru-RU', 'zh-CN']) {
+for (const locale of ['en-US', 'zh-CN']) {
   // 1251 and 1381 are the narrowest windows that show one more part of the top bar
   for (const width of [1100, 1251, 1381, 1440, 1920]) {
     test.describe(`${locale} at ${width}px`, () => {
@@ -72,7 +72,7 @@ for (const locale of ['en-US', 'ru-RU', 'zh-CN']) {
 // the panels dragged to their smallest: no panel may grow a sideways scrollbar, whatever is selected and in every language
 type ActionsModule = typeof import('../src/store/actions');
 const ACTIONS = '/src/store/actions.ts';
-for (const locale of ['en-US', 'ru-RU', 'zh-CN']) {
+for (const locale of ['en-US', 'zh-CN']) {
   test.describe(`panels at their minimum width (${locale})`, () => {
     test.use({ locale });
     test('no panel scrolls sideways for any bone or slot, in Setup and in Animate', async ({ page }) => {
@@ -187,10 +187,10 @@ test('the welcome window has the language switch', async ({ page }) => {
   await page.goto('/');
   const lang = page.locator('.overlay .lang');
   await expect(lang).toBeVisible();
-  await lang.getByRole('radio', { name: 'RU' }).click();
-  await expect(page.locator('.overlay .dialog')).toContainText('Добро пожаловать');
-  await lang.getByRole('radio', { name: 'EN' }).click();
-  await expect(page.locator('.overlay .dialog')).toContainText('Welcome');
+  await lang.selectOption('zh');
+  await expect(page.locator('.overlay .dialog')).toContainText('欢迎使用 Bone 2D');
+  await lang.selectOption('en');
+  await expect(page.locator('.overlay .dialog')).toContainText('Welcome to Bone 2D');
 });
 
 test('the Export window groups its settings', async ({ page }) => {

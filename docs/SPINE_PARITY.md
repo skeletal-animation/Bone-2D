@@ -1,159 +1,159 @@
-# Spine и Bone 2D: функция за функцией
+# Spine and Bone 2D: feature by feature
 
-Список функций Spine взят из его документации (esotericsoftware.com/spine-user-guide и страницы видов, прочитаны 2026-11-19), а не по памяти. Наша колонка сверена с кодом.
-Метки: ✅ есть · 🟡 есть частично · ❌ нет · ⛔ не делаем (причина в строке). Пробелы из этой таблицы закрыты в версиях 0.53, 0.54 и 0.55 (см. «Остаётся» внизу).
+The list of Spine features comes from its documentation (esotericsoftware.com/spine-user-guide and the view pages, read 2026-11-19), not from memory. Our column is checked against the code.
+Marks: ✅ present · 🟡 partly · ❌ absent · ⛔ not planned (the reason is in the row). The gaps from this table were closed in versions 0.53, 0.54 and 0.55 (see "What remains" at the bottom).
 
-Сравниваются редактор и данные. Рантаймов для игровых движков у нас нет: экспорт загружается официальными рантаймами Spine.
+The editor and the data are compared. We ship no runtimes for game engines: the export is loaded by the official Spine runtimes.
 
-## Риггинг
+## Rigging
 
-| Функция Spine | У нас | Заметка |
+| Spine feature | Here | Note |
 |---|---|---|
-| Кости: создание, иерархия, режимы наследования | ✅ | |
-| Длина кости инструментом, Alt двигает детей | ✅ | |
-| Цвет кости, имя кости всегда на экране | ✅ | «Имя на экране» в инспекторе кости, только в редакторе |
-| Компенсация (дети / картинки остаются на месте при правке кости в Setup) | ✅ | два переключателя в Transform кости; картинка не повторяет неравномерный масштаб (у неё нет shear), деформации анимаций не пересчитываются |
-| Оси Local / Parent / World | ✅ | |
-| Числовой ввод со знаками (+, −, ×, ÷) в полях | ✅ | также `+=`, `*=`, скобки и `v` (текущее значение) |
-| Привязка к пикселям (Pixel snap) | ✅ | «Привязка к целым пикселям» в меню View; сетка при включённой привязке главнее |
-| Copy / Paste трансформаций кости, вершин | ✅ | поза, ключи, веса |
-| Деление кости (Split: nested, Fibonacci) | ✅ | |
-| Раздельные X и Y (Separate X and Y) | ✅ | |
-| Скрытие костей, Ctrl+H | ✅ | |
-| Слоты: порядок, цвет, тёмный цвет, режимы смешивания | ✅ | |
-| Раздельные цвет и альфа (rgb + alpha ключи) | ✅ | в редакторе ключ цвета один (rgba); в экспорте настройка «Раздельные ключи цвета» пишет `alpha` или `rgb`, если меняется только эта часть (JSON и binary, сверено с официальным рантаймом); импорт читает `rgb` и `alpha` вместе с кривыми |
-| Папки слотов, папки анимаций, папки событий | ✅ | |
-| Skeletons: несколько, порядок, Export on/off, Reference scale | ✅ | |
-| Hide skeleton (глазок) | ⛔ | в окне показывается один скелет, остальные не рисуются, прятать нечего |
+| Bones: create, hierarchy, inherit modes | ✅ | |
+| Bone length with a tool, Alt moves the children | ✅ | |
+| Bone colour, bone name always on screen | ✅ | "Name on screen" in the bone inspector, editor only |
+| Compensation (children / pictures stay in place when a bone is edited in Setup) | ✅ | two switches in the bone's Transform; a picture does not follow a non-uniform scale (it has no shear), and animation deforms are not recomputed |
+| Local / Parent / World axes | ✅ | |
+| Numeric input with signs (+, −, ×, ÷) in fields | ✅ | also `+=`, `*=`, brackets and `v` (the current value) |
+| Pixel snap | ✅ | "Snap to whole pixels" in the View menu; the grid wins while snapping is on |
+| Copy / Paste of bone and vertex transforms | ✅ | pose, keys, weights |
+| Split a bone (nested, Fibonacci) | ✅ | |
+| Separate X and Y | ✅ | |
+| Hide bones, Ctrl+H | ✅ | |
+| Slots: order, colour, dark colour, blend modes | ✅ | |
+| Separate colour and alpha (rgb + alpha keys) | ✅ | in the editor a colour key is one (rgba); on export the "Separate colour keys" setting writes `alpha` or `rgb` when only that part changes (JSON and binary, checked against the official runtime); import reads `rgb` and `alpha` together with their curves |
+| Slot folders, animation folders, event folders | ✅ | |
+| Skeletons: several, order, Export on/off, Reference scale | ✅ | |
+| Hide skeleton (the eye) | ⛔ | one skeleton is shown in the window, the others are not drawn, so there is nothing to hide |
 
-## Прикрепления
+## Attachments
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
 | Region, Mesh, Clipping, Bounding box, Point, Path | ✅ | |
-| Linked mesh, Sequence (7 режимов) | ✅ | |
+| Linked mesh, Sequence (7 modes) | ✅ | |
 | Mesh Tools: soft selection, size, feather | ✅ | |
-| Hull vertices (показать только контур) | ✅ | кнопка «Только контур» в Mesh: рисуются и выбираются только вершины контура |
-| Веса: bind, pies, overlay, selected, кисти, lock, prune, weld, swap, update bindings, copy / paste | ✅ | |
-| Weights Direct (ввод числа веса) | ✅ | |
-| Порядок треугольников (Triangle order) | ✅ | в Mesh: выбрать треугольник щелчком, затем первым / раньше / позже / последним; экспорт сохраняет порядок; любая перетриангуляция сбрасывает его |
-| Импорт PSD, обновление из PSD | ✅ | |
-| Скрипты Photoshop / Illustrator / Inkscape / GIMP / After Effects | ⛔ | внешние программы, не наша часть |
+| Hull vertices (show the outline only) | ✅ | "Outline only" in Mesh: only the outline vertices are drawn and selectable |
+| Weights: bind, pies, overlay, selected, brushes, lock, prune, weld, swap, update bindings, copy / paste | ✅ | |
+| Weights Direct (typing a weight) | ✅ | |
+| Triangle order | ✅ | in Mesh: pick a triangle with a click, then first / earlier / later / last; the export keeps the order; any retriangulation resets it |
+| PSD import, update from PSD | ✅ | |
+| Photoshop / Illustrator / Inkscape / GIMP / After Effects scripts | ⛔ | external programs, not our part |
 
-## Констрейнты
+## Constraints
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
-| IK 1 и 2 кости: mix, softness, bend, compress, stretch, uniform | ✅ | |
-| Transform: любые свойства, local, relative, offsets, clamp | ✅ | |
-| Transform: кнопка Match (подобрать offset под текущую позу) | ✅ | по первой кости констрейнта, в режиме Setup |
-| Path: все режимы | ✅ | |
+| IK, one and two bones: mix, softness, bend, compress, stretch, uniform | ✅ | |
+| Transform: any property, local, relative, offsets, clamp | ✅ | |
+| Transform: the Match button (fit the offset to the current pose) | ✅ | from the first bone of the constraint, in Setup mode |
+| Path: all modes | ✅ | |
 | Physics (inertia, strength, damping, mass, wind, gravity, mix, limit, fps, Reset) | ✅ | |
-| Physics: Warm up при экспорте | ✅ | |
+| Physics: warm up on export | ✅ | |
 | Sliders | ✅ | |
-| Скин-кости и скин-констрейнты | ✅ | |
-| Порядок констрейнтов перетаскиванием | ✅ | |
+| Skin bones and skin constraints | ✅ | |
+| Reorder constraints by dragging | ✅ | |
 
-## Анимация
+## Animation
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
-| Ключи: bone, slot, attachment, color, draw order, events, deform, IK, transform, path, physics, slider, sequence | ✅ | |
+| Keys: bone, slot, attachment, colour, draw order, events, deform, IK, transform, path, physics, slider, sequence | ✅ | |
 | Key Edited (K), Key all (Ctrl+Shift+L), Auto key | ✅ | |
-| Dopesheet: выбор, рамка, перетаскивание, copy / cut / paste, Shift, Alt-сдвиг, Clean Up | ✅ | |
-| Dopesheet: масштаб времени выбранных ключей (Edge scaling) | ✅ | Ctrl+Shift и перетащить выбранный ключ, либо числом в «Инструментах анимации» |
-| Dopesheet: Loop Start / End | ✅ | диапазон в Playback |
-| Dopesheet: фильтры, текущий инструмент | ✅ | кнопка-воронка: виды дорожек, имя (слова, `*` `?`, `/regex/`), только выбранные кости и слоты |
-| Graph: кривые, ручки Безье, box select, ось, snap | ✅ | |
-| Graph: пресеты Безье (Flat, Ease in / out, Bounce, Automatic) | ✅ | в меню интерполяции: Automatic (плавно, без перелёта), Flat, Ease in / out / in-out, Overshoot |
-| Graph: Favor (значения выбранных ключей к соседям или к Setup) | ✅ | «Инструменты анимации»: к предыдущему / следующему / среднему / Setup и блоком (Shift: выбранные ключи двигаются вместе, пока крайний не сравняется с соседом) |
-| Graph: Store / Swap | ✅ | «Запомнить» и «Поменять» в «Инструментах анимации», один шаг истории |
-| Playback: FPS, скорость, loop, ping-pong | ✅ | |
-| Playback: Stepped / Interpolated | ✅ | «По кадрам» |
-| Ghosting: кадры до и после, шаг | ✅ | Onion skin |
-| Ghosting: по ключевым кадрам, смещение X / Y, режимы Silhouette / Xray, цвета, поверх | ✅ | Settings → Viewport: призраки на кадрах или на ключах (выбранных костей), картинки / силуэт / рентген, сдвиг по X и Y на шаг, цвета до и после, поверх позы |
-| Ghosting: векторы движения | ✅ | «Onion skin: стрелки движения» в настройках: путь кончиков выбранных костей через призраков; кроме того есть траектории (Motion trails) |
-| Preview: анимации, микс, скорость, повтор, события со звуком | ✅ | |
-| Preview: несколько дорожек, Alpha, Additive, Hold previous | ✅ | слои в Preview (alpha, additive, повтор: двигают только ключённое) и «Удерживать предыдущую» для перехода между анимациями; события только у основной дорожки |
-| Audio view: волна, громкость, mute | ✅ | |
-| Outline view (миникарта позы) | ✅ | «Карта-обзор» в меню View: весь скелет в углу, рамка видимой части, клик или перетаскивание двигает вид |
-| Метки на таймлайне | ✅ | у Spine нет, наше |
-| Дробные кадры ключей | ✅ | «Шаг времени ключей» в настройках: целые кадры, половины, четверти, десятые; ключи и маркер привязываются к этому шагу, в файле секунды |
+| Dopesheet: select, marquee, drag, copy / cut / paste, Shift, Alt-drag, Clean Up | ✅ | |
+| Dopesheet: time scaling of the selected keys (Edge scaling) | ✅ | Ctrl+Shift and drag a selected key, or a number in "Animation tools" |
+| Dopesheet: Loop Start / End | ✅ | the range in Playback |
+| Dopesheet: filters, the current tool | ✅ | the funnel button: track kinds, name (words, `*` `?`, `/regex/`), selected bones and slots only |
+| Graph: curves, Bezier handles, box select, axis, snap | ✅ | |
+| Graph: Bezier presets (Flat, Ease in / out, Bounce, Automatic) | ✅ | in the interpolation menu: Automatic (smooth, no overshoot), Flat, Ease in / out / in-out, Overshoot |
+| Graph: Favor (pull the values of the selected keys towards their neighbours or Setup) | ✅ | "Animation tools": to the previous / next / average / Setup, and as a block (Shift: the selected keys move together until the outermost one meets its neighbour) |
+| Graph: Store / Swap | ✅ | "Remember" and "Swap" in "Animation tools", one undo step |
+| Playback: FPS, speed, loop, ping-pong | ✅ | |
+| Playback: Stepped / Interpolated | ✅ | "By frames" |
+| Ghosting: frames before and after, step | ✅ | Onion skin |
+| Ghosting: by keyframes, X / Y offset, Silhouette / Xray modes, colours, on top | ✅ | Settings → Viewport: ghosts on frames or on keys (of the selected bones), pictures / silhouette / x-ray, an X and Y shift per step, colours before and after, over the pose |
+| Ghosting: motion vectors | ✅ | "Onion skin: motion arrows" in the settings: the path of the selected bones' tips through the ghosts; motion trails exist as well |
+| Preview: animations, mix, speed, repeat, events with sound | ✅ | |
+| Preview: several tracks, Alpha, Additive, Hold previous | ✅ | layers in Preview (alpha, additive, repeat: only keyed properties move) and "Hold previous" for the transition between animations; events only on the main track |
+| Audio view: waveform, volume, mute | ✅ | |
+| Outline view (a minimap of the pose) | ✅ | "Overview map" in the View menu: the whole skeleton in a corner, a frame around the visible part, a click or a drag moves the view |
+| Markers on the timeline | ✅ | Spine has none, ours |
+| Fractional keyframes | ✅ | "Key time step" in the settings: whole frames, halves, quarters, tenths; keys and the playhead snap to that step, the file stores seconds |
 
-## Скины
+## Skins
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
-| Скины, активный скин, показ нескольких скинов | ✅ | |
-| Дубликат скина (с deform и sequence) | ✅ | |
-| Дубликат скина: параметры (linked meshes, inherit deform, переименовать вложения) | ✅ | имя, кости и констрейнты, ключи анимаций, связанные меши и смена картинок (текст в именах картинок заменяется там, где такая картинка есть); имена самих вложений не меняются: слот ищет вложение по имени во всех скинах |
-| Закрепление скинов (Pins) | ✅ | булавка в списке скинов: скин остаётся на экране при выборе другого |
+| Skins, the active skin, showing several skins | ✅ | |
+| Duplicate a skin (with deforms and sequences) | ✅ | |
+| Duplicate a skin: options (linked meshes, inherit deform, rename attachments) | ✅ | name, bones and constraints, animation keys, linked meshes and picture swapping (the text in picture names is replaced where such a picture exists); the names of the attachments themselves do not change: a slot looks an attachment up by name across all skins |
+| Skin pins | ✅ | the pin in the skin list: the skin stays on screen while another one is chosen |
 | Skin placeholder | ✅ | |
 
-## Дерево и поиск
+## Tree and search
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
-| Перетаскивание, переименование, дубликат, удаление, глазки | ✅ | |
-| Поиск по имени | ✅ | |
-| Поиск с шаблонами (* ?) и регулярными выражениями | ✅ | |
-| Найти и заменить (регистр, регулярное выражение) | ✅ | кости, слоты, скины, события, констрейнты, анимации и картинки (вложения идут следом); область: везде, только выделенное, только выбранный скин |
-| История выделения (PgUp / PgDn) | ✅ | то, чего уже нет, пропускается |
-| Группы выделения Ctrl+0..9 | ✅ | наборы выделения |
+| Drag, rename, duplicate, delete, the eyes | ✅ | |
+| Search by name | ✅ | |
+| Search with wildcards (* ?) and regular expressions | ✅ | |
+| Find and replace (case, regular expression) | ✅ | bones, slots, skins, events, constraints, animations and pictures (attachments follow); scope: everywhere, the selection only, the current skin only |
+| Selection history (PgUp / PgDn) | ✅ | what no longer exists is skipped |
+| Selection groups Ctrl+0..9 | ✅ | selection sets |
 
-## Экспорт и импорт
+## Export and import
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
-| Данные: JSON, бинарный, pretty, nonessential, версия, Export all | ✅ | |
-| Данные: Minimal / JavaScript форматы | ⛔ | устарели |
-| Очистка анимаций при экспорте | ✅ | |
-| GIF, WebM, PNG-последовательность | ✅ | |
-| APNG, JPEG-последовательность | ✅ | |
-| PSD, AVI, MOV | ⛔ | нужны нативные кодеки |
-| Размер, масштаб, обрезка, поля, Warm Up, диапазон | ✅ | размер, поля, диапазон кадров («Frames» с / по) и «Warm up» (секунды прогона перед первым кадром, для физики); обрезка по границам всей анимации |
-| Атлас: MaxRects, rotation, strip whitespace, padding, power of two, filter | ✅ | |
-| Атлас: premultiplied alpha, square, кратность 4, alias | ✅ | и в командной строке; «ignore blank» не делаем: картинка без региона ломает вложение |
-| Атлас: полигоны, JPG-страницы, ninepatch | ⛔ | редко, нужен свой рантайм |
-| Texture Unpacker (атлас в картинки) | ✅ | в меню File и в командной строке |
-| Сохранение и загрузка настроек экспорта | ✅ | |
-| Import data: JSON и бинарный 4.3, JSON 4.0–4.2 | ✅ | |
-| Import: бинарный 4.0–4.2 | 🟡 | ждёт проверки на реальных файлах пользователя |
-| Import в существующий проект новым скелетом | ✅ | картинки, которые в проекте уже есть, остаются прежними |
-| Import `.spine` проект | ⛔ | закрытый формат |
+| Data: JSON, binary, pretty, nonessential, version, Export all | ✅ | |
+| Data: Minimal / JavaScript formats | ⛔ | obsolete |
+| Strip animations on export | ✅ | |
+| GIF, WebM, PNG sequence | ✅ | |
+| APNG, JPEG sequence | ✅ | |
+| PSD, AVI, MOV | ⛔ | native codecs needed |
+| Size, scale, cropping, margins, Warm Up, range | ✅ | size, margins, the frame range ("Frames" from / to) and "Warm up" (seconds of run-up before the first frame, for physics); cropping to the bounds of the whole animation |
+| Atlas: MaxRects, rotation, strip whitespace, padding, power of two, filter | ✅ | |
+| Atlas: premultiplied alpha, square, multiple of 4, alias | ✅ | on the command line too; "ignore blank" is not done: a picture without a region breaks the attachment |
+| Atlas: polygons, JPG pages, ninepatch | ⛔ | rare, needs its own runtime |
+| Texture Unpacker (an atlas into pictures) | ✅ | in the File menu and on the command line |
+| Saving and loading export settings | ✅ | |
+| Import data: JSON and binary 4.3, JSON 4.0–4.2 | ✅ | |
+| Import: binary 4.0–4.2 | 🟡 | waiting to be checked on real user files |
+| Import into an existing project as a new skeleton | ✅ | pictures that the project already has stay as they are |
+| Import a `.spine` project | ⛔ | a closed format |
 | CLI: export, info | ✅ | |
-| CLI: import, clean, unpack | ✅ | pack это `export --atlas` |
+| CLI: import, clean, unpack | ✅ | pack is `export --atlas` |
 
-## Вид и настройки
+## View and settings
 
-| Функция | У нас | Заметка |
+| Feature | Here | Note |
 |---|---|---|
-| Масштаб, сдвиг, Frame, линейки, направляющие | ✅ | |
+| Zoom, pan, Frame, rulers, guides | ✅ | |
 | Metrics: bones, slots, attachments, vertices, triangles, timelines | ✅ | |
-| Metrics: площадь, клиппинг-полигоны, таймлайны | ✅ | площадь текстур; «Эта поза»: вызовы отрисовки (по странице атласа, режиму смешивания и обрезке), картинки и треугольники, обрезанные треугольники; процессорного времени нет |
-| Settings: язык, автобэкап, фон, сглаживание, зум к мыши, хоткеи | ✅ | |
+| Metrics: area, clipping polygons, timelines | ✅ | texture area; "This pose": draw calls (by atlas page, blend mode and clipping), pictures and triangles, culled triangles; there is no CPU time |
+| Settings: language, autosave, background, smoothing, zoom to mouse, hotkeys | ✅ | |
 | Settings: Pixel grid, Show FPS | ✅ | Settings → Viewport |
-| Settings: Backface culling, MSAA | ⛔ | отсечение граней нужно только 3D; сглаживание краёв включено всегда |
+| Settings: Backface culling, MSAA | ⛔ | backface culling is only needed in 3D; edge smoothing is always on |
 
-## Чего у Spine нет, а у нас есть
+## What Spine lacks that we have
 
-Контрольные точки, Tween, зеркальная поза, вращение вокруг точки, слои, плавная смена картинок, страница-плеер, метки, Wiggle, цепочки физики, пресеты констрейнтов, опорное видео, живое сравнение поз, нарезка спрайт-листов и GIF.
+Breadcrumbs, tween, mirrored pose, rotation around a point, layers, smooth picture switching, a player page, markers, Wiggle, physics chains, constraint presets, a reference video, live pose comparison, slicing sprite sheets and GIFs.
 
-## Остаётся
+## What remains
 
-Повторная сверка с changelog Spine 4.3 (2026-11-19) нашла новые пробелы. Закрыто в версии 0.56: «Ключ после констрейнтов» (Key Constrained; физика в нём считается только при проигрывании), настройка «Новые ключи берут последнюю выбранную интерполяцию» (Last chosen default curve), слияние скина в другой («Слить в» в панели скинов; Spine: перетащить скин на скин) и «Упаковать проект (ZIP)» (Package Project). Закрыто в версии 0.57: дубликат и отражение костей берут констрейнты, «Сбросить форму» у clipping и bounding box, отражение масштаба X / Y и сдвиг кости выше / ниже среди соседей (команды палитры). Не сделано:
+A second pass over the Spine 4.3 changelog (2026-11-19) found new gaps. Closed in version 0.56: "Key constrained" (Key Constrained; physics in it is computed only on playback), the "New keys take the last chosen interpolation" setting (Last chosen default curve), merging a skin into another ("Merge into" in the skin panel; Spine: drag a skin onto a skin) and "Package project (ZIP)" (Package Project). Closed in version 0.57: duplicating and mirroring bones keeps constraints, "Reset shape" on clipping and bounding boxes, mirroring the X / Y scale and moving a bone up / down among its neighbours (palette commands). Not done:
 
-- Сделано в v0.65: атлас на каждый скин (параметр экспорта; имена файлов и состав атласов выбраны нами, подробности в docs/IDEAS.md v0.65).
-- Сделано в v0.65: Paste Keys - Hold (Ctrl+Shift+V) и Flip Viewport (Ctrl+Shift+F).
-- Сделано в v0.62: хлебные крошки выделения (над окном, число родителей в настройках), Reset у path, размер иконки кости ползунком и поворот значка кости без длины (в Spine иконка поворачивается перетаскиванием кнопки; у нас ползунок в настройках, и только вид в редакторе).
-- Сделано в v0.63: копирование ключей с нескольких костей на другие кости (сопоставление по порядку документа) и режим синхронизации Dopesheet → Graph (настройка «График показывает»).
-- Сделано в v0.64: веса и трассировка нескольких мешей сразу (Ctrl+щелчок по слотам в дереве); что не сделано, описано в docs/IDEAS.md (v0.64).
-- Окно Problems: сделано в v0.61 как список предупреждений Metrics с кнопкой «Исправить» (проблемы целостности файла чинятся при открытии и в окне не показываются).
+- Done in v0.65: an atlas per skin (an export option; the file names and the contents of the atlases are our choice, details in docs/IDEAS.md v0.65).
+- Done in v0.65: Paste Keys - Hold (Ctrl+Shift+V) and Flip Viewport (Ctrl+Shift+F).
+- Done in v0.62: selection breadcrumbs (above the window, the number of parents in the settings), Reset on path, the bone icon size as a slider and turning the bone icon without a length (in Spine the icon turns by dragging a button; ours is a slider in the settings, and editor-only).
+- Done in v0.63: copying keys from several bones onto other bones (matched by document order) and the Dopesheet → Graph sync mode (the "Graph shows" setting).
+- Done in v0.64: weights and tracing for several meshes at once (Ctrl+click on slots in the tree); what is not done is described in docs/IDEAS.md (v0.64).
+- Problems window: done in v0.61 as the list of Metrics warnings with a "Fix" button (file integrity problems are repaired on open and are not shown in the window).
 
-Остаётся одна 🟡:
+One 🟡 remains:
 
-- Бинарный 4.0–4.2: ждёт проверки на ваших файлах (скрипт `tests/fixtures/record-legacy42.mjs`).
+- Binary 4.0–4.2: waiting to be checked on your files (the script `tests/fixtures/record-legacy42.mjs`).
 
-Что закрыто не до конца в версии 0.55 (описано в строках таблицы): порядок треугольников сбрасывается при перетриангуляции; «вызовы отрисовки» считают страницы атласа по настройкам по умолчанию; фильтр дорожек работает в Dopesheet, не в Graph; импорт раздельных `rgb` и `alpha` с ключами в разное время склеивает их по времени обоих и сообщает, что кривые между ними приближены.
+What was not fully closed in version 0.55 (described in the table rows): the triangle order resets on retriangulation; "draw calls" count atlas pages with the default settings; the track filter works in the Dopesheet, not in the Graph; importing separate `rgb` and `alpha` keys at different times glues them to the times of both and reports that the curves between them were approximated.
 
-Не делаем: полигональная упаковка атласа, ninepatch, JPG-страницы, форматы PSD / AVI / MOV, импорт `.spine`, скрипты внешних редакторов, Minimal / JavaScript JSON, MSAA и Backface culling.
+Not planned: polygon atlas packing, ninepatch, JPG pages, PSD / AVI / MOV formats, `.spine` import, external editor scripts, Minimal / JavaScript JSON, MSAA and backface culling.

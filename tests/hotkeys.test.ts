@@ -158,23 +158,23 @@ describe('a non-Latin layout', () => {
     ...extra,
   });
 
-  it('reads the letter from the position of the key, so Ctrl+Z works on a Russian layout', () => {
-    expect(comboOf(press('я', 'KeyZ', { ctrlKey: true }))).toBe('Ctrl+Z');
-    expect(keyIdOf(comboOf(press('я', 'KeyZ', { ctrlKey: true }))!)).toBe('undo');
-    expect(comboOf(press('Я', 'KeyZ', { ctrlKey: true, shiftKey: true }))).toBe('Ctrl+Shift+Z');
-    expect(comboOf(press('ы', 'KeyS', { ctrlKey: true }))).toBe('Ctrl+S');
-    expect(comboOf(press('с', 'KeyC', { ctrlKey: true }))).toBe('Ctrl+C');
+  it('reads the letter from the position of the key, so Ctrl+Z works on a non-Latin layout', () => {
+    expect(comboOf(press('ζ', 'KeyZ', { ctrlKey: true }))).toBe('Ctrl+Z');
+    expect(keyIdOf(comboOf(press('ζ', 'KeyZ', { ctrlKey: true }))!)).toBe('undo');
+    expect(comboOf(press('Ζ', 'KeyZ', { ctrlKey: true, shiftKey: true }))).toBe('Ctrl+Shift+Z');
+    expect(comboOf(press('σ', 'KeyS', { ctrlKey: true }))).toBe('Ctrl+S');
+    expect(comboOf(press('ψ', 'KeyC', { ctrlKey: true }))).toBe('Ctrl+C');
   });
 
   it('reads punctuation by position too', () => {
-    expect(latinKey(press('х', 'BracketLeft'))).toBe('[');
-    expect(latinKey(press('ъ', 'BracketRight'))).toBe(']');
-    expect(latinKey(press('ю', 'Period'))).toBe('.');
+    expect(latinKey(press('ξ', 'BracketLeft'))).toBe('[');
+    expect(latinKey(press('ω', 'BracketRight'))).toBe(']');
+    expect(latinKey(press('θ', 'Period'))).toBe('.');
   });
 
   it('leaves Latin layouts and named keys alone', () => {
     expect(comboOf(press('z', 'KeyY', { ctrlKey: true }))).toBe('Ctrl+Z'); // a German keyboard: the typed letter counts
     expect(latinKey(press('ArrowLeft', 'ArrowLeft'))).toBe('ArrowLeft');
-    expect(latinKey(press('я', ''))).toBe('я'); // no position to go by
+    expect(latinKey(press('ζ', ''))).toBe('ζ'); // no position to go by
   });
 });

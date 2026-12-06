@@ -35,7 +35,7 @@ const openEverything = (page: Page) =>
 
 const height = (page: Page, panel: string) => page.locator(`.dock-slot[data-panel="${panel}"]`).evaluate((el) => el.clientHeight);
 
-for (const lang of ['en', 'ru']) {
+for (const lang of ['en', 'zh']) {
   for (const [width, tall] of [
     [1100, 560],
     [1366, 657],

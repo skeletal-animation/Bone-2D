@@ -259,9 +259,7 @@ async function main() {
   const comments: ReviewComment[] = [];
   // cloud review: embedded in a review page, comments go to the parent (which stores them) instead of a file
   const cloud = new URLSearchParams(location.search).has('cloud') && window.parent !== window;
-  const putToParent = cloud
-    ? (msg: Record<string, unknown>) => window.parent.postMessage({ channel: 'bone2d', ...msg }, '*')
-    : null;
+  const putToParent = cloud ? (msg: Record<string, unknown>) => window.parent.postMessage({ channel: 'bone2d', ...msg }, '*') : null;
   if (putToParent) {
     window.addEventListener('message', (e) => {
       if (e.source !== window.parent) return;

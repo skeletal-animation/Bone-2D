@@ -41,13 +41,6 @@ describe('the part a layer name speaks of', () => {
     ['pelvis', 'hips', ''],
     ['background', 'keep', ''],
     ['sword', 'near', ''],
-    ['Голова', 'head', ''],
-    ['Тело', 'torso', ''],
-    ['левая рука', 'arm', 'l'],
-    ['предплечье_п', 'forearm', 'r'],
-    ['правое бедро', 'thigh', 'r'],
-    ['волосы', 'face', ''],
-    ['хвост', 'tail', ''],
     ['身体', 'torso', ''],
     ['头', 'head', ''],
     ['头发', 'face', ''],
@@ -481,7 +474,7 @@ describe('the pieces of a head and the details painted on a part', () => {
     return { plan, bone: plan.bones.find((b) => b.key !== 'head'), skin: plan.layers.find((l) => l.id === name)! };
   };
 
-  it.each(['hair', 'ponytail', 'Челка', 'beard', '头发'])('hangs %s from its top', (name) => {
+  it.each(['hair', 'ponytail', 'bangs', 'beard', '头发'])('hangs %s from its top', (name) => {
     const { bone } = face(
       name,
       [
@@ -495,7 +488,7 @@ describe('the pieces of a head and the details painted on a part', () => {
     expect(bone!.parent).toBe('head');
   });
 
-  it.each(['ears', 'hat', 'Шляпа', '帽子'])('stands %s on its bottom', (name) => {
+  it.each(['ears', 'hat', 'helmet', '帽子'])('stands %s on its bottom', (name) => {
     const { bone } = face(
       name,
       [
@@ -515,7 +508,7 @@ describe('the pieces of a head and the details painted on a part', () => {
     expect(skin.bones).toEqual([bone!.key]);
   });
 
-  it.each(['face', 'Лицо', '脸', 'character/Face'])('leaves the base of the head (%s) on the head bone', (name) => {
+  it.each(['face', 'face_2', '脸', 'character/Face'])('leaves the base of the head (%s) on the head bone', (name) => {
     const { plan, skin } = face(name, [[0, 395]], 40);
     expect(plan.bones.map((b) => b.name)).toEqual(['head']);
     expect(skin.bones).toEqual(['head']);

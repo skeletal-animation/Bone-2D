@@ -1,5 +1,5 @@
 /**
- * Simplified Chinese interface texts: the same keys as `ru.ts` (the tests keep the two lists equal). A `{}` in a value takes the next
+ * Simplified Chinese interface texts: the same keys as the English texts (the tests keep the two lists equal). A `{}` in a value takes the next
  * matched part of the key, `{1}`, `{2}` take a part by position. Terms follow the ones Chinese users know from Spine.
  */
 export const ZH: Record<string, string> = {
@@ -1981,7 +1981,7 @@ export const ZH: Record<string, string> = {
   Ctrl: 'Ctrl',
   'to animate: move the time marker, pose the bones, keys are made for you.':
     '进入动画模式：移动时间指针、摆好骨骼姿势，关键帧会自动生成。',
-  'iamgatz.github.io/Bone-2D': 'iamgatz.github.io/Bone-2D',
+  'editor.bone2d.cloud': 'editor.bone2d.cloud',
   History: '历史记录',
   Opened: '已打开',
   'Command palette': '命令面板',
