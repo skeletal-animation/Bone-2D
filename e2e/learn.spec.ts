@@ -2,7 +2,6 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { CURVES_LESSON, FOX_LESSON, IK_LESSON, LESSONS, MESH_LESSON, RIG_LESSON, SKINS_LESSON, EXPORT_LESSON } from '../src/core/lessons';
-import { RU } from '../src/i18n/ru';
 import { ZH } from '../src/i18n/zh';
 
 type BoneActions = typeof import('../src/store/boneActions');
@@ -12,10 +11,10 @@ const UI = '/src/store/ui.ts';
 const BONES = '/src/store/boneActions.ts';
 const DOC = '/src/store/doc.ts';
 
-const LOCALES = ['en-US', 'ru-RU', 'zh-CN'] as const;
-const LANG = { 'en-US': 'en', 'ru-RU': 'ru', 'zh-CN': 'zh' } as const;
+const LOCALES = ['en-US', 'zh-CN'] as const;
+const LANG = { 'en-US': 'en', 'zh-CN': 'zh' } as const;
 /** An English text of the interface as the page of a language shows it. */
-const shown = (lang: 'en' | 'ru' | 'zh', en: string) => (lang === 'en' ? en : { ru: RU, zh: ZH }[lang][en]);
+const shown = (lang: 'en' | 'zh', en: string) => (lang === 'en' ? en : ZH[en]);
 
 /** Starts clean once (not at every reload, so what the editor remembers can be tested), then opens the demo from the welcome window. */
 async function openFresh(page: Page) {

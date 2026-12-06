@@ -4,7 +4,7 @@
  * Pure: the player script and the tests read the same table.
  */
 
-export type PlayerLang = 'en' | 'ru' | 'zh';
+export type PlayerLang = 'en' | 'zh';
 
 const en = {
   play: 'Play',
@@ -31,29 +31,6 @@ const en = {
 
 export type PlayerKey = keyof typeof en;
 
-const ru: Record<PlayerKey, string> = {
-  play: 'Играть',
-  pause: 'Пауза',
-  background: 'Фон',
-  backgroundTip: 'Светлый или тёмный фон',
-  comment: 'Комментарий',
-  commentTip: 'Оставить комментарий на этом моменте анимации',
-  send: 'Отправить комментарии ({n})',
-  sendTip: 'Скачать комментарии файлом, чтобы отправить аниматору',
-  close: 'Закрыть',
-  addComment: 'Добавить комментарий',
-  yourName: 'Ваше имя',
-  whatShould: 'Что здесь нужно изменить?',
-  animation: 'Анимация',
-  skin: 'Скин',
-  defaultSkin: 'по умолчанию',
-  dialogLabel: 'Комментарий',
-  boneHint: 'Щёлкните кость на картинке, чтобы указать на неё в комментарии',
-  bone: 'Кость: {name}',
-  clearBone: 'Не указывать кость',
-  couldNotStart: 'Не удалось запустить плеер: {message}',
-};
-
 const zh: Record<PlayerKey, string> = {
   play: '播放',
   pause: '暂停',
@@ -77,12 +54,12 @@ const zh: Record<PlayerKey, string> = {
   couldNotStart: '无法启动播放器：{message}',
 };
 
-export const PLAYER_TEXTS: Record<PlayerLang, Record<PlayerKey, string>> = { en, ru, zh };
+export const PLAYER_TEXTS: Record<PlayerLang, Record<PlayerKey, string>> = { en, zh };
 
 /** The language of the page for the language of the browser (`navigator.language`, `ru`, `ru-RU`, `RU_ru`…). */
 export function playerLang(browserLanguage: string | null | undefined): PlayerLang {
   const code = typeof browserLanguage === 'string' ? browserLanguage.trim() : '';
-  return /^ru(?![a-z])/i.test(code) ? 'ru' : /^zh(?![a-z])/i.test(code) ? 'zh' : 'en';
+  return /^zh(?![a-z])/i.test(code) ? 'zh' : 'en';
 }
 
 /** A text of the page in a language, with `{name}` places filled in. */
