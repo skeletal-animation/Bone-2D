@@ -1,5 +1,5 @@
 /**
- * The long texts of the Russian interface in a real browser: nothing sticks out of its window, is cut, or breaks a menu into
+ * The long texts of the Chinese interface in a real browser: nothing sticks out of its window, is cut, or breaks a menu into
  * columns of single words. The places are the ones where that happened.
  */
 import { expect, test } from '@playwright/test';
@@ -15,7 +15,7 @@ async function openDemo(page: Page, width: number, height: number) {
   await page.setViewportSize({ width, height });
   await page.addInitScript(() => {
     localStorage.clear();
-    localStorage.setItem('bone2d.lang', 'ru');
+    localStorage.setItem('bone2d.lang', 'zh');
   });
   await page.goto('/');
   await page.locator('.overlay .choice.primary').click();
@@ -73,7 +73,7 @@ test('the buttons of a lesson card stay inside the card', async ({ page }) => {
 
 test('lists show their whole choice, and a menu entry is one line', async ({ page }) => {
   await openDemo(page, 1920, 1080);
-  expect(await fits(page.getByRole('combobox', { name: 'Интерполяция новых ключей' }))).toBe(true);
+  expect(await fits(page.getByRole('combobox', { name: '新关键帧的插值方式' }))).toBe(true);
   for (let i = 0; i < 4; i++) {
     await page.locator('.topbar .menu > button').nth(i).click();
     const menu = page.getByRole('menu');

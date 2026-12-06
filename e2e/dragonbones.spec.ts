@@ -64,7 +64,7 @@ function exported() {
 
 for (const [lang, button, title, close, lost] of [
   ['en', 'Import from Spine or DragonBones', 'Import notes', 'Got it', /armatures shown inside a slot/],
-  ['ru', 'Импорт из Spine или DragonBones', 'Заметки об импорте', 'Понятно', /арматуры внутри слота не поддерживаются \(слот «body»\)/],
+  ['zh', '从 Spine 或 DragonBones 导入', '导入说明', '知道了', /不支持插槽内嵌套的骨架（插槽“body”）/],
 ] as const) {
   test(`a DragonBones export opens as a character, and what it lost is listed (${lang})`, async ({ page }) => {
     const errors: string[] = [];

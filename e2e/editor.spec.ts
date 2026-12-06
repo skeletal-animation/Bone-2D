@@ -187,10 +187,10 @@ test('the welcome window has the language switch', async ({ page }) => {
   await page.goto('/');
   const lang = page.locator('.overlay .lang');
   await expect(lang).toBeVisible();
-  await lang.getByRole('radio', { name: 'RU' }).click();
-  await expect(page.locator('.overlay .dialog')).toContainText('Добро пожаловать');
-  await lang.getByRole('radio', { name: 'EN' }).click();
-  await expect(page.locator('.overlay .dialog')).toContainText('Welcome');
+  await lang.selectOption('zh');
+  await expect(page.locator('.overlay .dialog')).toContainText('欢迎使用 Bone 2D');
+  await lang.selectOption('en');
+  await expect(page.locator('.overlay .dialog')).toContainText('Welcome to Bone 2D');
 });
 
 test('the Export window groups its settings', async ({ page }) => {

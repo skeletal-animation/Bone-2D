@@ -22,11 +22,11 @@ test('a Chinese browser opens in Chinese, and the choice of another language is 
   await expect(page).toHaveTitle('Bone 2D — 免费的 2D 骨骼动画编辑器，Spine 替代工具');
   const dialog = page.locator('.overlay .dialog');
   await expect(dialog).toContainText('欢迎使用 Bone 2D');
-  await dialog.locator('.lang').getByRole('radio', { name: 'EN' }).click();
+  await dialog.locator('.lang').selectOption('en');
   await expect(dialog).toContainText('Welcome to Bone 2D');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await page.locator('.overlay .lang').getByRole('radio', { name: '中文' }).click();
+  await page.locator('.overlay .lang').selectOption('zh');
   await page.reload();
   await expect(page.locator('.overlay .dialog')).toContainText('欢迎使用 Bone 2D');
 });
@@ -107,20 +107,4 @@ test('no English sentence is left in the editor, its panels and its windows', as
   await page.keyboard.press('Control+k');
   await note('command palette');
   expect(left).toEqual({});
-});
-
-test.describe('in Russian', () => {
-  test.use({ locale: 'ru-RU' });
-
-  test('a message, a hint under the pointer and a mouse action of the settings are in Russian', async ({ page }) => {
-    await openDemo(page);
-    await page.locator('.topbar .project-name').hover();
-    await expect(page.getByRole('tooltip')).toHaveText('Название проекта');
-    await page.keyboard.press('Tab'); // Animate
-    await page.keyboard.press('w'); // the Weights tool belongs to Setup
-    await expect(page.locator('.toast')).toHaveText('Чтобы править веса, переключись в режим «Риг»');
-    await page.evaluate(async (u) => ((await import(u.ui)) as UiModule).uiStore.patch({ settingsOpen: true }), URLS);
-    await page.locator('.overlay .dialog-body > .seg button').nth(2).click();
-    await expect(page.locator('.overlay')).toContainText('Средняя кн.  /  Правая кн.  /  Alt+мышь', { useInnerText: true });
-  });
 });

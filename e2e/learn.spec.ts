@@ -295,12 +295,12 @@ for (const locale of LOCALES) {
       // 2. Quad, 3. Bind (the buttons of the Inspector)
       await page
         .locator('aside.right')
-        .getByRole('button', { name: /^(Quad|Квадрат|四边形)$/ })
+        .getByRole('button', { name: /^(Quad|四边形)$/ })
         .click();
       await expect(card.locator('.learn-step-title')).toHaveText(step(2).title[lang]);
       await page
         .locator('aside.right')
-        .getByRole('button', { name: /^(Bind to|Привязать к|绑定到)/ })
+        .getByRole('button', { name: /^(Bind to|绑定到)/ })
         .click();
       await expect(card.locator('.learn-step-title')).toHaveText(step(3).title[lang]);
 
