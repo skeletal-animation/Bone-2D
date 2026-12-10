@@ -9,8 +9,8 @@
 **A free 2D skeletal animation editor that runs in your browser.** Open a link, rig, animate, export. Nothing to install, and your files never leave your machine.
 An open-source (MIT) Spine alternative. It writes the **Spine 4.3** format (`.json` or binary `.skel`, `.atlas`, `.png`), and the result is checked against the official `spine-core` runtime.
 
-**[Open the editor →](https://editor.bone2d.cloud/)** The demo rig "Kit" is one click away.
-Direct links: [`?demo`](https://editor.bone2d.cloud/?demo) opens the fox, [`?demo=wave`](https://editor.bone2d.cloud/?demo=wave) opens it playing the `wave` animation (also `walk`, `jump`, `idle`). The interface is in English and Simplified Chinese.
+**[Open the editor →](https://editor.skeletal.cloud/)** The demo rig "Kit" is one click away.
+Direct links: [`?demo`](https://editor.skeletal.cloud/?demo) opens the fox, [`?demo=wave`](https://editor.skeletal.cloud/?demo=wave) opens it playing the `wave` animation (also `walk`, `jump`, `idle`). The interface is in English and Simplified Chinese.
 The first time you open the demo, a two-minute interactive lesson ("Bring the fox to life") leads you through the main loop; Help brings it back, and the Learn menu holds seven lessons in all (rigging, meshes, IK, curves, skins and events, export).
 
 ## Features

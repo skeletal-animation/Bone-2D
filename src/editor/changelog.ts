@@ -939,4 +939,4 @@ export const CHANGELOG: Release[] = [
 export const LATEST = CHANGELOG[0].version;
 
 export const REPO = 'iamgatz/Bone-2D';
-export const SITE = 'https://editor.bone2d.cloud/';
+export const SITE = 'https://editor.skeletal.cloud/';

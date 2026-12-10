@@ -9,8 +9,8 @@
 **ブラウザで動く無料の 2D スケルタルアニメーションエディターです。** リンクを開いて、リグを組み、アニメーションを付けて、エクスポートするだけです。インストールは不要で、ファイルがあなたのマシンの外に出ることはありません。
 オープンソース（MIT）の Spine 代替ツールです。**Spine 4.3** 形式（`.json` またはバイナリの `.skel`、`.atlas`、`.png`）で書き出し、その結果は公式の `spine-core` ランタイムで検証されています。
 
-**[エディターを開く →](https://editor.bone2d.cloud/)** デモ用のリグ「Kit」はワンクリックで開けます。
-直接リンク：[`?demo`](https://editor.bone2d.cloud/?demo) でキツネを開き、[`?demo=wave`](https://editor.bone2d.cloud/?demo=wave) で `wave` アニメーションを再生した状態で開きます（`walk`、`jump`、`idle` もあります）。インターフェースは英語、ロシア語、簡体字中国語に対応しています。
+**[エディターを開く →](https://editor.skeletal.cloud/)** デモ用のリグ「Kit」はワンクリックで開けます。
+直接リンク：[`?demo`](https://editor.skeletal.cloud/?demo) でキツネを開き、[`?demo=wave`](https://editor.skeletal.cloud/?demo=wave) で `wave` アニメーションを再生した状態で開きます（`walk`、`jump`、`idle` もあります）。インターフェースは英語、ロシア語、簡体字中国語に対応しています。
 初めてデモを開くと、2分間のインタラクティブなレッスン（"Bring the fox to life"）が基本的な作業の流れを案内します。Help からいつでも呼び出せ、Learn メニューには全部で7つのレッスン（リギング、メッシュ、IK、カーブ、スキンとイベント、エクスポート）が用意されています。
 
 ## 機能

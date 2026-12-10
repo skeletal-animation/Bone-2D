@@ -23,7 +23,7 @@ const GUIDE_FILE = 'README.wechat.md';
 export function wechatGuide(base: string, intro = ''): string {
   return `${intro ? `${intro}\n\n` : ''}# 微信小游戏接入说明
 
-这个压缩包/文件夹由 [Bone 2D](https://editor.bone2d.cloud/) 导出，包含 Spine 4.3 数据（\`${base}.json\`）、纹理图集（\`${base}.atlas\` + PNG 页）和图片。
+这个压缩包/文件夹由 [Bone 2D](https://editor.skeletal.cloud/) 导出，包含 Spine 4.3 数据（\`${base}.json\`）、纹理图集（\`${base}.atlas\` + PNG 页）和图片。
 
 ## 微信小游戏平台限制
 

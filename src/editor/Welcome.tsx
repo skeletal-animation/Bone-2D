@@ -128,7 +128,7 @@ export function WelcomeDialog() {
           <MessageSquareText size={15} /> Send feedback
         </button>
         <a href={SITE} target="_blank" rel="noreferrer" className="muted">
-          editor.bone2d.cloud
+          editor.skeletal.cloud
         </a>
       </div>
       <div className="fb-info mt">

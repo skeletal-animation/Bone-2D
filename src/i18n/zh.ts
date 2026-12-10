@@ -1981,7 +1981,7 @@ export const ZH: Record<string, string> = {
   Ctrl: 'Ctrl',
   'to animate: move the time marker, pose the bones, keys are made for you.':
     '进入动画模式：移动时间指针、摆好骨骼姿势，关键帧会自动生成。',
-  'editor.bone2d.cloud': 'editor.bone2d.cloud',
+  'editor.skeletal.cloud': 'editor.skeletal.cloud',
   History: '历史记录',
   Opened: '已打开',
   'Command palette': '命令面板',

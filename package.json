@@ -13,7 +13,7 @@
     "webgl",
     "gamedev"
   ],
-  "homepage": "https://editor.bone2d.cloud/",
+  "homepage": "https://editor.skeletal.cloud/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iamgatz/Bone-2D.git"
