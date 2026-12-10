@@ -2067,6 +2067,9 @@ export const RU: Record<string, string> = {
     'экспортирует скелет и атлас для Spine или анимацию в GIF или видео.',
   Documentation: 'Документация',
   'Send feedback': 'Написать автору',
+  'The name "Bone 2D", its logo and the fox Kit are reserved by the project; the code is MIT.':
+    'Название «Bone 2D», его логотип и лиса Kit закреплены за проектом; код под лицензией MIT.',
+  'Name policy': 'Правила использования названия',
   'Show this window when the editor starts with an empty project': 'Показывать это окно, когда редактор запускается с пустым проектом',
   'Drop PNG images into the window, then press': 'Бросьте PNG-картинки в окно, затем нажмите',
   Tab: 'Tab',

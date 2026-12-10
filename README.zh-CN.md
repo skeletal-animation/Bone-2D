@@ -80,6 +80,10 @@ docs          架构说明、与 Spine 的对照
 
 Bone 2D 是独立项目，与 Esoteric Software 没有关联；“Spine”是其产品和商标，这里提及仅用于说明 Bone 2D 读写的文件格式。在游戏中使用官方 Spine 运行库受其自身许可条款约束。
 
+## 名称
+
+代码采用 MIT 许可，但**“Bone 2D”这一名称、其标志和狐狸“Kit”归本项目所有，予以保留。**基于代码的分支或服务必须使用自己的名称和品牌，不得冒充官方 Bone 2D。欢迎注明“基于 Bone 2D”并附上链接。详见 [TRADEMARK.md](TRADEMARK.md) 和 [NOTICE](NOTICE)。
+
 ## 许可证
 
-[MIT](LICENSE)
+代码采用 [MIT](LICENSE)；名称和品牌见 [TRADEMARK.md](TRADEMARK.md)。

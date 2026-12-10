@@ -80,6 +80,10 @@ Issues and pull requests are welcome; a bug report with a project file is the mo
 
 Bone 2D is an independent project. It is not affiliated with Esoteric Software; "Spine" is their product and trademark, named here only to say which file format Bone 2D reads and writes. Using the official Spine runtimes in a game is covered by their own license.
 
+## Name
+
+The code is MIT, but **the name "Bone 2D", its logo and the fox "Kit" are reserved by this project.** A fork or a service built on the code must use its own name and branding and must not be presented as the official Bone 2D. Saying "based on Bone 2D" with a link is welcome. See [TRADEMARK.md](TRADEMARK.md) and [NOTICE](NOTICE).
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code; the name and branding are covered by [TRADEMARK.md](TRADEMARK.md).
