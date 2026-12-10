@@ -4,12 +4,15 @@
 # How it works:
 # - If the fork is behind upstream, it opens a PR titled "chore: sync with upstream main".
 # - Merge the PR to sync. Pages deployment (pages.yml) and CI run after merge.
-# - If upstream force-pushed or histories diverge, the PR is left open with conflicts
-#   so a human can decide; nothing is force-pushed automatically.
+# - If upstream force-pushed or histories diverge, the merge conflicts stay in the
+#   PR branch so a human can resolve them; nothing is force-pushed automatically.
 #
-# Note: PRs created with the default GITHUB_TOKEN do not trigger `on: pull_request`
-# workflows (GitHub limitation). CI still runs on the merge push. If you want CI on
-# the sync PR itself, replace GITHUB_TOKEN with a PAT with `workflow` scope.
+# Notes:
+# - The branch push uses GITHUB_TOKEN, but the PR is created with a PAT
+#   (secret SYNC_PAT, `repo` scope): in fork repositories GITHUB_TOKEN is not
+#   allowed to create pull requests ("Resource not accessible by integration").
+# - PRs created by a PAT DO trigger `on: pull_request` workflows, so CI runs
+#   on the sync PR itself.
 name: Sync with upstream
 
 on:
@@ -27,19 +30,53 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Sync fork with upstream
-        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
         with:
-          upstream_sync_branch: main
-          upstream_repo_url: https://github.com/iamgatz/Bone-2D.git
-          target_sync_branch: main
-          target_repo_url: https://github.com/skeletal-animation/Bone-2D.git
-          pr_title: 'chore: sync with upstream main'
-          pr_message: |
-            Automated weekly sync with upstream.
-            - [ ] Review the upstream changes before merging.
-          # GITHUB_TOKEN is a pull-triggered token; it cannot trigger the fork's own
-          # CI on the created PR, so review the merge commit's CI run instead.
+          fetch-depth: 0
+
+      - name: Fetch upstream
+        run: |
+          git remote add upstream https://github.com/iamgatz/Bone-2D.git
+          git fetch upstream main
+
+      - name: Check if fork is behind upstream
+        id: check
+        run: |
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo 'Already up to date with upstream; nothing to sync.'
+            echo 'behind=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Missing upstream commits:'
+            git log --oneline HEAD..upstream/main
+            echo 'behind=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create sync branch and merge upstream
+        if: steps.check.outputs.behind == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c sync/upstream-main
+          if ! git merge upstream/main --no-edit; then
+            # Keep the conflicts in the branch so the PR shows them for a human.
+            git add -A
+            git commit -m 'chore: sync with upstream main (unresolved merge conflicts)'
+          fi
+
+      - name: Push sync branch
+        if: steps.check.outputs.behind == 'true'
+        run: git push origin --force sync/upstream-main
+
+      - name: Open or update sync PR
+        if: steps.check.outputs.behind == 'true'
+        run: |
+          if gh pr list --head sync/upstream-main --state open --json number --jq '.[0].number' | grep -q .; then
+            echo 'A sync PR is already open; the force-push above updated its branch.'
+          else
+            gh pr create \
+              --base main \
+              --head sync/upstream-main \
+              --title 'chore: sync with upstream main' \
+              --body $'Automated weekly sync with upstream.\n- [ ] Review the upstream changes before merging.'
+          fi
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_PAT }}
