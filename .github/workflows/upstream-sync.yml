@@ -69,10 +69,11 @@ jobs:
       - name: Open or update sync PR
         if: steps.check.outputs.behind == 'true'
         run: |
-          if gh pr list --head sync/upstream-main --state open --json number --jq '.[0].number' | grep -q .; then
+          if gh pr list --repo "${{ github.repository }}" --head sync/upstream-main --state open --json number --jq '.[0].number' | grep -q .; then
             echo 'A sync PR is already open; the force-push above updated its branch.'
           else
             gh pr create \
+              --repo "${{ github.repository }}" \
               --base main \
               --head sync/upstream-main \
               --title 'chore: sync with upstream main' \
