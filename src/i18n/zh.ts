@@ -1975,6 +1975,9 @@ export const ZH: Record<string, string> = {
     '可导出给 Spine 用的骨架和图集，或将动画导出为 GIF 或视频。',
   Documentation: '文档',
   'Send feedback': '发送反馈',
+  'The name "Bone 2D", its logo and the fox Kit are reserved by the project; the code is MIT.':
+    '“Bone 2D”这一名称、其标志和狐狸 Kit 归本项目所有；代码采用 MIT 许可。',
+  'Name policy': '名称使用规定',
   'Show this window when the editor starts with an empty project': '编辑器以空项目启动时显示此窗口',
   'Drop PNG images into the window, then press': '将 PNG 图片拖入窗口，然后按',
   Tab: 'Tab',

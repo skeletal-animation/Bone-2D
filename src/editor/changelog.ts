@@ -13,6 +13,22 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.7.1',
+    date: '2026-12-10',
+    en: [
+      'The name "Bone 2D", its logo and the fox Kit are now reserved by the project, and the code stays MIT. A fork or a service built on the code must use its own name and branding. The rules are in TRADEMARK.md and NOTICE, the Welcome window links to them, and the README files say it too.',
+      'The license names the author next to the contributors. The logo and the pictures of Kit are no longer under MIT from this version on: all rights reserved, except for what TRADEMARK.md allows.',
+    ],
+    ru: [
+      'Название «Bone 2D», его логотип и лиса Kit теперь закреплены за проектом, код остаётся под MIT. Форк или сервис на основе кода должен использовать собственное название и оформление. Правила описаны в TRADEMARK.md и NOTICE, окно приветствия ссылается на них, об этом сказано и в README.',
+      'В лицензии автор указан рядом с участниками проекта. Логотип и картинки Kit с этой версии не под MIT: все права защищены, кроме разрешённого в TRADEMARK.md.',
+    ],
+    zh: [
+      '“Bone 2D”这一名称、其标志和狐狸 Kit 现已归项目所有，代码仍采用 MIT 许可。基于代码的分支或服务必须使用自己的名称和品牌。规则见 TRADEMARK.md 和 NOTICE，欢迎窗口附有链接，各语言 README 中也有说明。',
+      '许可证中在贡献者之外署上了作者。标志和 Kit 的图片从此版本起不再采用 MIT 许可：保留所有权利，TRADEMARK.md 允许的使用除外。',
+    ],
+  },
+  {
     version: '1.7',
     date: '2026-11-27',
     en: [

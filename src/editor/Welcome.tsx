@@ -139,6 +139,12 @@ export function WelcomeDialog() {
         />
         <span>Show this window when the editor starts with an empty project</span>
       </div>
+      <p className="muted mt">
+        The name "Bone 2D", its logo and the fox Kit are reserved by the project; the code is MIT.{' '}
+        <a href={`https://github.com/${REPO}/blob/main/TRADEMARK.md`} target="_blank" rel="noreferrer">
+          Name policy
+        </a>
+      </p>
     </Dialog>
   );
 }
