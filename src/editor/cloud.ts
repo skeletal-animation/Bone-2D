@@ -9,6 +9,7 @@
  *   editor -> parent  { type: "loaded" | "error", ... }                        how the load went
  *   parent -> editor  { type: "save-request" }                                 hand the project back
  *   editor -> parent  { type: "save", project: "<project file text>" }         the answer to save-request
+ *   parent -> editor  { type: "saved" }                                        the host saved it: clear the unsaved-changes flag
  *   editor -> parent  { type: "lang", lang }                                   the user switched the language in the editor
  *   parent -> editor  { type: "lang", lang }                                   the user switched it in the host page
  *   parent -> editor  { type: "comments", comments }                           review comments from the project's shares: imported onto the timelines
@@ -16,6 +17,7 @@
 import { getLang, setLang, subscribeLang } from '@/i18n';
 import { loadProjectText, serializeProject } from '@/store/project';
 import { importReviewComments } from '@/store/reviewActions';
+import { docStore } from '@/store/doc';
 import type { ReviewComment } from '@/core/review';
 
 const CHANNEL = 'bone2d';
@@ -48,6 +50,8 @@ export function initCloud(search: string) {
       serializeProject()
         .then((project) => send({ type: 'save', project }))
         .catch((err: Error) => send({ type: 'error', message: err.message }));
+    } else if (msg.type === 'saved') {
+      docStore.markSaved(); // the host stored the project: drop the unsaved-changes flag
     } else if (msg.type === 'lang' && (msg.lang === 'en' || msg.lang === 'zh')) {
       setLang(msg.lang);
     } else if (msg.type === 'comments' && Array.isArray(msg.comments)) {

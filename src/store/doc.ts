@@ -71,6 +71,12 @@ export class DocStore implements Store<Project> {
     this.emit();
   }
 
+  /** Clears the unsaved-changes flag without touching the history: the project was saved (the cloud host confirmed it). */
+  markSaved() {
+    this.dirty = false;
+    this.emit();
+  }
+
   update(label: string, recipe: (draft: Draft<Project>) => void) {
     const [next, patches, inverse] = produceWithPatches(this.state, (d) => {
       recipe(d);
