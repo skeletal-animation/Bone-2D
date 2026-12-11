@@ -8,11 +8,12 @@ import { toast } from '@/store/ui';
 import { Button, ColorSwatch, NumberField, SelectField, Toggle } from './ui/controls';
 import { Segmented } from './ui/Segmented';
 import { animationBox, frameCount, framesToWebm, frameToJpeg, frameToPng, joinBoxes, prepareRender } from './renderAnimation';
+import { framesToMp4 } from './framesToMp4';
 import { frameDelay } from '@/core/export/apng';
 import { sheetBuilder } from '@/core/export/spriteSheet';
 import type { Box, Prepared, RenderOptions } from './renderAnimation';
 
-type Format = 'gif' | 'apng' | 'sheet' | 'png' | 'jpeg' | 'webm';
+type Format = 'gif' | 'apng' | 'sheet' | 'png' | 'jpeg' | 'webm' | 'mp4';
 
 const FORMAT_NOTE: Record<Format, string> = {
   gif: 'One animated picture that plays anywhere. 256 colors, transparency is on or off.',
@@ -22,6 +23,7 @@ const FORMAT_NOTE: Record<Format, string> = {
   png: 'A ZIP with one PNG per frame, full color and soft transparency: for video editors and other tools.',
   jpeg: 'A ZIP with one JPEG per frame. Small files, no transparency: for previews and video editors.',
   webm: 'A video, recorded in real time by the browser (it takes as long as the animation). It has no transparency.',
+  mp4: 'An H.264 MP4 video, encoded in the browser from the rendered frames: plays anywhere, no transparency. The encoder downloads on first use (~25 MB).',
 };
 
 const sleep = () => new Promise((r) => setTimeout(r, 0)); // lets the window repaint between frames
@@ -58,7 +60,7 @@ export function ExportAnimation() {
   // the project may be swapped under the open window: then the first animation of the new one is shown
   const anim = doc.animations.find((a) => a.id === animId) ?? doc.animations[0] ?? null;
   const total = anim ? frameCount(anim.duration, +fps) : 1;
-  const solid = format === 'webm' || format === 'jpeg' || !transparent;
+  const solid = format === 'webm' || format === 'mp4' || format === 'jpeg' || !transparent;
   const background = useMemo(() => (solid ? bg : null), [solid, bg]);
   const every = format === 'sheet' && allAnims && doc.animations.length > 1;
 
@@ -162,6 +164,13 @@ export function ExportAnimation() {
           () => cancel.current,
         );
         if (!cancel.current) downloadBlob(blob, `${base}.webm`);
+      } else if (format === 'mp4') {
+        const blob = await framesToMp4(
+          prepared,
+          (n) => setProgress(n),
+          () => cancel.current,
+        );
+        if (blob && !cancel.current) downloadBlob(blob, `${base}.mp4`);
       } else if (format === 'gif') {
         const frames: Uint8ClampedArray[] = [];
         for (let i = 0; i < prepared.count && !cancel.current; i++) {
@@ -245,6 +254,7 @@ export function ExportAnimation() {
             { value: 'png', label: 'PNG frames', tone: 'plain' },
             { value: 'jpeg', label: 'JPEG frames', tone: 'plain' },
             { value: 'webm', label: 'WebM video', tone: 'plain' },
+            { value: 'mp4', label: 'MP4 video', tone: 'plain' },
           ]}
         />
         <label>Frame rate</label>
@@ -327,8 +337,8 @@ export function ExportAnimation() {
         />
         <label>Background</label>
         <div className="hstack">
-          {format !== 'webm' && format !== 'jpeg' && <Toggle on={transparent} onChange={setTransparent} title="Transparent background" />}
-          {format !== 'webm' && format !== 'jpeg' && <span className="dim">Transparent</span>}
+          {format !== 'webm' && format !== 'mp4' && format !== 'jpeg' && <Toggle on={transparent} onChange={setTransparent} title="Transparent background" />}
+          {format !== 'webm' && format !== 'mp4' && format !== 'jpeg' && <span className="dim">Transparent</span>}
           {solid && <ColorSwatch value={bg} onChange={setBg} title="Background color" />}
         </div>
       </div>
