@@ -3,16 +3,20 @@
  * exports use) and encodes them with ffmpeg.wasm into an H.264 MP4.
  *
  * ffmpeg.wasm is ~32 MB, so it is not bundled: the first export fetches the
- * worker bootstrap and the WebAssembly core from FFMPEG_BASE (our Pages CDN by
- * default, overridable with VITE_FFMPEG_BASE). A browser cannot spawn a
+ * worker bootstrap and the JS part of the core from FFMPEG_BASE (our Pages
+ * CDN by default, overridable with VITE_FFMPEG_BASE) and the WebAssembly from
+ * FFMPEG_WASM (unpkg: Pages caps assets at 25 MiB). A browser cannot spawn a
  * cross-origin worker, so the bootstrap runs from a Blob URL; it pulls the
  * core with importScripts (no CORS for classic scripts) and the core fetches
- * its wasm with CORS, which FFMPEG_BASE serves. Everything stays in the browser.
+ * its wasm with CORS, which both hosts serve. Everything stays in the browser.
  */
 import type { Prepared } from './renderAnimation';
 import { frameToPng } from './renderAnimation';
 
 const FFMPEG_BASE = (import.meta.env.VITE_FFMPEG_BASE as string | undefined) || 'https://skeletal.cloud/ffmpeg';
+/** The 32 MB wasm cannot be hosted on Pages (25 MiB asset limit): default to unpkg, overridable with VITE_FFMPEG_WASM. */
+const FFMPEG_WASM =
+  (import.meta.env.VITE_FFMPEG_WASM as string | undefined) || 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm';
 
 /** The message protocol of ffmpeg.wasm's worker bootstrap (814.ffmpeg.js). */
 const T = {
@@ -83,7 +87,7 @@ class WorkerFfmpeg implements FfmpegClient {
     const objectUrl = URL.createObjectURL(blob);
     const client = new WorkerFfmpeg(new Worker(objectUrl));
     URL.revokeObjectURL(objectUrl);
-    await client.call(T.LOAD, { coreURL: `${base}/ffmpeg-core.js` });
+    await client.call(T.LOAD, { coreURL: `${base}/ffmpeg-core.js`, wasmURL: FFMPEG_WASM });
     return client;
   }
 
@@ -141,11 +145,7 @@ const sleep = () => new Promise((r) => setTimeout(r, 0)); // lets the window rep
  * `onProgress` gets 0..0.5 for rendering the frames and 0.5..1 for the encode.
  * Returns null when `cancelled()` turns true.
  */
-export async function framesToMp4(
-  prepared: Prepared,
-  onProgress: (done: number) => void,
-  cancelled: () => boolean,
-): Promise<Blob | null> {
+export async function framesToMp4(prepared: Prepared, onProgress: (done: number) => void, cancelled: () => boolean): Promise<Blob | null> {
   const ffmpeg = await loadFfmpeg();
   const frames: string[] = [];
   const out = `render-${Date.now()}.mp4`;
@@ -164,12 +164,18 @@ export async function framesToMp4(
       // H.264 4:2:0 needs even sides; the pad is a no-op for even frames
       const ret = await ffmpeg.exec([
         '-y',
-        '-framerate', String(prepared.fps),
-        '-i', 'frame_%04d.png',
-        '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2',
-        '-c:v', 'libx264',
-        '-pix_fmt', 'yuv420p',
-        '-crf', '20',
+        '-framerate',
+        String(prepared.fps),
+        '-i',
+        'frame_%04d.png',
+        '-vf',
+        'pad=ceil(iw/2)*2:ceil(ih/2)*2',
+        '-c:v',
+        'libx264',
+        '-pix_fmt',
+        'yuv420p',
+        '-crf',
+        '20',
         out,
       ]);
       if (ret !== 0) throw new Error(`ffmpeg failed with code ${ret}`);

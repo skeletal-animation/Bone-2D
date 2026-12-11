@@ -337,7 +337,9 @@ export function ExportAnimation() {
         />
         <label>Background</label>
         <div className="hstack">
-          {format !== 'webm' && format !== 'mp4' && format !== 'jpeg' && <Toggle on={transparent} onChange={setTransparent} title="Transparent background" />}
+          {format !== 'webm' && format !== 'mp4' && format !== 'jpeg' && (
+            <Toggle on={transparent} onChange={setTransparent} title="Transparent background" />
+          )}
           {format !== 'webm' && format !== 'mp4' && format !== 'jpeg' && <span className="dim">Transparent</span>}
           {solid && <ColorSwatch value={bg} onChange={setBg} title="Background color" />}
         </div>
