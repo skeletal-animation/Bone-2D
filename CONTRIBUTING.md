@@ -1,4 +1,4 @@
-# Contributing to Bone 2D
+# Contributing to Skeletal Animation Cloud
 
 Thank you for looking. Bug reports with a project file are the most useful contribution; code, documentation and translations are welcome too.
 

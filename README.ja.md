@@ -1,4 +1,4 @@
-# Bone 2D
+# Skeletal Animation Cloud
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
@@ -23,7 +23,7 @@
 - **安心して試せる：** 300 ステップの元に戻す、比較したり一部を取り込んだりできるチェックポイント、自動バックアップ。
 - **アカウントもサーバーも不要：** コマンドラインからも使えます（`npm run cli`）。
 
-エディターで `Ctrl+K` を押すとコマンドパレットが開きます。Spine にある機能と Bone 2D にある機能の項目ごとの比較：[docs/SPINE_PARITY.md](docs/SPINE_PARITY.md)。
+エディターで `Ctrl+K` を押すとコマンドパレットが開きます。Spine にある機能と Skeletal Animation Cloud にある機能の項目ごとの比較：[docs/SPINE_PARITY.md](docs/SPINE_PARITY.md)。
 
 ## ローカルで実行する
 
@@ -78,7 +78,7 @@ Issue とプルリクエストを歓迎します。プロジェクトファイ�
 
 ## 注意事項
 
-Bone 2D は独立したプロジェクトです。Esoteric Software とは関係ありません。「Spine」は同社の製品および商標であり、ここでは Bone 2D が読み書きするファイル形式を示すためにのみ名前を挙げています。ゲームで公式の Spine ランタイムを使用する場合は、それぞれのライセンスが適用されます。
+Skeletal Animation Cloud は独立したプロジェクトです。Esoteric Software とは関係ありません。「Spine」は同社の製品および商標であり、ここでは Skeletal Animation Cloud が読み書きするファイル形式を示すためにのみ名前を挙げています。ゲームで公式の Spine ランタイムを使用する場合は、それぞれのライセンスが適用されます。
 
 ## ライセンス
 

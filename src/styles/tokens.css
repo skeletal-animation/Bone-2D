@@ -1,5 +1,5 @@
 /*
- * Design tokens of Bone 2D.
+ * Design tokens of Skeletal Animation Cloud.
  *
  * Every colour, size, type step, layer and duration of the interface is named here; app.css and the components use the names,
  * and the canvas code (viewport overlay, dopesheet, graph editor) reads the same values through src/editor/ui/tokens.ts,

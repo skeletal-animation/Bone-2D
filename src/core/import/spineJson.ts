@@ -1,6 +1,6 @@
 /**
- * Spine 4.3 JSON -> Bone 2D project. The structure follows what the official 4.3 `SkeletonJson` reads, so files exported
- * by Spine itself (and by Bone 2D) open. Things Bone 2D has no model for — physics constraints, sequences, draw order
+ * Spine 4.3 JSON -> Skeletal Animation Cloud project. The structure follows what the official 4.3 `SkeletonJson` reads, so files exported
+ * by Spine itself (and by Skeletal Animation Cloud) open. Things Skeletal Animation Cloud has no model for — physics constraints, sequences, draw order
  * folders — are skipped and reported in `warnings`.
  * Images are not part of the JSON: attachments keep their region `path`; pixels come from an atlas (see atlas.ts).
  */
@@ -434,7 +434,7 @@ export function importSpineJson(input: unknown, name = 'imported'): SpineImportR
       constraintByName.set(cname, c);
       doc.constraints.push(c);
     } else {
-      warn(`${type || 'unknown'} constraint "${cname}" is not supported by Bone 2D and was skipped`);
+      warn(`${type || 'unknown'} constraint "${cname}" is not supported by Skeletal Animation Cloud and was skipped`);
     }
   }
 

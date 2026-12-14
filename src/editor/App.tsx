@@ -135,7 +135,7 @@ function TopBar() {
             <circle cx="23" cy="22" r="2.6" fill="currentColor" />
           </svg>
         </span>
-        Bone 2D
+        Skeletal Animation Cloud
       </div>
       <input
         className="project-name"
@@ -589,10 +589,10 @@ function HelpDialog() {
   useSettings((s) => s.toolKeys);
   useSettings((s) => s.keyMap);
   return (
-    <Dialog title="Bone 2D — shortcuts" onClose={() => uiStore.patch({ helpOpen: false })} width={720}>
+    <Dialog title="Skeletal Animation Cloud — shortcuts" onClose={() => uiStore.patch({ helpOpen: false })} width={720}>
       <p className="hint-text flush mb">
-        Bone 2D is a browser-based 2D skeletal animation editor. Build a rig in <b>Setup</b>, pose and key it in <b>Animate</b>, then export
-        a Spine 4.3 compatible skeleton + atlas.
+        Skeletal Animation Cloud is a browser-based 2D skeletal animation editor. Build a rig in <b>Setup</b>, pose and key it in{' '}
+        <b>Animate</b>, then export a Spine 4.3 compatible skeleton + atlas.
       </p>
       <h3 className="section-label">Lessons</h3>
       <div className="hstack wrap mb">

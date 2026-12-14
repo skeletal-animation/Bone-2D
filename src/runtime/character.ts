@@ -61,7 +61,7 @@ interface Track {
 const DEFAULT_MIX = 0.2;
 
 export function createCharacter(data: CharacterData) {
-  if (data?.bone2d !== 1) throw new Error('Not a Bone 2D character file');
+  if (data?.bone2d !== 1) throw new Error('Not a Skeletal Animation Cloud character file');
   const doc = data.skeleton;
   const compiled = compileSkeleton(doc);
   const skeleton = createSkeleton(compiled, null);

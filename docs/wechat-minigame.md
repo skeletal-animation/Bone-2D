@@ -1,10 +1,10 @@
-# 微信小游戏 + Bone 2D / Spine 动画接入指南
+# 微信小游戏 + Skeletal Animation Cloud / Spine 动画接入指南
 
-用 Bone 2D 做好的骨骼动画，怎么放进微信小游戏？本文覆盖导出设置、运行时加载、包体积与性能。
+用 Skeletal Animation Cloud 做好的骨骼动画，怎么放进微信小游戏？本文覆盖导出设置、运行时加载、包体积与性能。
 
 ## 1. 导出
 
-在 Bone 2D 的导出窗口勾选 **微信小游戏（WeChat mini game）**，会：
+在 Skeletal Animation Cloud 的导出窗口勾选 **微信小游戏（WeChat mini game）**，会：
 
 - 套用适合小游戏的图集设置：单页 ≤ 2048 px、2 的幂（pot）、相同图片合并（alias）、内边距 2 px
 - 在 ZIP 里附一份中文 `README.wechat.md`（平台限制 + 接入说明）
@@ -36,7 +36,7 @@ const state = new spine.AnimationState(new spine.AnimationStateData(skeletonData
 // 每帧: state.update(dt); state.apply(skeleton); skeleton.updateWorldTransform(); renderer.draw(skeleton);
 ```
 
-> **许可提示**：Spine Runtimes 是 Esoteric Software LLC 的软件，受其许可协议约束。商用游戏使用官方运行时前，请自行确认满足许可要求。Bone 2D 与 Esoteric Software LLC 无任何关联。
+> **许可提示**：Spine Runtimes 是 Esoteric Software LLC 的软件，受其许可协议约束。商用游戏使用官方运行时前，请自行确认满足许可要求。Skeletal Animation Cloud 与 Esoteric Software LLC 无任何关联。
 
 ## 4. 性能与包体积（Cocos 论坛高频痛点）
 
@@ -55,6 +55,6 @@ const state = new spine.AnimationState(new spine.AnimationStateData(skeletonData
 
 ## 6. 相关链接
 
-- Bone 2D 在线编辑器：<https://editor.skeletal.cloud/>
+- Skeletal Animation Cloud 在线编辑器：<https://editor.skeletal.cloud/>
 - Spine 官方运行时：<https://github.com/esotericsoftware/spine-runtimes>
 - 微信小游戏官方文档（包大小/分包）：<https://developers.weixin.qq.com/minigame/dev/guide/>

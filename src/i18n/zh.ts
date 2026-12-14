@@ -3,7 +3,7 @@
  * matched part of the key, `{1}`, `{2}` take a part by position. Terms follow the ones Chinese users know from Spine.
  */
 export const ZH: Record<string, string> = {
-  'Bone 2D': 'Bone 2D',
+  'Skeletal Animation Cloud': 'Skeletal Animation Cloud',
   'New project': '新建项目',
   'Open…': '打开…',
   Save: '保存',
@@ -71,8 +71,9 @@ export const ZH: Record<string, string> = {
   'and drag to draw bones.': '并拖动即可绘制骨骼。',
   'Load the demo rig': '载入示例骨架',
   'a finished character with IK legs and a walk cycle': '一个带 IK 腿部和行走循环的完整角色',
-  'Bone 2D — shortcuts': 'Bone 2D — 快捷键',
-  'Bone 2D is a browser-based 2D skeletal animation editor. Build a rig in': 'Bone 2D 是一款在浏览器中运行的 2D 骨骼动画编辑器。在',
+  'Skeletal Animation Cloud — shortcuts': 'Skeletal Animation Cloud — 快捷键',
+  'Skeletal Animation Cloud is a browser-based 2D skeletal animation editor. Build a rig in':
+    'Skeletal Animation Cloud 是一款在浏览器中运行的 2D 骨骼动画编辑器。在',
   ', pose and key it in': '模式中搭建骨架，在',
   ', then export a Spine 4.3 compatible skeleton + atlas.': '模式中摆姿势并打关键帧，然后导出兼容 Spine 4.3 的骨架和图集。',
   'Translate · Rotate · Scale': '移动 · 旋转 · 缩放',
@@ -545,7 +546,8 @@ export const ZH: Record<string, string> = {
   'slider "{}" was skipped: its bone "{}" does not exist': '滑块“{1}”已跳过：骨骼“{2}”不存在',
   'path constraint "{}" was skipped: a bone or its slot is missing': '路径约束“{}”已跳过：缺少骨骼或插槽',
   'physics constraint "{}" was skipped: its bone "{}" does not exist': '物理约束“{1}”已跳过：骨骼“{2}”不存在',
-  '{} constraint "{}" is not supported by Bone 2D and was skipped': 'Bone 2D 不支持 {1} 约束“{2}”，已跳过',
+  '{} constraint "{}" is not supported by Skeletal Animation Cloud and was skipped':
+    'Skeletal Animation Cloud 不支持 {1} 约束“{2}”，已跳过',
   'skin "{}": attachments of the unknown slot "{}" were skipped': '皮肤“{1}”：未知插槽“{2}”的附件已跳过',
   'linked mesh "{}" was skipped: its source mesh "{}" does not exist': '链接网格“{1}”已跳过：来源网格“{2}”不存在',
   'slider "{}": its animation "{}" does not exist': '滑块“{1}”：动画“{2}”不存在',
@@ -822,7 +824,7 @@ export const ZH: Record<string, string> = {
   '{#} image could not be read': '{} 张图片无法读取',
   '{#} images could not be read': '{} 张图片无法读取',
   'Could not open the file: {}': '无法打开文件：{}',
-  'Not a Bone 2D project file': '不是 Bone 2D 项目文件',
+  'Not a Skeletal Animation Cloud project file': '不是 Skeletal Animation Cloud 项目文件',
   'Imported "{}" — {#} note (see the console)': '已导入“{}” — {} 条说明（见控制台）',
   'Imported "{}" — {#} notes (see the console)': '已导入“{}” — {} 条说明（见控制台）',
   'Imported "{}"': '已导入“{}”',
@@ -1822,7 +1824,7 @@ export const ZH: Record<string, string> = {
   'Load export settings from a file': '从文件载入导出设置',
   'Export settings saved': '导出设置已保存',
   'Export settings loaded': '导出设置已载入',
-  'That file is not a Bone 2D export settings file': '该文件不是 Bone 2D 导出设置文件',
+  'That file is not a Skeletal Animation Cloud export settings file': '该文件不是 Skeletal Animation Cloud 导出设置文件',
   'Filter by name': '按名称筛选',
   'Clear the filter': '清除筛选',
   'Reset pose': '重置姿势',
@@ -1954,7 +1956,7 @@ export const ZH: Record<string, string> = {
   'A page that plays the export with the official Spine player': '用官方 Spine 播放器播放导出结果的页面',
   'Animations to export': '要导出的动画',
   'Welcome screen': '欢迎界面',
-  'Welcome to Bone 2D': '欢迎使用 Bone 2D',
+  'Welcome to Skeletal Animation Cloud': '欢迎使用 Skeletal Animation Cloud',
   'Welcome window': '欢迎窗口',
   'Shown when the editor starts with an empty project': '编辑器以空项目启动时显示',
   'A 2D skeletal animation editor that runs in the browser and exports Spine 4.3 files. Nothing to install: everything stays on your computer.':
@@ -2244,7 +2246,7 @@ export const ZH: Record<string, string> = {
     '与项目文件对比：项目的另一个版本（旧存档或另一份副本）',
   'Copy the list of changes as text (to paste into a message)': '将改动列表复制为文本（便于粘贴到消息里）',
   'Changes copied': '改动列表已复制',
-  'This is not a Bone 2D project file': '这不是 Bone 2D 项目文件',
+  'This is not a Skeletal Animation Cloud project file': '这不是 Skeletal Animation Cloud 项目文件',
   'A project file cannot be restored here: open it as a project': '项目文件无法在此恢复：请作为项目打开',
   'Compared with {}: +{} −{} ~{}': '与 {} 对比：+{} −{} ~{}',
   '{} has the same skeleton': '{} 的骨架相同',

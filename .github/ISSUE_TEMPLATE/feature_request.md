@@ -7,7 +7,7 @@ labels: enhancement
 **What are you trying to do**
 Describe the work, not the button: what takes you too long or cannot be done now.
 
-**How do you do it today** (in Bone 2D or in another editor)
+**How do you do it today** (in Skeletal Animation Cloud or in another editor)
 
 **What would help**
 

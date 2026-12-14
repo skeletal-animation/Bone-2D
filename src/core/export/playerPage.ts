@@ -63,7 +63,7 @@ export function playerPageHtml(payload: PlayerPayload, script: string): string {
 <div id="dlg" hidden><div id="dlgbox" role="dialog" aria-label="Comment"><div id="dlghead"></div><p id="bonehint">Click a bone in the picture to point the comment at it</p><div id="bonerow" hidden><span id="bone"></span><button id="bonex" type="button" title="Do not point at a bone">×</button></div><input id="who" type="text" maxlength="60" placeholder="Your name" aria-label="Your name"><textarea id="what" rows="4" maxlength="2000" placeholder="What should change here?" aria-label="Comment"></textarea><ol id="mine"></ol><div class="row"><button id="dcancel" type="button">Close</button><button id="dsave" type="button">Add comment</button></div></div></div>
 <script id="b2d-data" type="application/json">${safeJson(payload)}</script>
 <script>
-// Made with Bone 2D (https://github.com/iamgatz/Bone-2D). Everything this page needs is inside it.
+// Made with Skeletal Animation Cloud (https://github.com/iamgatz/Bone-2D). Everything this page needs is inside it.
 ${script.replace(/<\/script/gi, '<\\/script')}
 </script>
 </body></html>

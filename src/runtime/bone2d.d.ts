@@ -1,4 +1,4 @@
-/** Types of the Bone 2D web player (bone2d.js). */
+/** Types of the Skeletal Animation Cloud web player (bone2d.js). */
 
 /** The character file the editor saves. Its insides belong to the player of the same export. */
 export interface CharacterData {

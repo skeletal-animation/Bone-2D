@@ -1,6 +1,6 @@
 # Code of Conduct
 
-We want Bone 2D to be a friendly place for everyone who animates, codes, translates or just asks a question.
+We want Skeletal Animation Cloud to be a friendly place for everyone who animates, codes, translates or just asks a question.
 
 - Be kind and assume good intent. Disagree with the idea, not the person.
 - No harassment, insults or discrimination of any kind.

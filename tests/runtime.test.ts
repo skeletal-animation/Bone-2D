@@ -179,7 +179,7 @@ describe('the web player', () => {
     const hero = createCharacter(data());
     expect(() => hero.play('fly')).toThrow(/There are: /);
     expect(() => hero.setSkin('gold')).toThrow(/No skin "gold"/);
-    expect(() => createCharacter({} as CharacterData)).toThrow(/Not a Bone 2D/);
+    expect(() => createCharacter({} as CharacterData)).toThrow(/Not a Skeletal Animation Cloud/);
   });
 
   it('simulates physics, from rest after a reset', () => {

@@ -1,4 +1,4 @@
-# Bone 2D
+# Skeletal Animation Cloud
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -23,7 +23,7 @@ The first time you open the demo, a two-minute interactive lesson ("Bring the fo
 - **Safe to experiment:** 300 undo steps, checkpoints to compare with and take parts from, automatic backups.
 - **No account, no server:** also usable from the command line (`npm run cli`).
 
-Press `Ctrl+K` in the editor for the command palette. What Spine has and Bone 2D has, row by row: [docs/SPINE_PARITY.md](docs/SPINE_PARITY.md).
+Press `Ctrl+K` in the editor for the command palette. What Spine has and Skeletal Animation Cloud has, row by row: [docs/SPINE_PARITY.md](docs/SPINE_PARITY.md).
 
 ## Run it locally
 
@@ -78,7 +78,7 @@ Issues and pull requests are welcome; a bug report with a project file is the mo
 
 ## Notes
 
-Bone 2D is an independent project. It is not affiliated with Esoteric Software; "Spine" is their product and trademark, named here only to say which file format Bone 2D reads and writes. Using the official Spine runtimes in a game is covered by their own license.
+Skeletal Animation Cloud is an independent project. It is not affiliated with Esoteric Software; "Spine" is their product and trademark, named here only to say which file format Skeletal Animation Cloud reads and writes. Using the official Spine runtimes in a game is covered by their own license.
 
 ## License
 

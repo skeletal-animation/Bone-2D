@@ -11,7 +11,7 @@ describe('wechatGuide', () => {
     expect(text).toContain('20 MB');
     expect(text).toContain('spine-ts');
     expect(text).toContain('Esoteric Software LLC');
-    expect(text).toContain('Bone 2D 与 Esoteric Software LLC 无任何关联');
+    expect(text).toContain('Skeletal Animation Cloud 与 Esoteric Software LLC 无任何关联');
   });
 
   it('prepends the intro paragraph when given', () => {

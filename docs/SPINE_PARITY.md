@@ -1,4 +1,4 @@
-# Spine and Bone 2D: feature by feature
+# Spine and Skeletal Animation Cloud: feature by feature
 
 The list of Spine features comes from its documentation (esotericsoftware.com/spine-user-guide and the view pages, read 2026-11-19), not from memory. Our column is checked against the code.
 Marks: ✅ present · 🟡 partly · ❌ absent · ⛔ not planned (the reason is in the row). The gaps from this table were closed in versions 0.53, 0.54 and 0.55 (see "What remains" at the bottom).

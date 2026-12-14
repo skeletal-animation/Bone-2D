@@ -4,7 +4,7 @@ A short map for someone who wants to change the code.
 
 ## The idea
 
-Bone 2D is a skeletal animation editor whose **document is plain data** and whose **solver is our own code that is checked against the official Spine 4.3 runtime**.
+Skeletal Animation Cloud is a skeletal animation editor whose **document is plain data** and whose **solver is our own code that is checked against the official Spine 4.3 runtime**.
 Everything that decides how a skeleton looks lives in `src/core` and has no DOM, so it runs in the browser, in the tests and in the command line the same way.
 
 ```

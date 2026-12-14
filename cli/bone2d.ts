@@ -1,5 +1,5 @@
 /**
- * Command line for Bone 2D projects: export the Spine skeleton data without opening the editor (a build step, CI), and check a project.
+ * Command line for Skeletal Animation Cloud projects: export the Spine skeleton data without opening the editor (a build step, CI), and check a project.
  *
  *   npm run cli -- export project.bone2d [outDir] [--format json|binary] [--scale 0.5] [--pretty] [--no-nonessential] [--no-images]
  *   npm run cli -- info project.bone2d
@@ -42,7 +42,7 @@ export interface Io {
   err: (text: string) => void;
 }
 
-const HELP = `Bone 2D command line
+const HELP = `Skeletal Animation Cloud command line
 
   export <project> [outDir]   write the Spine ${SPINE_VERSION} skeleton data and the pictures of a project
       --format json|binary    skeleton file format (default json)
@@ -67,7 +67,7 @@ const HELP = `Bone 2D command line
       --filter linear|nearest how the engine should smooth the atlas (default linear)
   unpack <atlas> [outDir]     cut the pictures out of an atlas and its pages (PNG pages only), trimmed borders restored
       --keep-pma              leave a premultiplied page as it is instead of turning it back to straight alpha
-  import <skeleton> <out>     Spine .json / .skel (4.0 - 4.3) and its .atlas (same name, or --atlas <file>) as a Bone 2D project
+  import <skeleton> <out>     Spine .json / .skel (4.0 - 4.3) and its .atlas (same name, or --atlas <file>) as a Skeletal Animation Cloud project
   clean <project> <out>       write a copy with the keys that change nothing taken out
   info <project>              what the project holds
   check <project>             find and list what is damaged in it (exit code 1 when something is)
@@ -83,7 +83,7 @@ interface ProjectFile {
 /** A project file read the way the editor does, without touching the pictures: the project (migrated, not repaired) and the picture data URLs. */
 export function readProjectFile(text: string): ProjectFile {
   const file = JSON.parse(text) as ProjectFile;
-  if ((file.bone2d !== 1 && file.marrow !== 1) || !file.project?.skeleton) throw new Error('Not a Bone 2D project file');
+  if ((file.bone2d !== 1 && file.marrow !== 1) || !file.project?.skeleton) throw new Error('Not a Skeletal Animation Cloud project file');
   return file;
 }
 

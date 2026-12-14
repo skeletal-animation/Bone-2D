@@ -13,8 +13,9 @@ export interface GameFile {
 const fileName = (name: string) => name.replace(/[^\p{L}\p{N}-]+/gu, '_').replace(/^_+|_+$/g, '') || 'character';
 
 const LICENSE = `/*!
- * Bone 2D web player. https://github.com/iamgatz/Bone-2D
+ * Skeletal Animation Cloud web player. https://github.com/iamgatz/Bone-2D
  * MIT License. Copyright (c) 2026 Bone 2D contributors
+ * Modifications Copyright (c) 2026 Skeletal Animation Cloud contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files
  * (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,

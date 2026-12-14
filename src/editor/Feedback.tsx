@@ -19,7 +19,7 @@ const ENDPOINT = (import.meta.env.VITE_FEEDBACK_ENDPOINT as string | undefined) 
 function environment(): string {
   const nav = typeof navigator !== 'undefined' ? navigator : undefined;
   return [
-    `Bone 2D v${LATEST}`,
+    `Skeletal Animation Cloud v${LATEST}`,
     SITE,
     `language: ${getLang()}`,
     nav ? `browser: ${nav.userAgent}` : '',

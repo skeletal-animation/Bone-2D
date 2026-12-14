@@ -147,7 +147,7 @@ describe('atlas parser', () => {
 });
 
 describe('Spine JSON import: files made by Spine itself', () => {
-  // Hand written in the style of a 4.3 export: defaults omitted, separate axis timelines, draw order offsets, extras Bone 2D lacks.
+  // Hand written in the style of a 4.3 export: defaults omitted, separate axis timelines, draw order offsets, extras Skeletal Animation Cloud lacks.
   const spine = {
     skeleton: { hash: 'x', spine: '4.3.20', x: 0, y: 0, width: 10, height: 10, fps: 24 },
     bones: [
@@ -282,7 +282,7 @@ describe('Spine JSON import: files made by Spine itself', () => {
     expect(ik?.type === 'ik' && ik.bendPositive).toBe(false);
   });
 
-  it('turns weighted vertices, linked meshes and skins into Bone 2D structures', () => {
+  it('turns weighted vertices, linked meshes and skins into Skeletal Animation Cloud structures', () => {
     const arm = d.skins[0].attachments[d.slots[1].id].arm;
     expect(arm.type).toBe('mesh');
     if (arm.type !== 'mesh') return;

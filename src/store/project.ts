@@ -51,7 +51,7 @@ export async function serializeProject(): Promise<string> {
   return JSON.stringify(file);
 }
 
-/** The project a project file holds with its pictures (name -> data URL), read without opening it (nothing in the editor changes). Null when the text is not a Bone 2D project file. */
+/** The project a project file holds with its pictures (name -> data URL), read without opening it (nothing in the editor changes). Null when the text is not a Skeletal Animation Cloud project file. */
 export function readProjectWithPictures(text: string): { project: Project; pictures: Record<string, string> } | null {
   try {
     const file = JSON.parse(text) as ProjectFile;
@@ -71,7 +71,7 @@ export function readProjectWithPictures(text: string): { project: Project; pictu
   }
 }
 
-/** The project a project file holds, read without opening it (nothing in the editor changes). Null when the text is not a Bone 2D project file. */
+/** The project a project file holds, read without opening it (nothing in the editor changes). Null when the text is not a Skeletal Animation Cloud project file. */
 export function readProjectFile(text: string): Project | null {
   return readProjectWithPictures(text)?.project ?? null;
 }
@@ -115,7 +115,7 @@ export async function restoreBackup(id: string): Promise<boolean> {
 export async function loadProjectText(text: string): Promise<LoadReport> {
   if (docStore.dirty) void backupCurrent('open'); // unsaved work is not lost by opening something else
   const file = JSON.parse(text) as ProjectFile;
-  if ((file.bone2d !== 1 && file.marrow !== 1) || !file.project?.skeleton) throw new Error('Not a Bone 2D project file');
+  if ((file.bone2d !== 1 && file.marrow !== 1) || !file.project?.skeleton) throw new Error('Not a Skeletal Animation Cloud project file');
   // Everything that can fail happens BEFORE the open project is touched: a damaged file must never wipe the session.
   const failedImages: string[] = [];
   // all pictures at once: the browser decodes them off the main thread, so a rig of many pictures opens in the time of the slowest one
@@ -244,7 +244,7 @@ export async function saveProjectFile(saveAs = false) {
     try {
       const handle = await picker({
         suggestedName: `${name}.bone2d`,
-        types: [{ description: 'Bone 2D project', accept: { 'application/json': ['.bone2d'] } }],
+        types: [{ description: 'Skeletal Animation Cloud project', accept: { 'application/json': ['.bone2d'] } }],
       });
       await writeTo(handle, blob);
       currentHandle = handle;
@@ -298,7 +298,9 @@ export async function openProjectFile() {
   const pick = pickers().showOpenFilePicker;
   if (pick) {
     try {
-      const [handle] = await pick({ types: [{ description: 'Bone 2D project', accept: { 'application/json': ['.bone2d', '.marrow'] } }] });
+      const [handle] = await pick({
+        types: [{ description: 'Skeletal Animation Cloud project', accept: { 'application/json': ['.bone2d', '.marrow'] } }],
+      });
       if (handle) await openHandle(handle);
       return;
     } catch (e) {

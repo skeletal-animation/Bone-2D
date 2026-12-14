@@ -48,7 +48,7 @@ export function WelcomeDialog() {
     void fn();
   };
   return (
-    <Dialog title="Welcome to Bone 2D" width={680} onClose={close}>
+    <Dialog title="Welcome to Skeletal Animation Cloud" width={680} onClose={close}>
       <div className="welcome-intro">
         <p className="hint-text flush">
           A 2D skeletal animation editor that runs in the browser and exports Spine 4.3 files. Nothing to install: everything stays on your

@@ -50,7 +50,7 @@ export function buildPlayerPage(
   opts: { smooth?: boolean } = {},
 ): { html: string; missing: string[]; bytes: number } {
   const { images, missing } = pictures(doc);
-  const payload: PlayerPayload = { title: doc.name || 'Bone 2D', skeleton: doc, images, smooth: opts.smooth ?? true };
+  const payload: PlayerPayload = { title: doc.name || 'Skeletal Animation Cloud', skeleton: doc, images, smooth: opts.smooth ?? true };
   const html = playerPageHtml(payload, playerScript);
   return { html, missing, bytes: html.length };
 }

@@ -2,7 +2,7 @@
  * WeChat mini game export: the recommended export settings for the platform, and a Chinese setup guide
  * (`README.wechat.md`) that goes into the export ZIP next to the Spine data.
  *
- * The guide points to the official Spine runtimes for playback: Bone 2D does not bundle them (see the
+ * The guide points to the official Spine runtimes for playback: Skeletal Animation Cloud does not bundle them (see the
  * Spine Runtimes license), so the text tells the reader to check that license themselves.
  */
 import type { ExportSettings } from './settings';
@@ -23,7 +23,7 @@ const GUIDE_FILE = 'README.wechat.md';
 export function wechatGuide(base: string, intro = ''): string {
   return `${intro ? `${intro}\n\n` : ''}# 微信小游戏接入说明
 
-这个压缩包/文件夹由 [Bone 2D](https://editor.skeletal.cloud/) 导出，包含 Spine 4.3 数据（\`${base}.json\`）、纹理图集（\`${base}.atlas\` + PNG 页）和图片。
+这个压缩包/文件夹由 [Skeletal Animation Cloud](https://editor.skeletal.cloud/) 导出，包含 Spine 4.3 数据（\`${base}.json\`）、纹理图集（\`${base}.atlas\` + PNG 页）和图片。
 
 ## 微信小游戏平台限制
 
@@ -43,7 +43,7 @@ const atlas = new spine.TextureAtlas(
 );
 \`\`\`
 
-> **许可提示**：Spine Runtimes 是 Esoteric Software LLC 的软件，受其许可协议约束（esotericsoftware.com/spine-editor-license）。在商业游戏里使用官方运行时前，请自行确认你已满足其许可要求。Bone 2D 与 Esoteric Software LLC 无任何关联。
+> **许可提示**：Spine Runtimes 是 Esoteric Software LLC 的软件，受其许可协议约束（esotericsoftware.com/spine-editor-license）。在商业游戏里使用官方运行时前，请自行确认你已满足其许可要求。Skeletal Animation Cloud 与 Esoteric Software LLC 无任何关联。
 
 ## 性能建议（针对小游戏）
 

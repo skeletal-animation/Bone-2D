@@ -14,7 +14,7 @@ export function openPopout(background: [number, number, number]): Window | null 
   const w = window.open('', 'bone2d-preview', 'popup=yes,width=640,height=640');
   if (!w) return null;
   const bg = `rgb(${background.map((c) => Math.round(c * 255)).join(',')})`;
-  w.document.title = 'Bone 2D · Preview';
+  w.document.title = 'Skeletal Animation Cloud · Preview';
   w.document.body.style.cssText = `margin:0;overflow:hidden;background:${bg}`;
   const canvas = w.document.createElement('canvas');
   canvas.id = 'c';

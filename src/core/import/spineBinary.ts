@@ -1,6 +1,6 @@
 /**
  * Spine 4.3 binary (`.skel`) reader. It does not build a skeleton itself: it turns the binary into the JSON the official 4.3 loader
- * reads (and Bone 2D's importSpineJson understands), so every feature of the JSON import — conversions, warnings, linked meshes —
+ * reads (and Skeletal Animation Cloud's importSpineJson understands), so every feature of the JSON import — conversions, warnings, linked meshes —
  * applies to binary files too. The layout is read field by field in the order of the official `SkeletonBinary`.
  */
 
@@ -550,7 +550,7 @@ export function binaryToJson(data: Uint8Array): J {
     const sourceSkin = skins[(att.__skin as number) + skinShift];
     delete att.__skin;
     att.source = l.source;
-    att.parent = l.source; // the older key, which Bone 2D's importer reads
+    att.parent = l.source; // the older key, which Skeletal Animation Cloud's importer reads
     if (sourceSkin && sourceSkin !== skins[l.skin + skinShift]) att.skin = sourceSkin.name;
     if (l.sourceSlot !== l.slot) att.slot = nameOf(slots, l.sourceSlot, 'slot');
     if (!l.inherit) att.timelines = false;

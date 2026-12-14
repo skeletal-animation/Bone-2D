@@ -188,9 +188,9 @@ test('the welcome window has the language switch', async ({ page }) => {
   const lang = page.locator('.overlay .lang');
   await expect(lang).toBeVisible();
   await lang.selectOption('zh');
-  await expect(page.locator('.overlay .dialog')).toContainText('欢迎使用 Bone 2D');
+  await expect(page.locator('.overlay .dialog')).toContainText('欢迎使用 Skeletal Animation Cloud');
   await lang.selectOption('en');
-  await expect(page.locator('.overlay .dialog')).toContainText('Welcome to Bone 2D');
+  await expect(page.locator('.overlay .dialog')).toContainText('Welcome to Skeletal Animation Cloud');
 });
 
 test('the Export window groups its settings', async ({ page }) => {

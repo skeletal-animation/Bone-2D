@@ -16,7 +16,7 @@ import type { PlayerPayload } from '@/core/export/playerPage';
 import type { SkeletonDoc } from '@/core/model';
 import playerScript from 'virtual:bone2d-player';
 
-/** Reads a Bone 2D project file the same way the editor does, without pulling in the editor's stores. */
+/** Reads a Skeletal Animation Cloud project file the same way the editor does, without pulling in the editor's stores. */
 function readProject(text: string): { skeleton: SkeletonDoc; pictures: Record<string, string> } | null {
   try {
     const file = JSON.parse(text) as { bone2d?: number; marrow?: number; project?: { skeleton?: unknown }; images?: unknown };
@@ -40,7 +40,7 @@ if (params.has('cloud') && window.parent !== window) {
     if (!m || typeof m !== 'object' || m.channel !== CHANNEL || m.type !== 'load' || typeof m.project !== 'string') return;
     const file = readProject(m.project);
     if (!file) {
-      send({ type: 'error', message: 'Not a Bone 2D project file' });
+      send({ type: 'error', message: 'Not a Skeletal Animation Cloud project file' });
       return;
     }
     const payload: PlayerPayload = {

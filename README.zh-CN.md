@@ -1,4 +1,4 @@
-# Bone 2D
+# Skeletal Animation Cloud
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
@@ -78,7 +78,7 @@ docs          架构说明、与 Spine 的对照
 
 ## 说明
 
-Bone 2D 是独立项目，与 Esoteric Software 没有关联；“Spine”是其产品和商标，这里提及仅用于说明 Bone 2D 读写的文件格式。在游戏中使用官方 Spine 运行库受其自身许可条款约束。
+Skeletal Animation Cloud 是独立项目，与 Esoteric Software 没有关联；“Spine”是其产品和商标，这里提及仅用于说明 Skeletal Animation Cloud 读写的文件格式。在游戏中使用官方 Spine 运行库受其自身许可条款约束。
 
 ## 许可证
 

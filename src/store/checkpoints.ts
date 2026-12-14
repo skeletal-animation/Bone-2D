@@ -80,7 +80,7 @@ export function compareWithProjectText(text: string, fileName = ''): Change[] | 
   const read = readProjectWithPictures(text);
   const project = read?.project;
   if (!read || !project) {
-    toast('This is not a Bone 2D project file', 'error');
+    toast('This is not a Skeletal Animation Cloud project file', 'error');
     return null;
   }
   const now = Date.now();

@@ -100,7 +100,7 @@ export function exportSettingsToText(s: ExportSettings): string {
   return JSON.stringify({ kind: KIND, version: 1, ...s }, null, 2) + '\n';
 }
 
-/** The settings in a file's text, or null when it is not a Bone 2D export settings file. */
+/** The settings in a file's text, or null when it is not a Skeletal Animation Cloud export settings file. */
 export function exportSettingsFromText(text: string): ExportSettings | null {
   try {
     const o: unknown = JSON.parse(text);

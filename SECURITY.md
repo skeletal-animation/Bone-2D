@@ -1,6 +1,6 @@
 # Security
 
-Bone 2D runs entirely in your browser: there is no server and no account, and files you open are not uploaded anywhere. What can go wrong is therefore mostly about what the editor does with a file it is given: a project (`.bone2d`), a Spine file, a Photoshop file, a review page or an export settings file.
+Skeletal Animation Cloud runs entirely in your browser: there is no server and no account, and files you open are not uploaded anywhere. What can go wrong is therefore mostly about what the editor does with a file it is given: a project (`.bone2d`), a Spine file, a Photoshop file, a review page or an export settings file.
 
 If you find a way to make the editor run a script from a file, read something outside the file you opened, or send data somewhere without your action, please report it privately:
 

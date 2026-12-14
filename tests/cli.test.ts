@@ -105,7 +105,7 @@ describe('cli export', () => {
     writeFileSync(bad, '{"x":1}');
     const r2 = io();
     expect(run(['export', bad, out], r2)).toBe(1);
-    expect(r2.e.join('')).toContain('Not a Bone 2D project file');
+    expect(r2.e.join('')).toContain('Not a Skeletal Animation Cloud project file');
     expect(run(['nope'], io())).toBe(2);
     expect(run(['help'], io())).toBe(0);
   });
@@ -146,7 +146,7 @@ describe('helpers', () => {
     expect(safePath('/a/b', '../c.png')).toBeNull();
     expect(decodePicture('nope')).toBeNull();
     expect(decodePicture(PNG)!.ext).toBe('png');
-    expect(() => readProjectFile('{"bone2d":1}')).toThrow(/Not a Bone 2D/);
+    expect(() => readProjectFile('{"bone2d":1}')).toThrow(/Not a Skeletal Animation Cloud/);
     expect(readProjectFile(JSON.stringify({ marrow: 1, project: emptyProject() })).project.skeleton.fps).toBe(30);
   });
 });

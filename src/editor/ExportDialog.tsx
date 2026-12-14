@@ -183,7 +183,7 @@ export function ExportDialog() {
     if (!file) return;
     const loaded = exportSettingsFromText(await file.text());
     if (!loaded) {
-      toast('That file is not a Bone 2D export settings file', 'error');
+      toast('That file is not a Skeletal Animation Cloud export settings file', 'error');
       return;
     }
     setSettings(loaded);
