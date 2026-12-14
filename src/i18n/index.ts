@@ -22,7 +22,7 @@ export const LANGS: { value: Lang; label: string }[] = [
 
 const STORAGE_KEY = 'bone2d.lang';
 const TITLE: Record<Lang, string> = {
-  en: 'Skeletal Animation Cloud — free 2D skeletal animation editor, a Spine alternative',
+  en: 'Skeletal Animation Cloud — free 2D skeletal animation in your browser',
   zh: 'Skeletal Animation Cloud — 免费的 2D 骨骼动画编辑器，Spine 替代工具',
 };
 /** What `<html lang>` says: the browser picks the glyphs of a Chinese text by it. */
