@@ -128,12 +128,7 @@ function TopBar() {
     <header className="topbar">
       <div className="brand" role="heading" aria-level={1}>
         <span className="brand-mark">
-          <svg width="16" height="16" viewBox="0 0 32 32">
-            <path d="M9 22 L16 10 L23 22" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="9" cy="22" r="2.6" fill="currentColor" />
-            <circle cx="16" cy="10" r="2.6" fill="currentColor" />
-            <circle cx="23" cy="22" r="2.6" fill="currentColor" />
-          </svg>
+          <img src="/favicon.svg" width="24" height="24" alt="" />
         </span>
         Skeletal Animation Cloud
       </div>

@@ -161,12 +161,8 @@ textarea {
   white-space: nowrap;
 }
 .brand-mark {
-  color: var(--accent);
   width: 24px;
   height: 24px;
-  border-radius: var(--radius);
-  background: var(--sunken);
-  border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
 }
