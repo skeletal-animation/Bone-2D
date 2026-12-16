@@ -1,13 +1,10 @@
-/**
- * The built-in demo rig "Kit": a fox with IK legs, a physics tail, ears and scarf, weighted meshes, two skins, four animations.
- * The rig itself is built from data by demo/kit.ts, the pictures by demo/art.ts; this only puts them into the editor.
- */
+/** Loads the CC0 cartoon adventurer project included with the editor. */
 import { uid } from '@/core/ids';
 import type { ImageRef } from '@/core/model';
 import { assets } from './assets';
 import { docStore } from './doc';
 import { drawDemoImages } from './demo/art';
-import { buildDemoRig } from './demo/kit';
+import { buildAdventurerProject } from './demo/adventurer';
 import { emptySelection, toast, uiStore } from './ui';
 
 export async function loadSample() {
@@ -16,8 +13,9 @@ export async function loadSample() {
   const decoded = await Promise.all((await drawDemoImages()).map(({ name, blob }) => assets.decode(name, blob)));
   const refs: Record<string, ImageRef> = {};
   for (const a of decoded) refs[a.name] = { id: uid(), name: a.name, width: a.width, height: a.height };
-  const project = buildDemoRig(refs);
-  const walk = project.skeleton.animations.find((a) => a.name === 'walk')!;
+  const project = buildAdventurerProject(refs);
+  const walk = project.skeleton.animations.find((a) => a.name === 'walk');
+  if (!walk) throw new Error('The demo project has no walk animation');
   assets.replaceAll(decoded);
   docStore.replace(project);
   uiStore.patch({
@@ -32,5 +30,5 @@ export async function loadSample() {
     camera: { x: 20, y: 150, zoom: 1.5 },
   });
   window.dispatchEvent(new Event('bone2d:frame'));
-  toast('Loaded the "Kit" demo rig — switch to Animate and press Space', 'ok');
+  toast('Loaded the cartoon adventurer demo — switch to Animate and press Space', 'ok');
 }

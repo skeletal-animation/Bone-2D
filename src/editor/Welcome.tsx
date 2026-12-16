@@ -61,10 +61,10 @@ export function WelcomeDialog() {
           primary
           icon={Sparkles}
           title="Try the demo rig"
-          text="A fox with IK legs, a physics tail, two skins and four animations"
+          text="A cartoon adventurer with a walk cycle"
           onClick={go(async () => {
             await loadSample();
-            offerLesson('fox'); // the first time only: a lesson that starts by itself must not come back
+            offerLesson('adventurer'); // the first time only: a lesson that starts by itself must not come back
           })}
         />
         <Choice icon={FilePlus2} title="New project" text="An empty skeleton: drop PNGs, draw bones" onClick={go(() => newProject())} />
@@ -115,7 +115,7 @@ export function WelcomeDialog() {
         <a href={`https://github.com/${REPO}#readme`} target="_blank" rel="noreferrer">
           <BookOpen size={15} /> Documentation
         </a>
-        <button type="button" onClick={go(() => openLesson('fox'))}>
+        <button type="button" onClick={go(() => openLesson('adventurer'))}>
           <GraduationCap size={15} /> Take the lesson
         </button>
         <button type="button" onClick={go(() => uiStore.patch({ updatesOpen: true }))}>

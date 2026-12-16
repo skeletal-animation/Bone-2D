@@ -13,6 +13,14 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.7.1',
+    date: '2026-12-16',
+    en: [
+      'The demo character is now the cartoon adventurer template, with its editable image parts and idle / walk animations. Its artwork is CC0.',
+    ],
+    zh: ['示例角色已替换为卡通冒险小人模板，包含可编辑的图片部件以及待机、走路动画；素材采用 CC0 许可。'],
+  },
+  {
     version: '1.7',
     date: '2026-11-27',
     en: [

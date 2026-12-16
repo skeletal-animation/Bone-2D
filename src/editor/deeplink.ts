@@ -25,6 +25,6 @@ export async function openDeepLink(search: string): Promise<boolean> {
     setMode('animate');
     uiStore.patch({ time: 0, playing: true });
   }
-  offerLesson('fox'); // a visitor from a link has not seen the editor yet: the lesson starts once, and can be closed
+  offerLesson('adventurer'); // a visitor from a link has not seen the editor yet: the lesson starts once, and can be closed
   return true;
 }

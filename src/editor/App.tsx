@@ -177,7 +177,7 @@ function TopBar() {
             </MenuItem>
             <div className="menu-sep" />
             <MenuItem icon={Sparkles} close={close} onClick={() => loadSample()}>
-              Load demo rig (Kit)
+              Load demo rig
             </MenuItem>
             <MenuItem icon={Home} close={close} onClick={() => uiStore.patch({ welcomeOpen: true })}>
               Welcome screen
@@ -544,9 +544,9 @@ function ViewportHud() {
                 Load the demo rig
               </Button>
             </div>
-            <span className="hint-text">a finished character with IK legs and a walk cycle</span>
+            <span className="hint-text">a finished character with a walk cycle</span>
             <div style={{ margin: '12px 0 0' }}>
-              <Button icon={GraduationCap} onClick={() => void openLesson('fox')}>
+              <Button icon={GraduationCap} onClick={() => void openLesson('adventurer')}>
                 Take the 2-minute tutorial
               </Button>
             </div>

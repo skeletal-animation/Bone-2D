@@ -1,7 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { CURVES_LESSON, FOX_LESSON, IK_LESSON, LESSONS, MESH_LESSON, RIG_LESSON, SKINS_LESSON, EXPORT_LESSON } from '../src/core/lessons';
+import {
+  ADVENTURER_LESSON,
+  CURVES_LESSON,
+  IK_LESSON,
+  LESSONS,
+  MESH_LESSON,
+  RIG_LESSON,
+  SKINS_LESSON,
+  EXPORT_LESSON,
+} from '../src/core/lessons';
 import { ZH } from '../src/i18n/zh';
 
 type BoneActions = typeof import('../src/store/boneActions');
@@ -42,15 +51,15 @@ async function openDemoWithLesson(page: Page) {
 
 for (const locale of LOCALES) {
   const lang = LANG[locale];
-  test.describe(`the fox lesson (${locale})`, () => {
+  test.describe(`the adventurer lesson (${locale})`, () => {
     test.use({ locale });
 
     test('starts by itself with the first demo, and is passed with the real keys and clicks of the editor', async ({ page }) => {
       await openDemoWithLesson(page);
       const card = page.locator('.learn');
-      const step = (i: number) => FOX_LESSON.steps[i];
+      const step = (i: number) => ADVENTURER_LESSON.steps[i];
       await expect(card).toBeVisible();
-      await expect(card.locator('.learn-title')).toHaveText(FOX_LESSON.title[lang]);
+      await expect(card.locator('.learn-title')).toHaveText(ADVENTURER_LESSON.title[lang]);
       await expect(card.locator('.learn-step-title')).toHaveText(step(0).title[lang]);
       await expect(card.locator('.learn-text')).toHaveText(step(0).text[lang]);
       await expect(page.locator('[data-learn-hl]')).toHaveCount(1);
@@ -100,7 +109,7 @@ for (const locale of LOCALES) {
       await expect(page.locator('.overlay .dialog')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(card.locator('.learn-count')).toHaveText('6/6');
-      await expect(card.locator('.learn-text')).toHaveText(FOX_LESSON.outro[lang]);
+      await expect(card.locator('.learn-text')).toHaveText(ADVENTURER_LESSON.outro[lang]);
       await expect(page.locator('[data-learn-hl]')).toHaveCount(0);
 
       // Done closes it, and it does not come back after a reload (it was finished and offered once)
@@ -116,7 +125,7 @@ for (const locale of LOCALES) {
       await expect(card.locator('.learn-count')).toHaveText('0/6');
 
       await card.locator('.btn.ghost').click(); // skip the first step
-      await expect(card.locator('.learn-step-title')).toHaveText(FOX_LESSON.steps[1].title[lang]);
+      await expect(card.locator('.learn-step-title')).toHaveText(ADVENTURER_LESSON.steps[1].title[lang]);
 
       await card.getByRole('button', { name: shown(lang, 'Fold the lesson') }).click();
       await expect(card.locator('.learn-body')).toHaveCount(0);
@@ -253,8 +262,8 @@ for (const locale of LOCALES) {
     test('the first lesson leads to the second one when it is over', async ({ page }) => {
       await openDemoWithLesson(page);
       const card = page.locator('.learn');
-      for (let i = 0; i < FOX_LESSON.steps.length; i++) await card.locator('.btn.ghost').click();
-      await expect(card.locator('.learn-text')).toHaveText(FOX_LESSON.outro[lang]);
+      for (let i = 0; i < ADVENTURER_LESSON.steps.length; i++) await card.locator('.btn.ghost').click();
+      await expect(card.locator('.learn-text')).toHaveText(ADVENTURER_LESSON.outro[lang]);
       await card.getByRole('button', { name: RIG_LESSON.title[lang] }).click();
       await expect(card.locator('.learn-title')).toHaveText(RIG_LESSON.title[lang]);
       await expect(card.locator('.learn-count')).toHaveText('0/6');
@@ -379,7 +388,7 @@ for (const locale of LOCALES) {
       await openFresh(page);
       await page.locator('.overlay .choice').nth(1).click();
       await page.locator('.vp-empty-card .btn').nth(1).click();
-      await expect(page.locator('.learn .learn-title')).toHaveText(FOX_LESSON.title[lang]);
+      await expect(page.locator('.learn .learn-title')).toHaveText(ADVENTURER_LESSON.title[lang]);
       await expect.poll(() => page.locator('.row .label').count()).toBeGreaterThan(5);
     });
   });

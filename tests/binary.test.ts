@@ -10,7 +10,7 @@ import { importSpineJson } from '../src/core/import/spineJson';
 import { exportSpineJson } from '../src/core/export/spineJson';
 import { uid } from '../src/core/ids';
 import type { ImageRef, Project } from '../src/core/model';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { DEMO_IMAGES, buildAdventurerProject } from '../src/store/demo/adventurer';
 import { addAttachmentRig, buildFixture } from './fixture';
 import { addPathRig } from './pathrig';
 import { addPhysicsRig } from './physicsrig';
@@ -20,7 +20,7 @@ import { loadOfficial, loadOfficialBinary } from './official';
 function kit(): Project {
   const images: Record<string, ImageRef> = {};
   for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-  return buildDemoRig(images);
+  return buildAdventurerProject(images);
 }
 
 function rich(): Project {
@@ -35,7 +35,7 @@ describe('binary export', () => {
   it('the demo rig loads from binary exactly like from JSON', () => {
     const r = compare(kit());
     expect(r.diffs).toEqual([]);
-    expect(r.fromBinary.animations.length).toBe(4);
+    expect(r.fromBinary.animations.length).toBe(2);
   });
 
   it('a rig with every constraint, attachment and timeline kind loads the same', () => {
@@ -44,7 +44,7 @@ describe('binary export', () => {
   });
 
   it('is smaller than the JSON', () => {
-    const p = kit();
+    const p = rich();
     const bytes = exportSpineBinary(p.skeleton);
     expect(bytes.length).toBeLessThan(JSON.stringify(exportSpineJson(p.skeleton)).length / 2);
   });

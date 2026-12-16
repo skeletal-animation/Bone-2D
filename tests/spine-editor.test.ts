@@ -9,18 +9,15 @@ import { withBaseSkin } from '../src/core/export/spineEditor';
 import { exportSpineJson } from '../src/core/export/spineJson';
 import { importSpineJson } from '../src/core/import/spineJson';
 import { uid } from '../src/core/ids';
-import type { ImageRef, MeshAttachment, Project, SkeletonDoc } from '../src/core/model';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import type { MeshAttachment, Project, SkeletonDoc } from '../src/core/model';
 import { atlasFor } from './binarykit';
 import { buildFixture } from './fixture';
 import { loadOfficial, placeholderOf } from './official';
 
 const S = spine as any;
 
-function kit(): Project {
-  const images: Record<string, ImageRef> = {};
-  for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-  return buildDemoRig(images);
+function fixtureProject(): Project {
+  return buildFixture().project;
 }
 
 /** Every attachment of an exported file, with the name it goes by and the picture it shows. */
@@ -86,19 +83,19 @@ function shown(data: any, skins: string[], animation: string | null, t: number) 
 
 describe('what the Spine editor needs of an export', () => {
   it('moves what a skin replaces into a skin of its own, so the default skin holds only what every look shares', () => {
-    const project = kit();
+    const project = fixtureProject();
     const doc = project.skeleton;
     const json: any = exportSpineJson(doc, { editorSkins: true });
-    expect(json.skins.map((s: any) => s.name)).toEqual(['default', 'base', 'arctic']);
+    expect(json.skins.map((s: any) => s.name)).toEqual(['default', 'base', 'alt']);
     const all = listed(json);
     const of = (skin: string) => all.filter((a) => a.skin === skin);
-    expect(of('base').length).toBeGreaterThan(5);
-    for (const o of of('arctic')) {
+    expect(of('base')).toHaveLength(1);
+    for (const o of of('alt')) {
       expect(of('default').find((a) => a.slot === o.slot && a.key === o.key)).toBeUndefined();
       const b = of('base').find((a) => a.slot === o.slot && a.key === o.key)!;
       // names of their own; the keys a game and the timelines use, and the pictures, stay
       expect(b.name).toBe(`base/${o.key}`);
-      expect(o.name).toBe(`arctic/${o.key}`);
+      expect(o.name).toBe(`alt/${o.key}`);
       expect(o.path).not.toBe(b.path);
     }
     // with the skin set, the official runtime shows what it showed before with no skin at all
@@ -107,7 +104,7 @@ describe('what the Spine editor needs of an export', () => {
     const after = loadOfficial(json, atlas);
     for (const anim of [null, ...doc.animations.map((a) => a.name)]) {
       expect(shown(after, ['base'], anim, 0.37)).toEqual(shown(before, [], anim, 0.37));
-      expect(shown(after, ['base', 'arctic'], anim, 0.37)).toEqual(shown(before, ['arctic'], anim, 0.37));
+      expect(shown(after, ['base', 'alt'], anim, 0.37)).toEqual(shown(before, ['alt'], anim, 0.37));
     }
     expect(engineNeeds(doc, { editorSkins: true }).map((n) => n.id)).toContain('baseSkin');
   });
@@ -147,7 +144,7 @@ describe('what the Spine editor needs of an export', () => {
   });
 
   it('comes back from its own export as the project it was', () => {
-    const doc = kit().skeleton;
+    const doc = fixtureProject().skeleton;
     const json: any = exportSpineJson(doc, { editorSkins: true });
     const back = importSpineJson(structuredClone(json), 'kit').project.skeleton;
     expect(back.skins.map((s) => s.name)).toEqual(doc.skins.map((s) => s.name));
@@ -155,13 +152,13 @@ describe('what the Spine editor needs of an export', () => {
     // a skin that is merely called "base" stays a skin
     const other = structuredClone(json);
     for (const a of listed(other).filter((x) => x.skin === 'base')) delete a.att.name;
-    expect(importSpineJson(other, 'kit').project.skeleton.skins.map((s) => s.name)).toEqual(['default', 'base', 'arctic']);
+    expect(importSpineJson(other, 'fixture').project.skeleton.skins.map((s) => s.name)).toEqual(['default', 'base', 'alt']);
   });
 
   it('leaves the skins and names alone when it is not asked to, or when no skin replaces anything', () => {
-    const doc = kit().skeleton;
+    const doc = fixtureProject().skeleton;
     const plain: any = exportSpineJson(doc);
-    expect(plain.skins.map((s: any) => s.name)).toEqual(['default', 'arctic']);
+    expect(plain.skins.map((s: any) => s.name)).toEqual(['default', 'alt']);
     for (const a of listed(plain)) expect(a.name).toBe(a.key);
     const single = { ...doc, skins: [doc.skins[0]] };
     expect(withBaseSkin(single).doc).toBe(single);
@@ -169,7 +166,7 @@ describe('what the Spine editor needs of an export', () => {
   });
 
   it('gives two different attachments of two skins names of their own, and leaves a shared one its name', () => {
-    const doc = kit().skeleton;
+    const doc = fixtureProject().skeleton;
     const [base, other] = doc.skins;
     const slotId = Object.keys(other.attachments)[0];
     const [key, att] = Object.entries(other.attachments[slotId])[0];
@@ -213,7 +210,7 @@ describe('what the Spine editor needs of an export', () => {
     expect(got.animations).toEqual(wanted.animations);
     expect(turned).toEqual(before); // the project itself is not touched
 
-    for (const a of listed(exportSpineJson(kit().skeleton)).concat(listed(got))) {
+    for (const a of listed(exportSpineJson(fixtureProject().skeleton)).concat(listed(got))) {
       const v: number[] | undefined = a.att.vertices;
       const count = a.att.uvs ? a.att.uvs.length : (a.att.vertexCount ?? 0) * 2;
       if (!v || v.length <= count) continue; // not weighted
@@ -222,7 +219,7 @@ describe('what the Spine editor needs of an export', () => {
   });
 
   it('writes the outline and the manual edges of a mesh, counted the way Spine counts them', () => {
-    const doc = kit().skeleton;
+    const doc = fixtureProject().skeleton;
     const target = weightedMeshes(doc)[0];
     const hull = target.mesh.hull;
     target.mesh.edges = [0, 2, 1, 0]; // one inner edge and one that is already part of the outline

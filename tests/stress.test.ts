@@ -1,10 +1,10 @@
-/** The rig test: a mesh with bad weights folds when a bone is turned, a mesh with good weights does not, and the demo fox is clean. */
+/** The rig test: a mesh with bad weights folds when a bone is turned, and a mesh with good weights does not. */
 import { describe, expect, it } from 'vitest';
 import { uid } from '../src/core/ids';
 import { emptyProject, newBone, newSlot } from '../src/core/model';
 import type { ImageRef, Influence, MeshAttachment, Project } from '../src/core/model';
 import { STRESS_ANGLES, stressRig } from '../src/core/stress';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { DEMO_IMAGES, buildAdventurerProject } from '../src/store/demo/adventurer';
 
 /** A strip of two bones (A at the origin, B 100 units along it) and a mesh 200 long over them, weighted by `weightAt(x)` = the share of bone B. */
 function strip(weightAt: (x: number) => number): { project: Project; b: string; mesh: MeshAttachment } {
@@ -88,15 +88,13 @@ describe('stressRig', () => {
     expect(STRESS_ANGLES.some((a) => a > 0)).toBe(true);
   });
 
-  it('the demo fox holds up at a gentle turn; harder turns of a lone tail or scarf bone do fold it, and that is said', () => {
+  it('the demo character uses image regions rather than weighted meshes', () => {
     const images: Record<string, ImageRef> = {};
     for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-    const doc = buildDemoRig(images).skeleton;
-    expect(stressRig(doc, { angles: [20, -20] })).toEqual([]);
-    const found = stressRig(doc);
-    expect(found.length).toBeGreaterThan(0);
-    // the gentlest turn comes first, and every finding says how much of the mesh folds
-    for (let i = 1; i < found.length; i++) expect(Math.abs(found[i].angle)).toBeGreaterThanOrEqual(Math.abs(found[i - 1].angle));
-    for (const f of found) expect(f.share).toBeGreaterThanOrEqual(0.05);
+    const doc = buildAdventurerProject(images).skeleton;
+    expect(doc.skins.flatMap((skin) => Object.values(skin.attachments).flatMap(Object.values)).every((att) => att.type === 'region')).toBe(
+      true,
+    );
+    expect(stressRig(doc)).toEqual([]);
   });
 });

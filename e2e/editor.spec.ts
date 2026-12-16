@@ -7,7 +7,7 @@ type UiModule = typeof import('../src/store/ui');
 const DOC = '/src/store/doc.ts';
 const UI = '/src/store/ui.ts';
 
-/** Opens the editor on the demo fox, with the welcome window closed. */
+/** Opens the editor on the cartoon adventurer demo, with the welcome window closed. */
 async function openDemo(page: Page) {
   await page.addInitScript(() => localStorage.clear());
   await page.goto('/');

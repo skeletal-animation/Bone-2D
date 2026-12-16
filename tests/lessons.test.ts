@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   CURVES_LESSON,
-  FOX_LESSON,
+  ADVENTURER_LESSON,
   IK_LESSON,
   LESSONS,
   MESH_LESSON,
@@ -84,14 +84,14 @@ describe('lesson data', () => {
         }
       }
     }
-    expect(lessonById('fox')).toBe(FOX_LESSON);
+    expect(lessonById('adventurer')).toBe(ADVENTURER_LESSON);
     expect(lessonById('nope')).toBeUndefined();
   });
 });
 
-describe('the steps of the fox lesson', () => {
+describe('the steps of the adventurer lesson', () => {
   const base = state({ edits: 3, keys: 10 });
-  const done = (id: string, s: LessonState) => FOX_LESSON.steps.find((x) => x.id === id)!.done(s, base);
+  const done = (id: string, s: LessonState) => ADVENTURER_LESSON.steps.find((x) => x.id === id)!.done(s, base);
 
   it('pick a bone: a bone is selected', () => {
     expect(done('select', state())).toBe(false);
@@ -122,44 +122,47 @@ describe('the steps of the fox lesson', () => {
 describe('progress', () => {
   const base = state();
   it('starts at the first step and counts nothing done', () => {
-    const p = progressOf(FOX_LESSON, state(), base, []);
+    const p = progressOf(ADVENTURER_LESSON, state(), base, []);
     expect(p.current).toBe(0);
     expect(p.doneCount).toBe(0);
     expect(p.marks.every((m) => m === 'todo')).toBe(true);
   });
   it('does not depend on the order: a later step done first is done, and the first step is still in front', () => {
-    const p = progressOf(FOX_LESSON, state({ mode: 'animate' }), base, []);
+    const p = progressOf(ADVENTURER_LESSON, state({ mode: 'animate' }), base, []);
     expect(p.marks[2]).toBe('done');
     expect(p.current).toBe(0);
     expect(p.doneCount).toBe(1);
   });
   it('a step that was done stays done when the editor leaves its state (kept), a skipped one does not', () => {
-    const p = progressOf(FOX_LESSON, state(), base, ['edit'], ['select', 'edit']);
+    const p = progressOf(ADVENTURER_LESSON, state(), base, ['edit'], ['select', 'edit']);
     expect(p.marks[0]).toBe('done');
     expect(p.marks[1]).toBe('done');
     expect(p.current).toBe(2);
   });
   it('a skipped step moves the lesson on, and becomes done when the editor gets there by itself', () => {
-    const skipped = progressOf(FOX_LESSON, state(), base, ['select']);
+    const skipped = progressOf(ADVENTURER_LESSON, state(), base, ['select']);
     expect(skipped.marks[0]).toBe('skipped');
     expect(skipped.current).toBe(1);
     expect(skipped.doneCount).toBe(0);
-    const later = progressOf(FOX_LESSON, state({ selectedBones: 2 }), base, ['select']);
+    const later = progressOf(ADVENTURER_LESSON, state({ selectedBones: 2 }), base, ['select']);
     expect(later.marks[0]).toBe('done');
   });
   it('is over (current -1) when every step is done or skipped', () => {
     const all = state({ selectedBones: 1, edits: 1, mode: 'animate', seenPlaying: true, keys: 1, seenExport: true });
-    const p = progressOf(FOX_LESSON, all, base, []);
+    const p = progressOf(ADVENTURER_LESSON, all, base, []);
     expect(p.current).toBe(-1);
-    expect(p.doneCount).toBe(FOX_LESSON.steps.length);
-    const every = FOX_LESSON.steps.map((s) => s.id);
-    expect(progressOf(FOX_LESSON, state(), base, every).current).toBe(-1);
+    expect(p.doneCount).toBe(ADVENTURER_LESSON.steps.length);
+    const every = ADVENTURER_LESSON.steps.map((s) => s.id);
+    expect(progressOf(ADVENTURER_LESSON, state(), base, every).current).toBe(-1);
   });
 });
 
 describe('what is remembered', () => {
   it('keeps only known lesson ids and a real boolean', () => {
-    expect(readLearn(JSON.stringify({ finished: ['fox', 'zzz', 4], offered: true }))).toEqual({ finished: ['fox'], offered: true });
+    expect(readLearn(JSON.stringify({ finished: ['adventurer', 'zzz', 4], offered: true }))).toEqual({
+      finished: ['adventurer'],
+      offered: true,
+    });
     expect(readLearn('not json')).toEqual({ finished: [], offered: false });
     expect(readLearn(null)).toEqual({ finished: [], offered: false });
     expect(readLearn(JSON.stringify({ offered: 'yes' })).offered).toBe(false);
@@ -188,7 +191,7 @@ describe('the lesson in the store follows the editor', () => {
 
   it('walks through the whole lesson with the real actions of the editor, and remembers that it was finished', () => {
     const arm = docStore.get().skeleton.bones[1].id;
-    startLesson('fox');
+    startLesson('adventurer');
     expect(learnStore.get().progress?.current).toBe(0);
 
     selectBone(arm);
@@ -211,15 +214,15 @@ describe('the lesson in the store follows the editor', () => {
     uiStore.patch({ exportOpen: true });
     const p = learnStore.get().progress!;
     expect(p.current).toBe(-1);
-    expect(p.doneCount).toBe(FOX_LESSON.steps.length);
-    expect(learnStore.get().finished).toEqual(['fox']);
+    expect(p.doneCount).toBe(ADVENTURER_LESSON.steps.length);
+    expect(learnStore.get().finished).toEqual(['adventurer']);
   });
 
   it('what was done before the lesson began does not count for the steps that ask for a change', () => {
     const arm = docStore.get().skeleton.bones[1].id;
     setMode('animate');
     setBonePose([{ id: arm, props: { rotation: 10 } }]);
-    startLesson('fox');
+    startLesson('adventurer');
     const marks = learnStore.get().progress!.marks;
     expect(marks[2]).toBe('done'); // the mode is Animate now: the state counts
     expect(marks[1]).toBe('todo'); // an earlier edit does not
@@ -227,17 +230,17 @@ describe('the lesson in the store follows the editor', () => {
   });
 
   it('skip moves on, stop clears the lesson, and a lesson that started by itself is not forced again', () => {
-    startLesson('fox');
+    startLesson('adventurer');
     skipStep();
     expect(learnStore.get().progress?.current).toBe(1);
     stopLesson();
     expect(learnStore.get().active).toBeNull();
     expect(learnStore.get().progress).toBeNull();
 
-    offerLesson('fox');
-    expect(learnStore.get().active).toBe('fox');
+    offerLesson('adventurer');
+    expect(learnStore.get().active).toBe('adventurer');
     stopLesson();
-    offerLesson('fox');
+    offerLesson('adventurer');
     expect(learnStore.get().active).toBeNull();
   });
 });
@@ -265,8 +268,8 @@ describe('the steps of the rig lesson', () => {
     expect(done('play', state({ seenPlaying: true }))).toBe(true);
   });
   it('is offered after the first lesson, and only the first step has a button', () => {
-    expect(FOX_LESSON.next).toBe('rig');
-    expect(lessonById(FOX_LESSON.next!)).toBe(RIG_LESSON);
+    expect(ADVENTURER_LESSON.next).toBe('rig');
+    expect(lessonById(ADVENTURER_LESSON.next!)).toBe(RIG_LESSON);
     expect(RIG_LESSON.next).toBe('mesh');
     expect(RIG_LESSON.steps.filter((s) => s.helper).map((s) => s.id)).toEqual(['pictures']);
   });

@@ -1,17 +1,17 @@
 # Skeletal Animation Cloud
 
-**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+**English** · [简体中文](README.zh-CN.md)
 
-<p align="center"><img src="docs/media/kit-walk.gif" alt="The demo fox Kit walking: IK legs, a physics tail, ears and scarf" width="280"></p>
+<p align="center"><img src="public/adventurer.gif" alt="The cartoon adventurer demo walking" width="154"></p>
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/iamgatz/Bone-2D/actions/workflows/ci.yml/badge.svg)
 
 **A free 2D skeletal animation editor that runs in your browser.** Open a link, rig, animate, export. Nothing to install, and your files never leave your machine.
 An open-source (MIT) Spine alternative. It writes the **Spine 4.3** format (`.json` or binary `.skel`, `.atlas`, `.png`), and the result is checked against the official `spine-core` runtime.
 
-**[Open the editor →](https://editor.skeletal.cloud/)** The demo rig "Kit" is one click away.
-Direct links: [`?demo`](https://editor.skeletal.cloud/?demo) opens the fox, [`?demo=wave`](https://editor.skeletal.cloud/?demo=wave) opens it playing the `wave` animation (also `walk`, `jump`, `idle`). The interface is in English and Simplified Chinese.
-The first time you open the demo, a two-minute interactive lesson ("Bring the fox to life") leads you through the main loop; Help brings it back, and the Learn menu holds seven lessons in all (rigging, meshes, IK, curves, skins and events, export).
+**[Open the editor →](https://editor.skeletal.cloud/)** The cartoon adventurer demo is one click away.
+Direct links: [`?demo`](https://editor.skeletal.cloud/?demo) opens the demo, [`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) opens it playing its walk cycle. The interface is in English and Simplified Chinese.
+The first time you open the demo, a two-minute interactive lesson ("Bring the adventurer to life") leads you through the main loop; Help brings it back, and the Learn menu holds seven lessons in all (rigging, meshes, IK, curves, skins and events, export).
 
 ## Features
 

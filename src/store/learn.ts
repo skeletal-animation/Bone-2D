@@ -247,19 +247,19 @@ export function offerLesson(id: string) {
   startLesson(id);
 }
 
-/** A lesson on request. The fox lesson on an empty project gets the demo rig first; anything else is left as it is: a lesson works on what is open. */
+/** A lesson on request. The adventurer lesson on an empty project gets the demo rig first; anything else is left as it is. */
 export async function openLesson(id: string) {
   const sk = docStore.get().skeleton;
-  if (id === 'fox' && sk.bones.length <= 1 && sk.slots.length === 0 && sk.animations.length === 0) await loadSample();
+  if (id === 'adventurer' && sk.bones.length <= 1 && sk.slots.length === 0 && sk.animations.length === 0) await loadSample();
   startLesson(id);
 }
 
 /** What a button of a lesson step does. */
 export async function runLessonHelper(id: LessonHelper) {
   if (id === 'samplePictures') {
-    // two pictures of the demo fox (body and tail), added like dropped files
+    // Two character parts, added like dropped files.
     const all = await drawDemoImages();
-    const want = ['fox-body', 'fox-tail'].map((n) => all.find((p) => p.name === n)).filter((p) => !!p);
+    const want = ['body_front', 'head'].map((n) => all.find((p) => p.name === n)).filter((p) => !!p);
     const chosen = want.length === 2 ? want : all.slice(0, 2);
     await importImageFiles(chosen.map((p) => new File([p.blob], `${p.name}.png`, { type: 'image/png' })));
   }

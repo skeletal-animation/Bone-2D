@@ -4,12 +4,12 @@ import { baseOf, cleanImageName, folderOf, imageGroups, imageUsage, renameImage,
 import { uid } from '../src/core/ids';
 import type { ImageRef, Project } from '../src/core/model';
 import { exportSpineJson } from '../src/core/export/spineJson';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { DEMO_IMAGES, buildAdventurerProject } from '../src/store/demo/adventurer';
 
 function kit(): Project {
   const images: Record<string, ImageRef> = {};
   for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-  return buildDemoRig(images);
+  return buildAdventurerProject(images);
 }
 
 describe('image names', () => {

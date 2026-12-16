@@ -8,7 +8,7 @@ import { scaleSpineJson } from '../src/core/export/scale';
 import { exportSpineJson } from '../src/core/export/spineJson';
 import { uid } from '../src/core/ids';
 import type { ImageRef, Project } from '../src/core/model';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { DEMO_IMAGES, buildAdventurerProject } from '../src/store/demo/adventurer';
 import { addAttachmentRig, buildFixture } from './fixture';
 import { addPathRig } from './pathrig';
 import { addPhysicsRig } from './physicsrig';
@@ -18,7 +18,7 @@ import { loadOfficial } from './official';
 function kit(): Project {
   const images: Record<string, ImageRef> = {};
   for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-  return buildDemoRig(images);
+  return buildAdventurerProject(images);
 }
 function rich(): Project {
   const f = buildFixture();
@@ -60,9 +60,9 @@ describe('export scale', () => {
   it('shrinks the file in the units that matter, and leaves angles and times alone', () => {
     const json: any = exportSpineJson(kit().skeleton);
     const half: any = scaleSpineJson(json, 0.5);
-    const bone = json.bones.find((b: any) => b.length > 0);
+    const bone = json.bones.find((b: any) => typeof b.y === 'number' && b.y !== 0);
     const halfBone = half.bones.find((b: any) => b.name === bone.name);
-    expect(halfBone.length).toBeCloseTo(bone.length / 2, 4);
+    expect(halfBone.y).toBeCloseTo(bone.y / 2, 4);
     expect(halfBone.rotation ?? 0).toBeCloseTo(bone.rotation ?? 0, 4);
     const anim = Object.keys(json.animations)[0];
     expect(Object.keys(half.animations[anim])).toEqual(Object.keys(json.animations[anim]));

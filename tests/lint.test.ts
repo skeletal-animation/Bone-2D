@@ -6,7 +6,7 @@ import { SPIN_LIMIT, lintAnimation, lintProject } from '../src/core/lint';
 import { closeLoop, openSeams } from '../src/core/loops';
 import { emptyProject, newAnimation, newBone } from '../src/core/model';
 import type { Animation, ImageRef, Key, Project } from '../src/core/model';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { DEMO_IMAGES, buildAdventurerProject } from '../src/store/demo/adventurer';
 import { fixFinding } from '../src/store/problemActions';
 import { docStore } from '../src/store/doc';
 import { emptySelection, uiStore } from '../src/store/ui';
@@ -110,7 +110,7 @@ describe('the demo rig and the fix', () => {
   it('has nothing to say about the demo fox (no false alarms on a rig made with care)', () => {
     const images: Record<string, ImageRef> = {};
     for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-    expect(lintProject(buildDemoRig(images))).toEqual([]);
+    expect(lintProject(buildAdventurerProject(images))).toEqual([]);
   });
 
   beforeEach(() => {

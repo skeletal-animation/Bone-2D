@@ -10,15 +10,15 @@ import {
   simplifyKeys,
 } from '../src/core/bake';
 import { sampleKeys } from '../src/core/curve';
-import { uid } from '../src/core/ids';
-import type { Animation, ImageRef, Key, Project } from '../src/core/model';
+import type { Animation, Key, Project } from '../src/core/model';
 import { compileSkeleton } from '../src/core/skeleton';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { buildFixture } from './fixture';
+import { addPhysicsRig } from './physicsrig';
 
 function kit(): Project {
-  const images: Record<string, ImageRef> = {};
-  for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-  return buildDemoRig(images);
+  const project = buildFixture().project;
+  addPhysicsRig(project);
+  return project;
 }
 
 const key = (time: number, ...value: number[]): Key => ({ time, value });

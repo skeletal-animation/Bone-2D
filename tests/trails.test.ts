@@ -3,14 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { applyAnimation } from '../src/core/animate';
 import { compileSkeleton, createSkeleton } from '../src/core/skeleton';
 import { sampleTrails, trailAt, trailLength, trailTimes } from '../src/core/trails';
-import { uid } from '../src/core/ids';
-import type { ImageRef } from '../src/core/model';
-import { DEMO_IMAGES, buildDemoRig } from '../src/store/demo/kit';
+import { buildFixture } from './fixture';
 
 function kit() {
-  const images: Record<string, ImageRef> = {};
-  for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
-  return buildDemoRig(images);
+  return buildFixture().project;
 }
 
 describe('trail times', () => {
@@ -34,7 +30,7 @@ describe('sampled trails', () => {
   const doc = p.skeleton;
   const data = compileSkeleton(structuredClone(doc));
   const walk = doc.animations.find((a) => a.name === 'walk')!;
-  const foot = doc.bones.find((b) => b.name.startsWith('ik'))!;
+  const foot = doc.bones.find((b) => b.name === 'armUpper')!;
 
   it('has a point per sample time, each where the solver puts the bone', () => {
     const [trail] = sampleTrails(data, walk, [foot.id], doc.fps, null);

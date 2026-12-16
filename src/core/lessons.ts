@@ -82,10 +82,10 @@ export interface Lesson {
   steps: LessonStep[];
 }
 
-/** Lesson 1: the whole loop on the demo fox, in about two minutes. */
-export const FOX_LESSON: Lesson = {
-  id: 'fox',
-  title: { en: 'Bring the fox to life', zh: '让狐狸动起来' },
+/** Lesson 1: the whole loop on the demo adventurer, in about two minutes. */
+export const ADVENTURER_LESSON: Lesson = {
+  id: 'adventurer',
+  title: { en: 'Bring the adventurer to life', zh: '让冒险小人动起来' },
   intro: {
     en: 'Six short steps on the demo rig. Do them in any order; skip what you know.',
     zh: '用示例骨架完成六个简短步骤。顺序随意，已经会的可以跳过。',
@@ -591,7 +591,15 @@ export const EXPORT_LESSON: Lesson = {
   ],
 };
 
-export const LESSONS: readonly Lesson[] = [FOX_LESSON, RIG_LESSON, MESH_LESSON, IK_LESSON, CURVES_LESSON, SKINS_LESSON, EXPORT_LESSON];
+export const LESSONS: readonly Lesson[] = [
+  ADVENTURER_LESSON,
+  RIG_LESSON,
+  MESH_LESSON,
+  IK_LESSON,
+  CURVES_LESSON,
+  SKINS_LESSON,
+  EXPORT_LESSON,
+];
 
 export const lessonById = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
 
