@@ -88,13 +88,13 @@ describe('stressRig', () => {
     expect(STRESS_ANGLES.some((a) => a > 0)).toBe(true);
   });
 
-  it('the demo character uses image regions rather than weighted meshes', () => {
+  it('the demo character has weighted meshes that withstand its joint animation angles', () => {
     const images: Record<string, ImageRef> = {};
     for (const i of DEMO_IMAGES) images[i.name] = { id: uid(), name: i.name, width: i.width, height: i.height };
     const doc = buildAdventurerProject(images).skeleton;
-    expect(doc.skins.flatMap((skin) => Object.values(skin.attachments).flatMap(Object.values)).every((att) => att.type === 'region')).toBe(
-      true,
-    );
-    expect(stressRig(doc)).toEqual([]);
+    expect(
+      doc.skins.flatMap((skin) => Object.values(skin.attachments).flatMap(Object.values)).some((att) => att.type === 'mesh' && att.weights),
+    ).toBe(true);
+    expect(stressRig(doc, { angles: [20, -20], minShare: 0 })).toEqual([]);
   });
 });

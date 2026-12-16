@@ -17,8 +17,12 @@ export const CHANGELOG: Release[] = [
     date: '2026-12-16',
     en: [
       'The demo character is now the cartoon adventurer template, with its editable image parts and idle / walk animations. Its artwork is CC0.',
+      'The demo now has weighted limb meshes with elbow and knee bones, animated in its idle and walk cycles.',
     ],
-    zh: ['示例角色已替换为卡通冒险小人模板，包含可编辑的图片部件以及待机、走路动画；素材采用 CC0 许可。'],
+    zh: [
+      '示例角色已替换为卡通冒险小人模板，包含可编辑的图片部件以及待机、走路动画；素材采用 CC0 许可。',
+      '示例角色的四肢现已使用加权网格和肘、膝骨骼，待机及走路动画中可以弯曲。',
+    ],
   },
   {
     version: '1.7',

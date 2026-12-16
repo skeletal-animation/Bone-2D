@@ -1,7 +1,7 @@
 /** The built-in cartoon adventurer is a valid, animated project with the bundled template images. */
 import { describe, expect, it } from 'vitest';
 import { applyAnimation } from '../src/core/animate';
-import { compileSkeleton, createSkeleton } from '../src/core/skeleton';
+import { compileSkeleton, createSkeleton, meshWorldVertices, regionWorldVertices } from '../src/core/skeleton';
 import { validateProject } from '../src/core/validate';
 import { uid } from '../src/core/ids';
 import type { ImageRef } from '../src/core/model';
@@ -19,14 +19,25 @@ describe('cartoon adventurer demo', () => {
     const p = project();
     expect(validateProject(p)).toEqual([]);
     expect(p.name).toBe('Cartoon Adventurer');
-    expect(p.skeleton.bones.map((bone) => bone.name)).toEqual(['root', 'leg-left', 'leg-right', 'body', 'arm-left', 'arm-right', 'head']);
+    expect(p.skeleton.bones.map((bone) => bone.name)).toEqual([
+      'root',
+      'leg-left',
+      'leg-right',
+      'body',
+      'arm-left',
+      'arm-right',
+      'head',
+      'leg-left lower',
+      'leg-right lower',
+      'arm-left lower',
+      'arm-right lower',
+    ]);
     expect(p.skeleton.animations.map((animation) => animation.name)).toEqual(['idle', 'walk']);
     expect(p.skeleton.skins.map((skin) => skin.name)).toEqual(['default']);
     expect(p.images.map((image) => image.name)).toEqual(['leg', 'body_front', 'hand', 'arm', 'head']);
     const imageNames = new Set(p.images.map((image) => image.name));
     for (const slot of Object.values(p.skeleton.skins[0].attachments))
       for (const attachment of Object.values(slot)) {
-        expect(attachment.type).toBe('region');
         if ('path' in attachment) expect(imageNames.has(attachment.path)).toBe(true);
       }
   });
@@ -34,7 +45,7 @@ describe('cartoon adventurer demo', () => {
   it('exports and plays both animations without non-finite transforms', () => {
     const p = project();
     const { skeletonData } = exportAndLoad(p);
-    expect(skeletonData.bones.length).toBe(7);
+    expect(skeletonData.bones.length).toBe(11);
     expect(skeletonData.animations.map((animation: { name: string }) => animation.name)).toEqual(['idle', 'walk']);
     expect(skeletonData.skins).toHaveLength(1);
 
@@ -48,5 +59,38 @@ describe('cartoon adventurer demo', () => {
         }
       }
     }
+  });
+
+  it('bends the arm mesh and moves the hand when its elbow rotates', () => {
+    const p = project();
+    const skeleton = createSkeleton(compileSkeleton(structuredClone(p.skeleton)));
+    const arm = skeleton.slotById('slot-arm-left')!;
+    const attachment = skeleton.slotAttachment(arm);
+    if (!attachment || attachment.kind !== 'mesh') throw new Error('Expected the left arm mesh');
+    const hand = skeleton.slotById('slot-hand-left')!;
+    const handAttachment = skeleton.slotAttachment(hand);
+    if (!handAttachment || handAttachment.kind !== 'region') throw new Error('Expected the left hand region');
+    const elbow = skeleton.boneById('arm-left-lower')!;
+    const points = new Float32Array(attachment.vertexCount * 2);
+    const handPoints = new Float32Array(8);
+    skeleton.updateWorldTransform();
+    meshWorldVertices(skeleton, arm, attachment, null, points);
+    regionWorldVertices(handAttachment, hand.bone, handPoints);
+    const before = [...points];
+    const handBefore = [...handPoints];
+    elbow.rotation += 25;
+    skeleton.updateWorldTransform();
+    meshWorldVertices(skeleton, arm, attachment, null, points);
+    regionWorldVertices(handAttachment, hand.bone, handPoints);
+    expect(Math.hypot(points[0] - before[0], points[1] - before[1])).toBeLessThan(1e-4);
+    expect(
+      Math.max(
+        ...Array.from({ length: attachment.vertexCount }, (_, i) =>
+          Math.hypot(points[i * 2] - before[i * 2], points[i * 2 + 1] - before[i * 2 + 1]),
+        ),
+      ),
+    ).toBeGreaterThan(5);
+    expect(hand.bone).toBe(elbow);
+    expect(Math.hypot(handPoints[0] - handBefore[0], handPoints[1] - handBefore[1])).toBeGreaterThan(5);
   });
 });
