@@ -268,21 +268,38 @@ export type AtlasFilter = 'Linear' | 'Nearest';
 export function writeAtlas(
   pages: AtlasPage[],
   pageFile: (index: number) => string,
-  opts: { pma?: boolean; filter?: AtlasFilter } = {},
+  opts: { pma?: boolean; filter?: AtlasFilter; version?: '4.3' | '3.8' } = {},
 ): string {
   const lines: string[] = [];
   const filter = opts.filter ?? 'Linear';
+  const old = opts.version === '3.8';
   for (const p of pages) {
     lines.push(pageFile(p.index));
     lines.push(`size:${p.width},${p.height}`);
-    lines.push(`filter:${filter},${filter}`);
-    lines.push(`pma:${opts.pma ? 'true' : 'false'}`);
-    for (const r of p.regions) {
-      lines.push(r.name);
-      lines.push(`bounds:${r.x},${r.y},${r.width},${r.height}`);
-      if (r.offsetX || r.offsetY || r.originalWidth !== r.width || r.originalHeight !== r.height)
-        lines.push(`offsets:${r.offsetX},${r.offsetY},${r.originalWidth},${r.originalHeight}`);
-      if (r.rotated) lines.push('rotate:90');
+    if (old) {
+      // the 3.8 format: one property per line, `xy` / `size` / `orig` / `offset` instead of `bounds` / `offsets`
+      lines.push('format:RGBA8888');
+      lines.push(`filter:${filter},${filter}`);
+      lines.push('repeat:none');
+      for (const r of p.regions) {
+        lines.push(r.name);
+        lines.push(`rotate:${r.rotated ? 'true' : 'false'}`);
+        lines.push(`xy:${r.x},${r.y}`);
+        lines.push(`size:${r.width},${r.height}`);
+        lines.push(`orig:${r.originalWidth},${r.originalHeight}`);
+        lines.push(`offset:${r.offsetX},${r.offsetY}`);
+        lines.push('index:-1');
+      }
+    } else {
+      lines.push(`filter:${filter},${filter}`);
+      lines.push(`pma:${opts.pma ? 'true' : 'false'}`);
+      for (const r of p.regions) {
+        lines.push(r.name);
+        lines.push(`bounds:${r.x},${r.y},${r.width},${r.height}`);
+        if (r.offsetX || r.offsetY || r.originalWidth !== r.width || r.originalHeight !== r.height)
+          lines.push(`offsets:${r.offsetX},${r.offsetY},${r.originalWidth},${r.originalHeight}`);
+        if (r.rotated) lines.push('rotate:90');
+      }
     }
     lines.push('');
   }

@@ -1,4 +1,5 @@
 import { withBaseSkin } from '@/core/export/spineEditor';
+import { tr } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, FileCode, Gamepad2, FolderOpen, Package, Save } from 'lucide-react';
 import { exportSettingsFromText, exportSettingsToText, loadExportSettings, rememberExportSettings } from '@/core/export/settings';
@@ -27,6 +28,7 @@ export function ExportDialog() {
   const [settings, setSettings] = useState<ExportSettings>(loadExportSettings);
   const {
     format,
+    spineVersion,
     scale,
     maxSize,
     padding,
@@ -65,6 +67,7 @@ export function ExportDialog() {
     setError(null);
     (all ? buildAllSkeletonsExport : buildSpineExport)({
       format,
+      spineVersion,
       scale,
       maxSize,
       padding,
@@ -96,6 +99,7 @@ export function ExportDialog() {
     };
   }, [
     format,
+    spineVersion,
     scale,
     maxSize,
     padding,
@@ -159,7 +163,7 @@ export function ExportDialog() {
     }
   };
 
-  const needs = engineNeeds(doc, { format, scale, pma, rotate, filter, atlasPerSkin, editorSkins });
+  const needs = engineNeeds(doc, { format, scale, pma, rotate, filter, atlasPerSkin, editorSkins, spineVersion });
   // the switch only matters when some skin replaces a picture of the default skin
   const replaces = (all ? skeletons : [doc]).some((d) => withBaseSkin(d).skin);
   // the pictures that are files of their own are one line of the list
@@ -229,7 +233,7 @@ export function ExportDialog() {
               disabled={!result || busy}
               onClick={() => {
                 if (!result) return;
-                downloadBlob(new Blob([result.zip as BlobPart], { type: 'application/zip' }), `${base}-spine-4.3.zip`);
+                downloadBlob(new Blob([result.zip as BlobPart], { type: 'application/zip' }), `${base}-spine-${spineVersion}.zip`);
                 noteExport('zip');
                 toast('Export downloaded', 'ok');
               }}
@@ -247,9 +251,12 @@ export function ExportDialog() {
         options={[
           {
             value: 'data',
-            label: 'Spine 4.3 data',
+            label: spineVersion === '3.8' ? 'Spine 3.8 data' : 'Spine 4.3 data',
             tone: 'plain',
-            title: 'Skeleton data (JSON or binary), texture atlas and a preview page',
+            title:
+              spineVersion === '3.8'
+                ? 'Skeleton data (JSON), texture atlas and pictures'
+                : 'Skeleton data (JSON or binary), texture atlas and a preview page',
           },
           { value: 'animation', label: 'Animation (GIF / PNG / video)', tone: 'plain', title: 'Render an animation to pictures' },
         ]}
@@ -258,10 +265,17 @@ export function ExportDialog() {
         <ExportAnimation />
       ) : (
         <>
-          <p className="hint-text flush">
-            Produces <b>{format === 'binary' ? '.skel' : '.json'} + .atlas + .png</b> that load in the official Spine 4.3 runtimes
-            (spine-ts, Unity, Godot, Pixi, Phaser…).
-          </p>
+          {spineVersion === '3.8' ? (
+            <p className="hint-text flush">
+              Produces <b>.json + .atlas + .png</b> that load in the official Spine 3.8 runtimes (spine-ts, Unity, Godot, Pixi, Phaser…).
+              Physics, sliders, sequences, draw order folders and inherit timelines are not part of Spine 3.8 and are left out with a note.
+            </p>
+          ) : (
+            <p className="hint-text flush">
+              Produces <b>{format === 'binary' ? '.skel' : '.json'} + .atlas + .png</b> that load in the official Spine 4.3 runtimes
+              (spine-ts, Unity, Godot, Pixi, Phaser…).
+            </p>
+          )}
           <div className="section-label">Skeleton data</div>
           <div className="kv">
             {many && (
@@ -279,14 +293,28 @@ export function ExportDialog() {
                 />
               </>
             )}
+            <label>Spine version</label>
+            <SelectField
+              name="Spine version"
+              value={spineVersion}
+              options={[
+                { value: '4.3', label: 'Spine 4.3 (latest)' },
+                { value: '3.8', label: 'Spine 3.8 (older engines)' },
+              ]}
+              onChange={(v) => change({ spineVersion: v, ...(v === '3.8' ? { format: 'json' as const } : {}) })}
+            />
             <label>Skeleton file</label>
             <SelectField
               name="Skeleton file"
               value={format}
-              options={[
-                { value: 'json', label: 'JSON (.json)' },
-                { value: 'binary', label: 'Binary (.skel), smaller' },
-              ]}
+              options={
+                spineVersion === '3.8'
+                  ? [{ value: 'json', label: 'JSON (.json)' }]
+                  : [
+                      { value: 'json', label: 'JSON (.json)' },
+                      { value: 'binary', label: 'Binary (.skel), smaller' },
+                    ]
+              }
               onChange={(v) => change({ format: v })}
             />
             <label>Size</label>
@@ -330,24 +358,32 @@ export function ExportDialog() {
               onChange={(v) => change({ cleanUp: v })}
               title="Leave out the keys that change nothing (a key in the middle of a run of equal values). The project keeps them"
             />
-            <label>Split colour keys</label>
-            <Toggle
-              on={splitColor}
-              onChange={(v) => change({ splitColor: v })}
-              title="A slot whose colour keys only change the alpha gets an alpha timeline, one that only changes the colour gets an rgb timeline (as Spine writes them; an animation that a slider plays keeps rgba); off, every colour key is an rgba one"
-            />
+            {spineVersion !== '3.8' && (
+              <>
+                <label>Split colour keys</label>
+                <Toggle
+                  on={splitColor}
+                  onChange={(v) => change({ splitColor: v })}
+                  title="A slot whose colour keys only change the alpha gets an alpha timeline, one that only changes the colour gets an rgb timeline (as Spine writes them; an animation that a slider plays keeps rgba); off, every colour key is an rgba one"
+                />
+              </>
+            )}
             <label>Mix table</label>
             <Toggle
               on={mixes}
               onChange={(v) => change({ mixes: v })}
               title="Write the crossfade times between animations as a JSON file for the game (only when the mix table has any)"
             />
-            <label>Preview page</label>
-            <Toggle
-              on={includePreview}
-              onChange={(v) => change({ includePreview: v })}
-              title="A page that plays the export with the official Spine player"
-            />
+            {spineVersion !== '3.8' && (
+              <>
+                <label>Preview page</label>
+                <Toggle
+                  on={includePreview}
+                  onChange={(v) => change({ includePreview: v })}
+                  title="A page that plays the export with the official Spine player"
+                />
+              </>
+            )}
             <label>WeChat mini game</label>
             <Toggle
               on={wechat}
@@ -509,6 +545,15 @@ export function ExportDialog() {
                   </div>
                 ))}
                 {result.missing.length > 0 && <div className="danger-text mt">Missing images: {result.missing.join(', ')}</div>}
+                {result.warnings && result.warnings.length > 0 && (
+                  <div className="mt">
+                    {result.warnings.map((w) => (
+                      <div key={w} className="hint-text">
+                        {tr(w)}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </>
             )}
           </div>

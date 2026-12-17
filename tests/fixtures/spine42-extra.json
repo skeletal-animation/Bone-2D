@@ -1,0 +1,672 @@
+{
+ "skeleton": {
+  "hash": "extra42",
+  "spine": "4.2.43",
+  "x": 0,
+  "y": 0,
+  "width": 100,
+  "height": 100,
+  "images": "./images/",
+  "audio": "",
+  "fps": 30
+ },
+ "bones": [
+  {
+   "name": "root"
+  },
+  {
+   "name": "b1",
+   "parent": "root",
+   "x": 10,
+   "y": 0,
+   "color": "ff0000ff",
+   "icon": "pin",
+   "visible": true
+  },
+  {
+   "name": "b2",
+   "parent": "root",
+   "x": 0,
+   "y": 10,
+   "inherit": "noScale"
+  },
+  {
+   "name": "phBone",
+   "parent": "root",
+   "x": 20,
+   "y": 20,
+   "rotation": 30,
+   "length": 25
+  }
+ ],
+ "slots": [
+  {
+   "name": "s1",
+   "bone": "b1",
+   "color": "ff8080ff",
+   "dark": "203040",
+   "attachment": "r1",
+   "blend": "additive"
+  },
+  {
+   "name": "s2",
+   "bone": "b1",
+   "attachment": "r2",
+   "visible": false
+  },
+  {
+   "name": "s3",
+   "bone": "b2",
+   "attachment": "seqRegion"
+  },
+  {
+   "name": "s4",
+   "bone": "b1",
+   "attachment": "box"
+  },
+  {
+   "name": "s5",
+   "bone": "b1",
+   "attachment": "clip"
+  },
+  {
+   "name": "s6",
+   "bone": "phBone",
+   "attachment": "mesh1"
+  },
+  {
+   "name": "s7",
+   "bone": "b1",
+   "attachment": "pt"
+  }
+ ],
+ "ik": [],
+ "transform": [],
+ "path": [],
+ "physics": [
+  {
+   "name": "ph1",
+   "order": 0,
+   "bone": "phBone",
+   "x": 1,
+   "y": 2,
+   "rotate": 3,
+   "scaleX": 0.5,
+   "shearX": 0.2,
+   "limit": 4000,
+   "fps": 30,
+   "inertia": 0.8,
+   "strength": 50,
+   "damping": 0.9,
+   "mass": 2,
+   "wind": 1.5,
+   "gravity": 4,
+   "mix": 0.7,
+   "inertiaGlobal": true,
+   "dampingGlobal": true,
+   "windGlobal": true,
+   "mixGlobal": true
+  },
+  {
+   "name": "ph2",
+   "order": 1,
+   "bone": "b2"
+  }
+ ],
+ "skins": [
+  {
+   "name": "default",
+   "attachments": {
+    "s1": {
+     "r1": {
+      "type": "region",
+      "path": "r1",
+      "x": 5,
+      "y": 6,
+      "rotation": 10,
+      "scaleX": 1.1,
+      "scaleY": 0.9,
+      "width": 32,
+      "height": 48,
+      "color": "ffeeddcc"
+     }
+    },
+    "s2": {
+     "r2": {
+      "type": "region",
+      "path": "r2",
+      "width": 20,
+      "height": 20,
+      "sequence": {
+       "count": 4,
+       "start": 1,
+       "digits": 2,
+       "setup": 0
+      }
+     }
+    },
+    "s3": {
+     "seqRegion": {
+      "type": "region",
+      "path": "seqRegion",
+      "width": 16,
+      "height": 16,
+      "sequence": {
+       "count": 3,
+       "start": 1,
+       "digits": 1,
+       "setup": 1
+      }
+     }
+    },
+    "s4": {
+     "box": {
+      "type": "boundingbox",
+      "vertexCount": 4,
+      "vertices": [
+       0,
+       0,
+       10,
+       0,
+       10,
+       10,
+       0,
+       10
+      ],
+      "color": "ff0000ff"
+     }
+    },
+    "s5": {
+     "clip": {
+      "type": "clipping",
+      "end": "s6",
+      "vertexCount": 3,
+      "vertices": [
+       0,
+       0,
+       20,
+       0,
+       10,
+       20
+      ],
+      "color": "00ff00ff"
+     }
+    },
+    "s6": {
+     "mesh1": {
+      "type": "mesh",
+      "path": "gfx/mesh1",
+      "uvs": [
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      "triangles": [
+       1,
+       2,
+       3,
+       1,
+       3,
+       0
+      ],
+      "vertices": [
+       -10,
+       -10,
+       10,
+       -10,
+       10,
+       10,
+       -10,
+       10
+      ],
+      "hull": 4,
+      "edges": [
+       0,
+       1,
+       1,
+       2,
+       2,
+       3,
+       3,
+       0
+      ],
+      "width": 20,
+      "height": 20
+     },
+     "mesh1Linked": {
+      "type": "linkedmesh",
+      "path": "gfx/mesh1",
+      "parent": "mesh1",
+      "timelines": true,
+      "width": 20,
+      "height": 20
+     }
+    },
+    "s7": {
+     "pt": {
+      "type": "point",
+      "x": 3,
+      "y": 4,
+      "rotation": 45,
+      "color": "112233ff"
+     }
+    }
+   }
+  },
+  {
+   "name": "alt",
+   "bones": [
+    "b1",
+    "b2"
+   ],
+   "ik": [],
+   "transform": [],
+   "path": [],
+   "physics": [
+    "ph1"
+   ],
+   "attachments": {
+    "s1": {
+     "r1alt": {
+      "type": "region",
+      "path": "r1",
+      "width": 10,
+      "height": 10
+     }
+    },
+    "s7": {
+     "ptAlt": {
+      "type": "point",
+      "x": 1,
+      "y": 2,
+      "rotation": 0
+     }
+    }
+   }
+  }
+ ],
+ "events": {
+  "hit": {
+   "int": -3,
+   "float": 2.5,
+   "string": "ouch",
+   "audio": "hit.wav",
+   "volume": 0.8,
+   "balance": 0.2
+  },
+  "quiet": {
+   "int": 0,
+   "float": 0,
+   "string": ""
+  }
+ },
+ "animations": {
+  "run": {
+   "slots": {
+    "s1": {
+     "rgb": [
+      {
+       "time": 0,
+       "color": "ff0000",
+       "curve": [
+        0.25,
+        0.25,
+        0.75,
+        0.75,
+        0.25,
+        0.25,
+        0.75,
+        0.75,
+        0.25,
+        0.25,
+        0.75,
+        0.75
+       ]
+      },
+      {
+       "time": 0.5,
+       "color": "00ff00",
+       "curve": "stepped"
+      },
+      {
+       "time": 1,
+       "color": "ffffff"
+      }
+     ],
+     "alpha": [
+      {
+       "time": 0,
+       "value": 1,
+       "curve": [
+        0.2,
+        0.8,
+        0.8,
+        1
+       ]
+      },
+      {
+       "time": 0.5,
+       "value": 0.25
+      },
+      {
+       "time": 1,
+       "value": 1
+      }
+     ]
+    },
+    "s2": {
+     "rgb2": [
+      {
+       "time": 0,
+       "light": "ffffff",
+       "dark": "000000"
+      },
+      {
+       "time": 0.5,
+       "light": "ff8000",
+       "dark": "804000",
+       "curve": "stepped"
+      },
+      {
+       "time": 1,
+       "light": "ffffff",
+       "dark": "000000"
+      }
+     ]
+    }
+   },
+   "bones": {
+    "b1": {
+     "inherit": [
+      {
+       "time": 0,
+       "inherit": "normal"
+      },
+      {
+       "time": 0.5,
+       "inherit": "noScale"
+      },
+      {
+       "time": 1,
+       "inherit": "normal"
+      }
+     ],
+     "shearx": [
+      {
+       "time": 0,
+       "value": 0
+      },
+      {
+       "time": 0.5,
+       "value": 5
+      },
+      {
+       "time": 1,
+       "value": 0
+      }
+     ],
+     "sheary": [
+      {
+       "time": 0,
+       "value": 0
+      },
+      {
+       "time": 0.5,
+       "value": 3
+      },
+      {
+       "time": 1,
+       "value": 0
+      }
+     ],
+     "translatex": [
+      {
+       "time": 0,
+       "value": 0
+      },
+      {
+       "time": 1,
+       "value": 10
+      }
+     ],
+     "translatey": [
+      {
+       "time": 0,
+       "value": 0
+      },
+      {
+       "time": 1,
+       "value": 5
+      }
+     ],
+     "scalex": [
+      {
+       "time": 0,
+       "value": 1
+      },
+      {
+       "time": 1,
+       "value": 1.2
+      }
+     ],
+     "scaley": [
+      {
+       "time": 0,
+       "value": 1
+      },
+      {
+       "time": 1,
+       "value": 0.8
+      }
+     ]
+    }
+   },
+   "physics": {
+    "ph1": {
+     "inertia": [
+      {
+       "time": 0,
+       "value": 0.8,
+       "curve": [
+        0.3,
+        0.3,
+        0.7,
+        0.7
+       ]
+      },
+      {
+       "time": 1,
+       "value": 0.2
+      }
+     ],
+     "strength": [
+      {
+       "time": 0,
+       "value": 50
+      },
+      {
+       "time": 1,
+       "value": 10
+      }
+     ],
+     "damping": [
+      {
+       "time": 0,
+       "value": 0.9
+      },
+      {
+       "time": 1,
+       "value": 0.1
+      }
+     ],
+     "mass": [
+      {
+       "time": 0,
+       "value": 2
+      },
+      {
+       "time": 1,
+       "value": 1
+      }
+     ],
+     "wind": [
+      {
+       "time": 0,
+       "value": 1.5
+      },
+      {
+       "time": 1,
+       "value": 0
+      }
+     ],
+     "gravity": [
+      {
+       "time": 0,
+       "value": 4
+      },
+      {
+       "time": 1,
+       "value": 0
+      }
+     ],
+     "mix": [
+      {
+       "time": 0,
+       "value": 0.7
+      },
+      {
+       "time": 1,
+       "value": 1
+      }
+     ],
+     "reset": [
+      {
+       "time": 0.25
+      },
+      {
+       "time": 0.75
+      }
+     ]
+    },
+    "": {
+     "wind": [
+      {
+       "time": 0,
+       "value": 2
+      },
+      {
+       "time": 1,
+       "value": 0
+      }
+     ],
+     "reset": [
+      {
+       "time": 0.5
+      }
+     ]
+    }
+   },
+   "attachments": {
+    "default": {
+     "s6": {
+      "mesh1": {
+       "deform": [
+        {
+         "time": 0
+        },
+        {
+         "time": 0.5,
+         "vertices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+         ],
+         "offset": 0,
+         "curve": [
+          0.3,
+          0,
+          0.7,
+          1
+         ]
+        },
+        {
+         "time": 1,
+         "offset": 2,
+         "vertices": [
+          -1,
+          -2
+         ]
+        }
+       ]
+      }
+     },
+     "s3": {
+      "seqRegion": {
+       "sequence": [
+        {
+         "time": 0,
+         "mode": "hold",
+         "index": 0,
+         "delay": 0
+        },
+        {
+         "time": 0.4,
+         "mode": "loop",
+         "index": 1,
+         "delay": 0.1
+        },
+        {
+         "time": 0.9,
+         "mode": "pingpong",
+         "index": 2,
+         "delay": 0
+        }
+       ]
+      }
+     }
+    }
+   },
+   "drawOrder": [
+    {
+     "time": 0.2,
+     "offsets": [
+      {
+       "slot": "s5",
+       "offset": -1
+      }
+     ]
+    }
+   ],
+   "events": [
+    {
+     "time": 0.1,
+     "name": "hit"
+    },
+    {
+     "time": 0.3,
+     "name": "hit",
+     "int": 7,
+     "float": 1.5,
+     "string": "late",
+     "volume": 0.5,
+     "balance": -0.25
+    },
+    {
+     "time": 0.6,
+     "name": "quiet"
+    }
+   ]
+  },
+  "idle": {}
+ }
+}

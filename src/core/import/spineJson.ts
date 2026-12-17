@@ -11,6 +11,7 @@ import { uid, uniqueName } from '../ids';
 import { deformLength } from '../mesh';
 import { attachmentPictures, cleanSequence, cleanSequenceKey, sequenceFrameNames } from '../sequence';
 import { isLegacySpineJson, upgradeLegacySpineJson } from './legacy';
+import { isSpine38Json, upgradeSpine38Json } from './spine38';
 import {
   BLEND_MODES,
   DEFAULT_BOUNDING_BOX_COLOR,
@@ -193,7 +194,13 @@ export function importSpineJson(input: unknown, name = 'imported'): SpineImportR
   };
   const header = obj(root.skeleton);
   const version = str(header.spine, '');
-  if (isLegacySpineJson(root)) {
+  if (isSpine38Json(root)) {
+    // Spine 3.8: another set of field names and a curve shared by all channels of a key
+    const upgraded = upgradeSpine38Json(root);
+    root = upgraded.root;
+    warn(`Spine ${version || '3.8'} file: converted to the 4.3 structure`);
+    for (const w of upgraded.warnings) warn(w);
+  } else if (isLegacySpineJson(root)) {
     // Spine 4.0 - 4.2: the constraints live in separate arrays and transform constraints have another shape
     const upgraded = upgradeLegacySpineJson(root);
     root = upgraded.root;

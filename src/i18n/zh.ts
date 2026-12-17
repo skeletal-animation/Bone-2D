@@ -515,8 +515,10 @@ export const ZH: Record<string, string> = {
   'The binary file is cut off or damaged': '二进制文件不完整或已损坏',
   'The binary file refers to a string that is not in its table': '二进制文件引用了字符串表中不存在的字符串',
   'The binary file refers to a {} that does not exist (index {})': '二进制文件引用了不存在的 {1}（索引 {2}）',
-  'This binary file is Spine {}; only 4.3 binary files can be read. Export JSON from Spine, or save the file as 4.3.':
-    '这是 Spine {} 的二进制文件；只能读取 4.3 的二进制文件。请从 Spine 导出 JSON，或将文件另存为 4.3。',
+  'The binary file refers to a skin that does not exist (index {})': '二进制文件引用了不存在的皮肤（索引 {}）',
+  'The binary file refers to an event that does not exist (index {})': '二进制文件引用了不存在的事件（索引 {}）',
+  'This binary file is Spine {}; only Spine 3.8 and 4.0 to 4.3 binary files can be read. Export JSON from Spine, or save the file as 3.8 or 4.3.':
+    '这是 Spine {} 的二进制文件；只能读取 Spine 3.8 和 4.0 到 4.3 的二进制文件。请从 Spine 导出 JSON，或将文件另存为 3.8 或 4.3。',
   '(unknown version)': '（未知版本）',
   'A string in the string table must not be empty': '字符串表中的字符串不能为空',
   'A bone has no name': '有骨骼没有名称',
@@ -545,6 +547,9 @@ export const ZH: Record<string, string> = {
   'Spine {} file: converted to the 4.3 structure': 'Spine {} 文件：已转换为 4.3 结构',
   'older than 4.3': '早于 4.3',
   'The file was exported by Spine {}; only 4.3 files import faithfully': '该文件由 Spine {} 导出；只有 4.3 文件能准确导入',
+  'Spine {} files were exported before 3.8.20; some data may be missing': 'Spine {} 文件在 3.8.20 之前导出；部分数据可能缺失',
+  'Spine 3.8.75 exports are known to be faulty in places (fixed in 3.8.76); if an animation looks wrong, export again with Spine 3.8.76 or newer':
+    'Spine 3.8.75 的导出在部分内容上有已知缺陷（3.8.76 已修复）；如果动画显示异常，请用 Spine 3.8.76 或更新版本重新导出',
   'bone "{}": parent "{}" was not defined before it': '骨骼“{1}”：父级“{2}”没有在它之前定义',
   'slot "{}" was skipped: its bone "{}" does not exist': '插槽“{1}”已跳过：骨骼“{2}”不存在',
   'transform constraint "{}" was skipped: a bone is missing': '变换约束“{}”已跳过：缺少骨骼',
@@ -2430,4 +2435,46 @@ export const ZH: Record<string, string> = {
   'Pictures: {#}': '图片：{}',
   'Warnings: {#}': '警告：{}',
   'Your earlier work is kept in the History window': '之前的工作保留在历史记录窗口中',
+  'Spine version': 'Spine 版本',
+  'Spine 4.3 (latest)': 'Spine 4.3（最新）',
+  'Spine 3.8 (older engines)': 'Spine 3.8（较旧的引擎）',
+  'that load in the official Spine 3.8 runtimes (spine-ts, Unity, Godot, Pixi, Phaser…). Physics, sliders, sequences, draw order folders and inherit timelines are not part of Spine 3.8 and are left out with a note.':
+    '，可在官方 Spine 3.8 运行库中加载（spine-ts、Unity、Godot、Pixi、Phaser…）。物理、滑块、序列帧、绘制顺序文件夹和继承时间轴不属于 Spine 3.8，会在导出时省略并给出提示。',
+  'Spine 3.8 data': 'Spine 3.8 数据',
+  'Skeleton data (JSON), texture atlas and pictures': '骨架数据（JSON）、图集和图片',
+  'Spine 3.8 export writes JSON; choose JSON instead of binary': 'Spine 3.8 导出只写出 JSON；请选择 JSON 而不是二进制',
+  'Spine 3.8 export is JSON only (use --format json)': 'Spine 3.8 导出只支持 JSON（请使用 --format json）',
+  'export: --version is 4.3 or 3.8': 'export：--version 只能是 4.3 或 3.8',
+  'The data is Spine 3.8: load it with the 3.8 runtimes. Physics, sliders, sequences, draw order folders and inherit timelines are not part of the 3.8 format and are left out of the export.':
+    '数据为 Spine 3.8 格式：请用 3.8 运行库加载。物理、滑块、序列帧、绘制顺序文件夹和继承时间轴不属于 3.8 格式，已从导出中省略。',
+  'animation "{}": the curves of "{}" differ; one shared curve was written': '动画“{1}”：{2} 的曲线不同；已写入一条共享曲线',
+  'animation "{}": split timelines of "{}" have different key times; they were merged approximately':
+    '动画“{1}”：{2} 的拆分时间轴关键帧时间不同；已近似合并',
+  'animation "{}": transform constraint "{}" mixes X and Y differently; Spine 3.8 has one mix per property (the average is used)':
+    '动画“{1}”：变换约束“{2}”在 X、Y 上的混合值不同；Spine 3.8 每个属性只有一个混合值（将使用平均值）',
+  'animation "{}": path constraint "{}" mixes X and Y differently; Spine 3.8 has one translate mix (the average is used)':
+    '动画“{1}”：路径约束“{2}”在 X、Y 上的混合值不同；Spine 3.8 只有一个平移混合值（将使用平均值）',
+  'animation "{}": physics timelines are not supported in Spine 3.8 and were skipped': '动画“{1}”：Spine 3.8 不支持物理时间轴，已跳过',
+  'animation "{}": slider timelines are not supported in Spine 3.8 and were skipped': '动画“{1}”：Spine 3.8 不支持滑块时间轴，已跳过',
+  'animation "{}": sequence timelines are not supported in Spine 3.8 and were skipped': '动画“{1}”：Spine 3.8 不支持序列帧时间轴，已跳过',
+  'animation "{}": draw order folders are not supported in Spine 3.8 and were skipped': '动画“{1}”：Spine 3.8 不支持绘制顺序文件夹，已跳过',
+  'sequence of attachment "{}" is not supported in Spine 3.8 and was omitted': '附件“{}”的序列帧不受 Spine 3.8 支持，已省略',
+  'linked mesh "{}" was written as a mesh copy: Spine 3.8 cannot link a mesh in another slot':
+    '链接网格“{}”已写为独立网格副本：Spine 3.8 无法链接其他插槽中的网格',
+  'clipping "{}": convex and inverse are not supported in Spine 3.8 and were dropped':
+    '剪裁“{}”：Spine 3.8 不支持凸多边形和反向剪裁，已移除',
+  'IK constraint "{}": preserve volume is not supported in Spine 3.8 and only the X axis is scaled':
+    'IK 约束“{}”：Spine 3.8 不支持保持体积，仅缩放 X 轴',
+  'transform constraint "{}" has different local source and target settings; Spine 3.8 has one local setting':
+    '变换约束“{}”的局部源和局部目标设置不同；Spine 3.8 只有一个局部设置',
+  'transform constraint "{}" clamps its values; Spine 3.8 cannot clamp and the clamp was dropped':
+    '变换约束“{}”会限制取值；Spine 3.8 无法限制，该限制已移除',
+  'transform constraint "{}" maps properties in a way Spine 3.8 cannot express; only matching offsets and mixes were kept':
+    '变换约束“{}”的属性映射无法用 Spine 3.8 表达；仅保留对应的偏移和混合值',
+  'transform constraint "{}" mixes X and Y differently; Spine 3.8 has one mix per property (the average is used)':
+    '变换约束“{}”在 X、Y 上的混合值不同；Spine 3.8 每个属性只有一个混合值（将使用平均值）',
+  'path constraint "{}" mixes X and Y differently; Spine 3.8 has one translate mix (the average is used)':
+    '路径约束“{}”在 X、Y 上的混合值不同；Spine 3.8 只有一个平移混合值（将使用平均值）',
+  'physics constraint "{}" is not supported in Spine 3.8 and was skipped': 'Spine 3.8 不支持物理约束“{}”，已跳过',
+  'slider constraint "{}" is not supported in Spine 3.8 and was skipped': 'Spine 3.8 不支持滑块约束“{}”，已跳过',
 };

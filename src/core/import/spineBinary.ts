@@ -3,6 +3,8 @@
  * reads (and Skeletal Animation Cloud's importSpineJson understands), so every feature of the JSON import — conversions, warnings, linked meshes —
  * applies to binary files too. The layout is read field by field in the order of the official `SkeletonBinary`.
  */
+import { binary4xToJson, isSpine40to42Binary } from './spineBinary4x';
+import { binary38ToJson, looksLikeSpine38Binary } from './spineBinary38';
 
 type J = any;
 
@@ -135,7 +137,7 @@ export function binaryToJson(data: Uint8Array): J {
   const version = input.string() ?? '';
   if (!/^4\.3(\.|$)/.test(version)) {
     throw new Error(
-      `This binary file is Spine ${version || '(unknown version)'}; only 4.3 binary files can be read. Export JSON from Spine, or save the file as 4.3.`,
+      `This binary file is Spine ${version || '(unknown version)'}; only Spine 3.8 and 4.0 to 4.3 binary files can be read. Export JSON from Spine, or save the file as 3.8 or 4.3.`,
     );
   }
   const skeleton: J = { hash: low === 0 && high === 0 ? '' : high.toString(16) + low.toString(16), spine: version };
@@ -971,6 +973,13 @@ export function binaryToJson(data: Uint8Array): J {
   if (eventList.length) out.events = events;
   if (animationNames.length) out.animations = animations;
   return out;
+}
+
+/** Reads a Spine 3.8 or 4.0–4.3 binary file into the JSON shape that `importSpineJson` converts. */
+export function skeletonBinaryToJson(data: Uint8Array): J {
+  if (looksLikeSpine38Binary(data)) return binary38ToJson(data);
+  if (isSpine40to42Binary(data)) return binary4xToJson(data);
+  return binaryToJson(data);
 }
 
 /** True when the bytes look like Spine binary data rather than JSON text. */

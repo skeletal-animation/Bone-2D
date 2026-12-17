@@ -22,9 +22,10 @@ import { findAliases, makeRegion, scaledSize, usedImages } from '@/core/export/a
 import { scaleSpineJson } from '@/core/export/scale';
 import { jsonToBinary } from '@/core/export/spineBinary';
 import { SPINE_VERSION, exportSpineJson } from '@/core/export/spineJson';
+import { SPINE38_VERSION, spine43To38 } from '@/core/export/spine38';
 import { cleanUpAnimation, withCleanAnimations } from '@/core/cleanup';
 import { parseAtlas } from '@/core/import/atlas';
-import { binaryToJson } from '@/core/import/spineBinary';
+import { skeletonBinaryToJson } from '@/core/import/spineBinary';
 import { importSpineJson } from '@/core/import/spineJson';
 import { cutRegion, unpackAtlas, unpremultiplyAlpha } from '@/core/import/unpack';
 import type { Picture } from '@/core/import/unpack';
@@ -46,6 +47,7 @@ const HELP = `Skeletal Animation Cloud command line
 
   export <project> [outDir]   write the Spine ${SPINE_VERSION} skeleton data and the pictures of a project
       --format json|binary    skeleton file format (default json)
+      --version 4.3|3.8       Spine format of the data (default 4.3); 3.8 is JSON only
       --scale <n>             scale the skeleton data (the pictures stay as they are)
       --pretty                indented JSON
       --no-nonessential       leave out names, colours and other editor-only data
@@ -67,7 +69,7 @@ const HELP = `Skeletal Animation Cloud command line
       --filter linear|nearest how the engine should smooth the atlas (default linear)
   unpack <atlas> [outDir]     cut the pictures out of an atlas and its pages (PNG pages only), trimmed borders restored
       --keep-pma              leave a premultiplied page as it is instead of turning it back to straight alpha
-  import <skeleton> <out>     Spine .json / .skel (4.0 - 4.3) and its .atlas (same name, or --atlas <file>) as a Skeletal Animation Cloud project
+  import <skeleton> <out>     Spine .json (3.8 - 4.3) / .skel (3.8 - 4.3) and its .atlas (same name, or --atlas <file>) as a Skeletal Animation Cloud project
   clean <project> <out>       write a copy with the keys that change nothing taken out
   info <project>              what the project holds
   check <project>             find and list what is damaged in it (exit code 1 when something is)
@@ -111,7 +113,7 @@ interface Parsed {
 function parse(argv: string[]): Parsed {
   const flags = new Map<string, string | true>();
   const files: string[] = [];
-  const valued = new Set(['format', 'scale', 'max-size', 'padding', 'filter', 'skeleton', 'atlas-file']);
+  const valued = new Set(['format', 'version', 'scale', 'max-size', 'padding', 'filter', 'skeleton', 'atlas-file']);
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -135,6 +137,15 @@ function exportCommand(p: Parsed, io: Io): number {
   const format = p.flags.get('format') ?? 'json';
   if (format !== 'json' && format !== 'binary') {
     io.err('export: --format is json or binary\n');
+    return 2;
+  }
+  const version = String(p.flags.get('version') ?? '4.3');
+  if (version !== '4.3' && version !== '3.8') {
+    io.err('export: --version is 4.3 or 3.8\n');
+    return 2;
+  }
+  if (version === '3.8' && format === 'binary') {
+    io.err('export: Spine 3.8 export is JSON only (use --format json)\n');
     return 2;
   }
   const scale = p.flags.has('scale') ? Number(p.flags.get('scale')) : 1;
@@ -164,18 +175,25 @@ function exportCommand(p: Parsed, io: Io): number {
     let base = (doc.name || basename(input, extname(input))).replace(/[^\w-]+/g, '_') || 'skeleton';
     while (used.has(base)) base += '_';
     used.add(base);
-    const json = scaleSpineJson(
+    const raw43 = scaleSpineJson(
       exportSpineJson(p.flags.has('clean') ? withCleanAnimations(doc) : doc, {
         nonessential: !p.flags.has('no-nonessential'),
         imagesPath: './images/',
+        splitColor: version === '3.8' ? false : undefined,
       }),
       scale,
     );
+    let json = raw43;
+    if (version === '3.8') {
+      const converted = spine43To38(raw43);
+      json = converted.json;
+      for (const w of converted.warnings) io.err(`warning: ${w}\n`);
+    }
     const skeletonFile = `${base}.${format === 'binary' ? 'skel' : 'json'}`;
     const bytes = format === 'binary' ? jsonToBinary(json) : Buffer.from(JSON.stringify(json, null, p.flags.has('pretty') ? 2 : 0));
     writeFileSync(join(outDir, skeletonFile), bytes);
     io.out(
-      `${skeletonFile}  ${bytes.length} bytes  (Spine ${SPINE_VERSION}${format === 'binary' ? ', binary' : ''}${scale !== 1 ? `, scale ${scale}` : ''})\n`,
+      `${skeletonFile}  ${bytes.length} bytes  (Spine ${version === '3.8' ? SPINE38_VERSION : SPINE_VERSION}${format === 'binary' ? ', binary' : ''}${scale !== 1 ? `, scale ${scale}` : ''})\n`,
     );
     const mixText = p.flags.has('no-mixes')
       ? null
@@ -185,7 +203,7 @@ function exportCommand(p: Parsed, io: Io): number {
       io.out(`${base}.mixes.json  crossfade times between animations\n`);
     }
     if (p.flags.has('atlas')) {
-      const r = atlasStep(p, file, doc, base, scale, outDir, io);
+      const r = atlasStep(p, file, doc, base, scale, outDir, io, version);
       if (r === 2) return 2;
       code = Math.max(code, r);
     }
@@ -218,7 +236,16 @@ function exportCommand(p: Parsed, io: Io): number {
 }
 
 /** Packs the pictures the skeleton uses into an atlas (the editor's own packer) and writes the atlas file and its PNG pages. */
-function atlasStep(p: Parsed, file: ProjectFile, doc: Project['skeleton'], base: string, scale: number, outDir: string, io: Io): number {
+function atlasStep(
+  p: Parsed,
+  file: ProjectFile,
+  doc: Project['skeleton'],
+  base: string,
+  scale: number,
+  outDir: string,
+  io: Io,
+  version: '4.3' | '3.8' = '4.3',
+): number {
   const number = (name: string, fallback: number, min: number): number | null => {
     if (!p.flags.has(name)) return fallback;
     const v = Number(p.flags.get(name));
@@ -274,7 +301,7 @@ function atlasStep(p: Parsed, file: ProjectFile, doc: Project['skeleton'], base:
     multipleOf4: p.flags.has('multiple-of-4'),
   });
   const pageFile = (i: number) => (pages.length === 1 ? `${base}.png` : `${base}-${i + 1}.png`);
-  const text = writeAtlas(pages, pageFile, { pma, filter: filter === 'nearest' ? 'Nearest' : 'Linear' });
+  const text = writeAtlas(pages, pageFile, { pma, filter: filter === 'nearest' ? 'Nearest' : 'Linear', version });
   writeFileSync(join(outDir, `${base}.atlas`), text);
   for (const page of pages) {
     const data = composePage(page, (n) => (pixels.has(n) ? { data: pixels.get(n)! } : undefined), padding);
@@ -375,7 +402,7 @@ function importCommand(p: Parsed, io: Io): number {
     return 2;
   }
   const bytes = readFileSync(input);
-  const skeleton: unknown = /\.skel$/i.test(input) ? binaryToJson(new Uint8Array(bytes)) : JSON.parse(bytes.toString('utf8'));
+  const skeleton: unknown = /\.skel$/i.test(input) ? skeletonBinaryToJson(new Uint8Array(bytes)) : JSON.parse(bytes.toString('utf8'));
   const result = importSpineJson(skeleton, basename(input, extname(input)));
   const warnings = [...result.warnings];
   const atlasPath = p.flags.has('atlas-file')

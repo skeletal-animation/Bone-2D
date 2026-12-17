@@ -106,6 +106,7 @@ The editor and the data are compared. We ship no runtimes for game engines: the 
 | Feature | Here | Note |
 |---|---|---|
 | Data: JSON, binary, pretty, nonessential, version, Export all | ✅ | |
+| Data: Spine 3.8 JSON and 3.8 atlas format | ✅ | physics, sliders, sequences, draw order folders, inherit timelines and custom transform-constraint mappings are not part of 3.8 and are left out or approximated, with a note in the export window and on the command line |
 | Data: Minimal / JavaScript formats | ⛔ | obsolete |
 | Strip animations on export | ✅ | |
 | GIF, WebM, PNG sequence | ✅ | |
@@ -117,8 +118,7 @@ The editor and the data are compared. We ship no runtimes for game engines: the 
 | Atlas: polygons, JPG pages, ninepatch | ⛔ | rare, needs its own runtime |
 | Texture Unpacker (an atlas into pictures) | ✅ | in the File menu and on the command line |
 | Saving and loading export settings | ✅ | |
-| Import data: JSON and binary 4.3, JSON 4.0–4.2 | ✅ | |
-| Import: binary 4.0–4.2 | 🟡 | waiting to be checked on real user files |
+| Import data: JSON and binary 3.8 – 4.3 | ✅ | 3.8.75 files are accepted with a note about their known export defects (fixed in 3.8.76); 4.0–4.2 binaries are decoded to their 4.x JSON shape and converted like the JSON files |
 | Import into an existing project as a new skeleton | ✅ | pictures that the project already has stay as they are |
 | Import a `.spine` project | ⛔ | a closed format |
 | CLI: export, info | ✅ | |
@@ -150,9 +150,10 @@ A second pass over the Spine 4.3 changelog (2026-11-19) found new gaps. Closed i
 - Done in v0.64: weights and tracing for several meshes at once (Ctrl+click on slots in the tree); what is not done is described in docs/IDEAS.md (v0.64).
 - Problems window: done in v0.61 as the list of Metrics warnings with a "Fix" button (file integrity problems are repaired on open and are not shown in the window).
 
-One 🟡 remains:
+Import of older Spine files:
 
-- Binary 4.0–4.2: waiting to be checked on your files (the script `tests/fixtures/record-legacy42.mjs`).
+- Spine 3.8 (JSON and binary, including 3.8.75) is read: converted to the 4.3 structure on the way in (`src/core/import/spine38.ts`, `src/core/import/spineBinary38.ts`, `tests/spine38.test.ts`).
+- Spine 4.0–4.2 binary files (`.skel`) are read too: decoded to the JSON shape of their version and converted like the JSON files (`src/core/import/spineBinary4x.ts`, `tests/spine4x.test.ts`).
 
 What was not fully closed in version 0.55 (described in the table rows): the triangle order resets on retriangulation; "draw calls" count atlas pages with the default settings; the track filter works in the Dopesheet, not in the Graph; importing separate `rgb` and `alpha` keys at different times glues them to the times of both and reports that the curves between them were approximated.
 

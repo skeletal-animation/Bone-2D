@@ -94,7 +94,7 @@ describe('binary import', () => {
     const at = 9 + 2;
     expect(String.fromCharCode(old[at])).toBe('3');
     old[at] = '2'.charCodeAt(0);
-    expect(() => binaryToJson(old)).toThrow(/only 4\.3/);
+    expect(() => binaryToJson(old)).toThrow(/only Spine 3\.8 and 4\.0 to 4\.3/);
     expect(() => binaryToJson(bytes.slice(0, bytes.length >> 1))).toThrow();
     expect(looksLikeBinary(bytes)).toBe(true);
     expect(looksLikeBinary(new TextEncoder().encode(' {"skeleton":{}}'))).toBe(false);

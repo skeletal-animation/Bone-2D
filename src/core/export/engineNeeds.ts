@@ -18,6 +18,8 @@ export interface EngineNeed {
 
 export interface EngineNeedsOptions {
   format?: 'json' | 'binary';
+  /** The Spine format of the exported data (default 4.3). */
+  spineVersion?: '4.3' | '3.8';
   scale?: number;
   pma?: boolean;
   rotate?: boolean;
@@ -31,6 +33,8 @@ export interface EngineNeedsOptions {
 const TEXT = {
   version:
     'The data is Spine 4.3: load it with the 4.3 runtimes. A runtime of another version is the most common reason an animation looks different in the game.',
+  version38:
+    'The data is Spine 3.8: load it with the 3.8 runtimes. Physics, sliders, sequences, draw order folders and inherit timelines are not part of the 3.8 format and are left out of the export.',
   binary: 'Binary data (.skel): load it with the binary loader of the runtime, not the JSON one.',
   scale: 'The export is scaled: pictures and data are scaled together, so leave the scale of the skeleton in the engine at 1.',
   pma: 'Premultiplied alpha pages: set the texture to premultiplied alpha and use the premultiplied blend function, or the edges get a light or dark halo.',
@@ -58,8 +62,9 @@ export function engineNeeds(doc: SkeletonDoc, opts: EngineNeedsOptions = {}): En
   const out: EngineNeed[] = [];
   const add = (id: keyof typeof TEXT, level: EngineNeed['level']) => out.push({ id, level, text: TEXT[id] });
 
-  add('version', 'note');
-  if (opts.format === 'binary') add('binary', 'note');
+  const v38 = opts.spineVersion === '3.8';
+  add(v38 ? 'version38' : 'version', 'note');
+  if (opts.format === 'binary' && !v38) add('binary', 'note');
   if (opts.scale !== undefined && opts.scale !== 1) add('scale', 'note');
   if (opts.pma) add('pma', 'note');
   if (opts.filter === 'Nearest') add('nearest', 'note');
@@ -86,12 +91,12 @@ export function engineNeeds(doc: SkeletonDoc, opts: EngineNeedsOptions = {}): En
     }
   }
   if (clipping) add('clipping', 'needs');
-  if (inverse) add('inverse', 'needs');
-  if (doc.constraints.some((c) => c.type === 'physics')) add('physics', 'needs');
-  if (doc.constraints.some((c) => c.type === 'slider')) add('slider', 'needs');
-  if (sequence) add('sequence', 'needs');
-  if (doc.animations.some((a) => a.drawOrderFolder && Object.keys(a.drawOrderFolder).length > 0)) add('folder', 'needs');
-  if (linkedElsewhere) add('linked', 'needs');
+  if (inverse && !v38) add('inverse', 'needs');
+  if (!v38 && doc.constraints.some((c) => c.type === 'physics')) add('physics', 'needs');
+  if (!v38 && doc.constraints.some((c) => c.type === 'slider')) add('slider', 'needs');
+  if (!v38 && sequence) add('sequence', 'needs');
+  if (!v38 && doc.animations.some((a) => a.drawOrderFolder && Object.keys(a.drawOrderFolder).length > 0)) add('folder', 'needs');
+  if (!v38 && linkedElsewhere) add('linked', 'needs');
   if (doc.events.some((e) => e.audio)) add('audio', 'note');
   return out;
 }

@@ -6,7 +6,7 @@
 import { parseAtlas } from '@/core/import/atlas';
 import type { ParsedPage } from '@/core/import/atlas';
 import { displayPaths, dragonAtlas, importDragonBones, isDragonAtlas, isDragonBones } from '@/core/import/dragonBones';
-import { binaryToJson } from '@/core/import/spineBinary';
+import { skeletonBinaryToJson } from '@/core/import/spineBinary';
 import { importSpineJson } from '@/core/import/spineJson';
 import type { SpineImportResult } from '@/core/import/spineJson';
 import { cutRegion, unpackAtlas, unpremultiplyAlpha } from '@/core/import/unpack';
@@ -116,7 +116,9 @@ async function importSkeletonFiles(files: File[], add = false): Promise<void> {
   let skeleton: unknown;
   const atlases: unknown[] = [];
   for (const f of files.filter((f) => /\.(json|skel)$/i.test(f.name))) {
-    const read: unknown = /\.skel$/i.test(f.name) ? binaryToJson(new Uint8Array(await f.arrayBuffer())) : JSON.parse(await f.text());
+    const read: unknown = /\.skel$/i.test(f.name)
+      ? skeletonBinaryToJson(new Uint8Array(await f.arrayBuffer()))
+      : JSON.parse(await f.text());
     if (isDragonAtlas(read)) atlases.push(read);
     else if (!json) [json, skeleton] = [f, read];
   }

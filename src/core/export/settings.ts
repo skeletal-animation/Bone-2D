@@ -3,6 +3,8 @@ import type { AtlasFilter } from './atlas';
 
 export interface ExportSettings {
   format: 'json' | 'binary';
+  /** The Spine format of the skeleton data: 4.3 (latest) or 3.8 (older engines). 3.8 is JSON only. */
+  spineVersion: '4.3' | '3.8';
   scale: number;
   maxSize: number;
   padding: number;
@@ -41,6 +43,7 @@ const EXPORT_PADDINGS = [0, 1, 2, 4] as const;
 
 export const DEFAULT_EXPORT_SETTINGS: ExportSettings = {
   format: 'json',
+  spineVersion: '4.3',
   scale: 1,
   maxSize: 2048,
   padding: 2,
@@ -71,6 +74,7 @@ export function readExportSettings(raw: unknown): ExportSettings {
   const o = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   return {
     format: oneOf(o.format, ['json', 'binary'] as const, d.format),
+    spineVersion: oneOf(o.spineVersion, ['4.3', '3.8'] as const, d.spineVersion),
     scale: oneOf(o.scale, EXPORT_SCALES, d.scale),
     maxSize: oneOf(o.maxSize, EXPORT_PAGE_SIZES, d.maxSize),
     padding: oneOf(o.padding, EXPORT_PADDINGS, d.padding),

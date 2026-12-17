@@ -2,6 +2,7 @@
 import { jsonToBinary } from '@/core/export/spineBinary';
 import { scaleSpineJson } from '@/core/export/scale';
 import { exportSpineJson } from '@/core/export/spineJson';
+import { spine43To38 } from '@/core/export/spine38';
 import { withCleanAnimations } from '@/core/cleanup';
 import { composePage, packAtlas, premultiplyAlpha, writeAtlas } from '@/core/export/atlas';
 import { findAliases, makeRegion, scaledSize, skinAtlasGroups, usedImages } from '@/core/export/atlasBuild';
@@ -20,6 +21,8 @@ import { canvasToBlob } from './ui/canvas';
 export interface ExportOptions {
   /** The skeleton file: Spine JSON, or the smaller binary .skel. */
   format?: 'json' | 'binary';
+  /** The Spine format of the exported data: 4.3 (default) or 3.8 (JSON only). */
+  spineVersion?: '4.3' | '3.8';
   /** Size of the export relative to the project: 0.5 makes half-size pictures and a skeleton to match. */
   scale?: number;
   maxSize: number;
@@ -73,6 +76,8 @@ export interface ExportResult {
   json: unknown;
   /** Self-contained preview page (official Spine player). */
   preview?: string;
+  /** What the export had to leave out or approximate (Spine 3.8 export). */
+  warnings?: string[];
 }
 
 /** The picture at the size it is exported at (a smaller one is drawn from the full picture with smoothing), as straight RGBA. */
@@ -173,16 +178,21 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
 
   const enc = new TextEncoder();
   const files: ZipEntry[] = [];
+  const version = opts.spineVersion ?? '4.3';
   const binary = opts.format === 'binary';
-  const json = scaleSpineJson(
+  if (binary && version === '3.8') throw new Error('Spine 3.8 export writes JSON; choose JSON instead of binary');
+  const json43 = scaleSpineJson(
     exportSpineJson(opts.cleanUp ? withCleanAnimations(doc) : doc, {
       nonessential: opts.nonessential,
       imagesPath: './images/',
-      splitColor: opts.splitColor,
+      splitColor: version === '3.8' ? false : opts.splitColor,
       editorSkins: opts.editorSkins,
     }),
     scale,
   );
+  const converted = version === '3.8' ? spine43To38(json43) : { json: json43, warnings: [] as string[] };
+  const json = converted.json;
+  const warnings = converted.warnings;
   const skeletonFile = binary ? `${base}.skel` : `${base}.json`;
   const skeletonData = binary ? jsonToBinary(json) : enc.encode(JSON.stringify(json, null, opts.pretty ? 2 : 0));
   files.push({ name: skeletonFile, data: skeletonData });
@@ -222,7 +232,7 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
       });
       pages = pages.concat(groupPages);
       const pageFile = (i: number) => (groupPages.length === 1 ? `${group.stem}.png` : `${group.stem}-${i + 1}.png`);
-      const text = writeAtlas(groupPages, pageFile, { pma: !!opts.pma, filter: opts.filter ?? 'Linear' });
+      const text = writeAtlas(groupPages, pageFile, { pma: !!opts.pma, filter: opts.filter ?? 'Linear', version });
       atlasTexts.push(text);
       atlasFiles.push(`${group.stem}.atlas`);
       files.push({ name: `${group.stem}.atlas`, data: enc.encode(text) });
@@ -234,7 +244,7 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
     }
     // the preview plays the whole skeleton: all the atlases in one file (an atlas file may hold any number of pages)
     const atlasText = atlasTexts.join('\n');
-    if (opts.includePreview ?? true) {
+    if ((opts.includePreview ?? true) && version === '4.3') {
       const firstAnim = doc.animations[0]?.name ?? null;
       preview = previewHtml(
         base,
@@ -270,7 +280,7 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
   files.push({
     name: 'README.txt',
     data: enc.encode(
-      `Exported from Skeletal Animation Cloud.\n\n${skeletonFile.padEnd(base.length + 5)}  Spine 4.3 skeleton data (${binary ? 'binary' : 'JSON'})\n${atlasFiles.length > 1 ? `${atlasFiles.join(', ')}  texture atlases, one for the default skin and one for each other skin (load the default one and the one of the skin you show; ${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})` : `${base}.atlas         texture atlas (${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})`}\n${base}-preview.html  open in a browser: plays the animations with the official Spine 4.3 web player (needs internet for the player script)\n${opts.nonessential ? 'images/  the pictures one by one: after Import Data in the Spine editor, set the path of the Images node to this folder\n' : ''}${mixText ? `${base}.mixes.json  crossfade times between animations (defaultMix and setMix of AnimationStateData)\n` : ''}\nLoad with the official Spine 4.3 runtimes (spine-ts, Unity, Godot, ...).\n`,
+      `Exported from Skeletal Animation Cloud.\n\n${skeletonFile.padEnd(base.length + 5)}  Spine ${version} skeleton data (${binary ? 'binary' : 'JSON'})\n${atlasFiles.length > 1 ? `${atlasFiles.join(', ')}  texture atlases, one for the default skin and one for each other skin (load the default one and the one of the skin you show; ${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})` : `${base}.atlas         texture atlas (${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})`}\n${version === '3.8' ? '' : `${base}-preview.html  open in a browser: plays the animations with the official Spine 4.3 web player (needs internet for the player script)\n`}${opts.nonessential ? 'images/  the pictures one by one: after Import Data in the Spine editor, set the path of the Images node to this folder\n' : ''}${mixText ? `${base}.mixes.json  crossfade times between animations (defaultMix and setMix of AnimationStateData)\n` : ''}\nLoad with the official Spine ${version} runtimes (spine-ts, Unity, Godot, ...).\n`,
     ),
   });
   if (opts.wechat)
@@ -289,6 +299,7 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
     missing,
     json,
     preview,
+    warnings,
   };
 }
 
@@ -297,6 +308,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
   const list = skeletonList(docStore.get());
   const entries: ZipEntry[] = [];
   const missing = new Set<string>();
+  const warnings: string[] = [];
   let pages = 0;
   let json: unknown;
   const used = new Set<string>();
@@ -306,6 +318,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
     used.add(folder);
     const r = await buildSpineExport({ ...opts, skeletonIndex: i, baseName: folder, includePreview: opts.includePreview, wechat: false });
     json ??= r.json;
+    for (const w of r.warnings ?? []) if (!warnings.includes(w)) warnings.push(w);
     pages += r.pages;
     r.missing.forEach((m) => missing.add(m));
     for (const e of r.entries) if (e.name !== 'README.txt') entries.push({ ...e, name: `${folder}/${e.name}` });
@@ -313,7 +326,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
   entries.push({
     name: 'README.txt',
     data: new TextEncoder().encode(
-      `Exported from Skeletal Animation Cloud: ${list.length} skeletons, one folder each. Every folder holds Spine 4.3 skeleton data, its texture atlas and a preview page.\n`,
+      `Exported from Skeletal Animation Cloud: ${list.length} skeletons, one folder each. Every folder holds Spine ${opts.spineVersion ?? '4.3'} skeleton data, its texture atlas${opts.spineVersion === '3.8' ? '' : ' and a preview page'}.\n`,
     ),
   });
   if (opts.wechat)
@@ -331,5 +344,6 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
     pages,
     missing: [...missing],
     json,
+    warnings,
   };
 }

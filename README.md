@@ -18,7 +18,7 @@ The first time you open the demo, a two-minute interactive lesson ("Bring the ad
 - **Rigging:** bones, slots, weighted meshes (auto-trace, weight brush), skins, clipping, bounding boxes, paths, Photoshop and OpenRaster (Krita, GIMP) import, and an auto-rig that builds bones, meshes and IK for a character painted in layers.
 - **Constraints:** IK, transform, path, physics and the Spine 4.3 sliders.
 - **Animation:** dopesheet and graph editor with Bézier curves, onion skins, events, draw-order and sequence keys, a pose library, keying tools.
-- **Export:** Spine 4.3 JSON or binary with an atlas packer; a GIF, a PNG sequence, a video or a packed sprite sheet with JSON for games that play frames; a single-file player page; a **web game** package with a free player (one JavaScript file, MIT) that plays your character in your own game. Import of Spine JSON 4.0 – 4.3 and binary 4.3, and of **DragonBones** projects (`*_ske.json` with its atlas, format 5), checked against the official DragonBones runtime.
+- **Export:** Spine 4.3 JSON or binary, or Spine 3.8 JSON and atlas for older engines, with an atlas packer; a GIF, a PNG sequence, a video or a packed sprite sheet with JSON for games that play frames; a single-file player page; a **web game** package with a free player (one JavaScript file, MIT) that plays your character in your own game. Import of Spine JSON and binary 3.8 – 4.3 (including 3.8.75 files, with a note about their known export defects), and of **DragonBones** projects (`*_ske.json` with its atlas, format 5), checked against the official DragonBones runtime.
 - **Review:** send one HTML page with the animation; the reviewer clicks a bone and leaves a comment that you import back as a marker.
 - **Safe to experiment:** 300 undo steps, checkpoints to compare with and take parts from, automatic backups.
 - **No account, no server:** also usable from the command line (`npm run cli`).
@@ -68,7 +68,6 @@ They work on non-Latin keyboard layouts too, and every one can be changed in Set
 ## Not done yet
 
 - Weights and deformation for clipping and bounding boxes (only moving their vertices works).
-- Binary files of Spine 4.0 – 4.2 are not read (JSON of those versions is).
 - Real-time collaboration (sharing is by project file and the review page).
 - Not planned: polygon atlas packing, ninepatch, JPG atlas pages, `.spine` import, plugins for external editors.
 
