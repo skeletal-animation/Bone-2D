@@ -1,5 +1,5 @@
 import { withBaseSkin } from '@/core/export/spineEditor';
-import { tr } from '@/i18n';
+import { tr, useLang } from '@/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, FileCode, Gamepad2, FolderOpen, Package, Save } from 'lucide-react';
 import { exportSettingsFromText, exportSettingsToText, loadExportSettings, rememberExportSettings } from '@/core/export/settings';
@@ -19,6 +19,7 @@ import { ExportAnimation } from './ExportAnimation';
 
 export function ExportDialog() {
   const project = useProject();
+  const lang = useLang();
   const [which, setWhich] = useState<string>('edited'); // 'edited', 'all', or the index of a skeleton
   const skeletons = skeletonList(project);
   const many = skeletonCount(project) > 1;
@@ -52,6 +53,7 @@ export function ExportDialog() {
   const change = (patch: Partial<ExportSettings>) => setSettings((s) => ({ ...s, ...patch }));
   const [excluded, setExcluded] = useState<string[]>([]);
   const [wechat, setWechat] = useState(false);
+  const wechatEnabled = lang === 'zh' && wechat;
   const [tab, setTab] = useState<'data' | 'animation'>('data');
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ExportResult | null>(null);
@@ -89,7 +91,7 @@ export function ExportDialog() {
       includeMixes: mixes,
       excludeAnimations: excluded,
       skeletonIndex: picked,
-      wechat,
+      wechat: wechatEnabled,
     })
       .then((r) => alive && setResult(r))
       .catch((e: Error) => alive && (setError(e.message), setResult(null)))
@@ -123,7 +125,7 @@ export function ExportDialog() {
     tab,
     all,
     picked,
-    wechat,
+    wechatEnabled,
   ]);
 
   /** One HTML file with the skeleton, the pictures and a player in it: opens offline, for sending to a client. */
@@ -384,15 +386,19 @@ export function ExportDialog() {
                 />
               </>
             )}
-            <label>WeChat mini game</label>
-            <Toggle
-              on={wechat}
-              onChange={(v) => {
-                setWechat(v);
-                if (v) change(WECHAT_PRESET);
-              }}
-              title="Recommended atlas settings for WeChat mini games (2048 px page, power of two, aliasing, padding 2) and a Chinese README.wechat.md with the platform limits and the setup guide"
-            />
+            {lang === 'zh' && (
+              <>
+                <label>WeChat mini game</label>
+                <Toggle
+                  on={wechat}
+                  onChange={(v) => {
+                    setWechat(v);
+                    if (v) change(WECHAT_PRESET);
+                  }}
+                  title="Recommended atlas settings for WeChat mini games (2048 px page, power of two, aliasing, padding 2) and a Chinese README.wechat.md with the platform limits and the setup guide"
+                />
+              </>
+            )}
           </div>
           {doc.animations.length > 0 && (
             <div className="anim-pick">
