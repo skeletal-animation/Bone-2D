@@ -106,7 +106,7 @@ The editor and the data are compared. We ship no runtimes for game engines: the 
 | Feature | Here | Note |
 |---|---|---|
 | Data: JSON, binary, pretty, nonessential, version, Export all | ✅ | |
-| Data: Spine 3.8 JSON and 3.8 atlas format | ✅ | physics, sliders, sequences, draw order folders, inherit timelines and custom transform-constraint mappings are not part of 3.8 and are left out or approximated, with a note in the export window and on the command line |
+| Data: Spine 3.8 JSON or binary `.skel` and 3.8 atlas format | ✅ | physics, sliders, sequences, draw order folders, inherit timelines and custom transform-constraint mappings are not part of 3.8 and are left out or approximated, with a note in the export window and on the command line |
 | Data: Minimal / JavaScript formats | ⛔ | obsolete |
 | Strip animations on export | ✅ | |
 | GIF, WebM, PNG sequence | ✅ | |

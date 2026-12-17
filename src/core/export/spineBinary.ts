@@ -48,6 +48,11 @@ export class Out {
     this.view.setInt32(this.length, v | 0);
     this.length += 4;
   }
+  short(v: number) {
+    this.need(2);
+    this.view.setInt16(this.length, v | 0);
+    this.length += 2;
+  }
   float(v: number) {
     this.need(4);
     this.view.setFloat32(this.length, Number.isFinite(v) ? v : 0);

@@ -14,6 +14,8 @@ import { packAtlas, writeAtlas } from '../src/core/export/atlas';
 import { engineNeeds } from '../src/core/export/engineNeeds';
 import { readExportSettings } from '../src/core/export/settings';
 import { SPINE38_VERSION, exportSpine38Json, spine43To38 } from '../src/core/export/spine38';
+import { json38ToBinary } from '../src/core/export/spineBinary38';
+import { binary38ToJson } from '../src/core/import/spineBinary38';
 import { importSpineJson } from '../src/core/import/spineJson';
 import { emptyProject, newAnimation, newBone, newSlot } from '../src/core/model';
 import type { ImageRef, Project } from '../src/core/model';
@@ -642,6 +644,72 @@ describe('3.8 export of real rigs', () => {
   });
 });
 
+describe('3.8 binary export', () => {
+  it('writes the 3.8 fixture as binary and poses like the original file', () => {
+    const raw = loadJson('spine38.json');
+    raw.skeleton.spine = SPINE38_VERSION;
+    const back = importSpineJson(binary38ToJson(json38ToBinary(raw)), 'x');
+    const original = importSpineJson(loadJson('spine38.json'), 'x');
+    expect(back.project.skeleton.bones.map((b) => b.name)).toEqual(original.project.skeleton.bones.map((b) => b.name));
+    expect(back.project.skeleton.constraints.map((c) => `${c.type}:${c.name}`)).toEqual(
+      original.project.skeleton.constraints.map((c) => `${c.type}:${c.name}`),
+    );
+    for (const skin of [null, 'alt'] as const) {
+      for (const [animation, times] of [
+        [null, [0]],
+        ['still', [0]],
+        ['idle', [0, 0.13, 0.37, 0.7, 1.13]],
+      ] as const) {
+        for (const time of times) {
+          expectPoseClose(
+            poseOf(original.project, skin, animation, time),
+            poseOf(back.project, skin, animation, time),
+            `${skin ?? 'default'}/${animation ?? 'setup'}@${time}`,
+          );
+        }
+      }
+    }
+  });
+
+  it('round-trips the converted synthetic 4.3 document through 3.8 binary', () => {
+    const converted = spine43To38(synthetic43());
+    const jsonBack = binary38ToJson(json38ToBinary(converted.json));
+    const a = importSpineJson(converted.json, 'x').project;
+    const b = importSpineJson(jsonBack, 'x').project;
+    for (const skin of [null, 'alt'] as const) {
+      for (const [animation, times] of [
+        [null, [0]],
+        ['idle', [0]],
+        ['run', [0, 0.5, 0.7, 1]],
+      ] as const) {
+        for (const time of times) {
+          expectPoseClose(poseOf(a, skin, animation, time), poseOf(b, skin, animation, time), `${skin ?? 'default'}/${animation}@${time}`);
+        }
+      }
+    }
+  });
+
+  it('round-trips the adventurer demo, with and without nonessential data', () => {
+    const project = demoProject();
+    for (const nonessential of [true, false]) {
+      const exported = exportSpine38Json(project.skeleton, { nonessential });
+      const bytes = json38ToBinary(exported.json);
+      const back = importSpineJson(binary38ToJson(bytes), 'x').project;
+      expect(json38ToBinary(exported.json).length).toBeLessThan(JSON.stringify(exported.json).length);
+      for (const animation of ['idle', 'walk'] as const) {
+        for (let time = 0; time <= 1.0001; time += 0.07) {
+          expectPoseClose(
+            poseOf(project, null, animation, time),
+            poseOf(back, null, animation, time),
+            `${animation}@${time.toFixed(2)}/${nonessential}`,
+            2e-3,
+          );
+        }
+      }
+    }
+  });
+});
+
 describe('3.8 atlas, settings and engine needs', () => {
   it('writes the 3.8 atlas text (xy / size / orig / offset / index) that the atlas parser reads back', () => {
     const pages = packAtlas(
@@ -682,7 +750,8 @@ describe('3.8 atlas, settings and engine needs', () => {
     expect(modern.some((n) => n.id === 'physics')).toBe(true);
     const old = engineNeeds(rig.skeleton, { format: 'binary', spineVersion: '3.8' });
     expect(old.some((n) => n.id === 'version38' && n.text.includes('Spine 3.8'))).toBe(true);
-    expect(old.some((n) => n.id === 'version' || n.id === 'binary' || n.id === 'physics' || n.id === 'sequence')).toBe(false);
+    expect(old.some((n) => n.id === 'binary' && n.text.includes('Binary data'))).toBe(true);
+    expect(old.some((n) => n.id === 'version' || n.id === 'physics' || n.id === 'sequence')).toBe(false);
   });
 });
 
@@ -730,14 +799,63 @@ describe('CLI 3.8 export', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it('refuses binary for 3.8 and unknown versions', () => {
+  it('writes a Spine 3.8.99 binary .skel that imports again, and refuses unknown versions', () => {
     const { dir, path } = tempProject();
+    const out = join(dir, 'o1');
     const r = io();
-    expect(run(['export', path, join(dir, 'o1'), '--version', '3.8', '--format', 'binary'], r)).toBe(2);
-    expect(r.e.join('')).toContain('JSON only');
+    expect(run(['export', path, out, '--version', '3.8', '--format', 'binary', '--no-images'], r)).toBe(0);
+    const bytes = new Uint8Array(readFileSync(join(out, 'hero.skel')));
+    const json = binary38ToJson(bytes);
+    expect(json.skeleton.spine).toBe('3.8.99');
+    expect(r.o.join('')).toContain('Spine 3.8.99, binary');
+    const imported = importSpineJson(json, 'back');
+    expect(imported.project.skeleton.bones.map((b) => b.name)).toEqual(['root', 'child']);
+    expect(imported.project.skeleton.animations[0].name).toBe('idle');
     const r2 = io();
     expect(run(['export', path, join(dir, 'o2'), '--version', '2.0'], r2)).toBe(2);
     expect(r2.e.join('')).toContain('--version is 4.3 or 3.8');
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('writes a binary 3.8 skeleton together with its atlas and WeChat guide', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'bone2d-cli38-'));
+    const p = emptyProject('hero');
+    p.skeleton.bones = [];
+    const root = newBone({ name: 'root', length: 40 });
+    p.skeleton.bones.push(root);
+    const slot = newSlot({ name: 's', bone: root.id });
+    p.skeleton.slots.push(slot);
+    p.skeleton.skins[0].attachments = {};
+    p.skeleton.skins[0].attachments[slot.id] = {
+      img: {
+        type: 'region',
+        name: 'img',
+        path: 'img',
+        x: 0,
+        y: 0,
+        rotation: 0,
+        scaleX: 1,
+        scaleY: 1,
+        width: 8,
+        height: 8,
+        color: [1, 1, 1, 1],
+      },
+    };
+    const data = new Uint8Array(8 * 8 * 4).fill(255);
+    const url = `data:image/png;base64,${encodePng(8, 8, data).toString('base64')}`;
+    const path = join(dir, 'hero.bone2d');
+    writeFileSync(path, JSON.stringify({ bone2d: 1, project: p, images: { img: url } }));
+    const out = join(dir, 'out');
+    const r = io();
+    expect(run(['export', path, out, '--version', '3.8', '--format', 'binary', '--atlas', '--wechat'], r)).toBe(0);
+    const bytes = new Uint8Array(readFileSync(join(out, 'hero.skel')));
+    expect(binary38ToJson(bytes).skeleton.spine).toBe('3.8.99');
+    expect(readFileSync(join(out, 'hero.atlas'), 'utf8')).toContain('format:RGBA8888');
+    const guide = readFileSync(join(out, 'README.wechat.md'), 'utf8');
+    expect(guide).toContain('Spine 3.8 数据（`hero.skel`）');
+    expect(guide).toContain('new spine.SkeletonBinary(atlas)');
+    expect(guide).toContain("new Uint8Array(wx.getFileSystemManager().readFileSync('assets/hero.skel'))");
+    expect(guide).not.toContain('hero.json');
     rmSync(dir, { recursive: true, force: true });
   });
 

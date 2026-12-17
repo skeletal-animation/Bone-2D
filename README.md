@@ -7,7 +7,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/iamgatz/Bone-2D/actions/workflows/ci.yml/badge.svg)
 
 **A free 2D skeletal animation editor that runs in your browser.** Open a link, rig, animate, export. Nothing to install, and your files never leave your machine.
-An open-source (MIT) Spine alternative. It writes the **Spine 4.3** format (`.json` or binary `.skel`, `.atlas`, `.png`), and the result is checked against the official `spine-core` runtime.
+An open-source (MIT) Spine alternative. It writes the **Spine 4.3** and **Spine 3.8** formats (`.json` or binary `.skel`, `.atlas`, `.png`); the results are checked against the official `spine-core` runtimes.
 
 **[Open the editor →](https://editor.skeletal.cloud/)** The cartoon adventurer demo is one click away.
 Direct links: [`?demo`](https://editor.skeletal.cloud/?demo) opens the demo, [`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) opens it playing its walk cycle. The interface is in English and Simplified Chinese.
@@ -18,7 +18,7 @@ The first time you open the demo, a two-minute interactive lesson ("Bring the ad
 - **Rigging:** bones, slots, weighted meshes (auto-trace, weight brush), skins, clipping, bounding boxes, paths, Photoshop and OpenRaster (Krita, GIMP) import, and an auto-rig that builds bones, meshes and IK for a character painted in layers.
 - **Constraints:** IK, transform, path, physics and the Spine 4.3 sliders.
 - **Animation:** dopesheet and graph editor with Bézier curves, onion skins, events, draw-order and sequence keys, a pose library, keying tools.
-- **Export:** Spine 4.3 JSON or binary, or Spine 3.8 JSON and atlas for older engines, with an atlas packer; a GIF, a PNG sequence, a video or a packed sprite sheet with JSON for games that play frames; a single-file player page; a **web game** package with a free player (one JavaScript file, MIT) that plays your character in your own game. Import of Spine JSON and binary 3.8 – 4.3 (including 3.8.75 files, with a note about their known export defects), and of **DragonBones** projects (`*_ske.json` with its atlas, format 5), checked against the official DragonBones runtime.
+- **Export:** Spine 4.3 or Spine 3.8, each as JSON or binary `.skel`, plus the atlas for older engines, with an atlas packer; a GIF, a PNG sequence, a video or a packed sprite sheet with JSON for games that play frames; a single-file player page; a **web game** package with a free player (one JavaScript file, MIT) that plays your character in your own game. Import of Spine JSON and binary 3.8 – 4.3 (including 3.8.75 files, with a note about their known export defects), and of **DragonBones** projects (`*_ske.json` with its atlas, format 5), checked against the official DragonBones runtime.
 - **Review:** send one HTML page with the animation; the reviewer clicks a bone and leaves a comment that you import back as a marker.
 - **Safe to experiment:** 300 undo steps, checkpoints to compare with and take parts from, automatic backups.
 - **No account, no server:** also usable from the command line (`npm run cli`).

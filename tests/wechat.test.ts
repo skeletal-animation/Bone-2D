@@ -30,6 +30,16 @@ describe('wechatGuide', () => {
     expect(text43).toContain('Spine 4.3 运行时');
   });
 
+  it('names the binary .skel file and SkeletonBinary loader when the export is binary', () => {
+    const text = wechatGuide('hero', '', '3.8', 'binary');
+    expect(text).toContain('Spine 3.8 数据（`hero.skel`）');
+    expect(text).toContain('new spine.SkeletonBinary(atlas)');
+    expect(text).toContain("readFileSync('assets/hero.skel')");
+    expect(text).not.toContain('hero.json');
+    expect(text).not.toContain('SkeletonJson');
+    expect(wechatGuide('hero')).toContain('Spine 4.3 数据（`hero.json`）');
+  });
+
   it('uses a unique file name when the name is taken', () => {
     const e1 = wechatGuideEntry('hero');
     expect(e1.name).toBe('README.wechat.md');

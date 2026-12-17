@@ -257,7 +257,7 @@ export function ExportDialog() {
             tone: 'plain',
             title:
               spineVersion === '3.8'
-                ? 'Skeleton data (JSON), texture atlas and pictures'
+                ? 'Skeleton data (JSON or binary), texture atlas and pictures'
                 : 'Skeleton data (JSON or binary), texture atlas and a preview page',
           },
           { value: 'animation', label: 'Animation (GIF / PNG / video)', tone: 'plain', title: 'Render an animation to pictures' },
@@ -269,8 +269,9 @@ export function ExportDialog() {
         <>
           {spineVersion === '3.8' ? (
             <p className="hint-text flush">
-              Produces <b>.json + .atlas + .png</b> that load in the official Spine 3.8 runtimes (spine-ts, Unity, Godot, Pixi, Phaser…).
-              Physics, sliders, sequences, draw order folders and inherit timelines are not part of Spine 3.8 and are left out with a note.
+              Produces <b>{format === 'binary' ? '.skel' : '.json'} + .atlas + .png</b> that load in the official Spine 3.8 runtimes
+              (spine-ts, Unity, Godot, Pixi, Phaser…). Physics, sliders, sequences, draw order folders and inherit timelines are not part of
+              Spine 3.8 and are left out with a note.
             </p>
           ) : (
             <p className="hint-text flush">
@@ -303,20 +304,16 @@ export function ExportDialog() {
                 { value: '4.3', label: 'Spine 4.3 (latest)' },
                 { value: '3.8', label: 'Spine 3.8 (older engines)' },
               ]}
-              onChange={(v) => change({ spineVersion: v, ...(v === '3.8' ? { format: 'json' as const } : {}) })}
+              onChange={(v) => change({ spineVersion: v })}
             />
             <label>Skeleton file</label>
             <SelectField
               name="Skeleton file"
               value={format}
-              options={
-                spineVersion === '3.8'
-                  ? [{ value: 'json', label: 'JSON (.json)' }]
-                  : [
-                      { value: 'json', label: 'JSON (.json)' },
-                      { value: 'binary', label: 'Binary (.skel), smaller' },
-                    ]
-              }
+              options={[
+                { value: 'json', label: 'JSON (.json)' },
+                { value: 'binary', label: 'Binary (.skel), smaller' },
+              ]}
               onChange={(v) => change({ format: v })}
             />
             <label>Size</label>

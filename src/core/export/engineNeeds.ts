@@ -64,7 +64,7 @@ export function engineNeeds(doc: SkeletonDoc, opts: EngineNeedsOptions = {}): En
 
   const v38 = opts.spineVersion === '3.8';
   add(v38 ? 'version38' : 'version', 'note');
-  if (opts.format === 'binary' && !v38) add('binary', 'note');
+  if (opts.format === 'binary') add('binary', 'note');
   if (opts.scale !== undefined && opts.scale !== 1) add('scale', 'note');
   if (opts.pma) add('pma', 'note');
   if (opts.filter === 'Nearest') add('nearest', 'note');

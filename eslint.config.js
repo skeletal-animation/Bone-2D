@@ -45,6 +45,7 @@ export default tseslint.config(
     // Spine and DragonBones files are untyped JSON and bytes: reading them is dynamic by nature.
     files: [
       'src/core/export/spineBinary.ts',
+      'src/core/export/spineBinary38.ts',
       'src/core/export/spine38.ts',
       'src/core/export/scale.ts',
       'src/core/import/{spineBinary,spineBinary38,spineBinary4x,spineJson,dragonBones,legacy,spine38}.ts',

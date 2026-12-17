@@ -3,7 +3,7 @@ import type { AtlasFilter } from './atlas';
 
 export interface ExportSettings {
   format: 'json' | 'binary';
-  /** The Spine format of the skeleton data: 4.3 (latest) or 3.8 (older engines). 3.8 is JSON only. */
+  /** The Spine format of the skeleton data: 4.3 (latest) or 3.8 (older engines). */
   spineVersion: '4.3' | '3.8';
   scale: number;
   maxSize: number;

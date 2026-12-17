@@ -7,7 +7,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/iamgatz/Bone-2D/actions/workflows/ci.yml/badge.svg)
 
 **在浏览器中运行的免费 2D 骨骼动画编辑器。** 打开链接即可绑定骨骼、制作动画、导出。无需安装，你的文件不会离开你的电脑。
-开源（MIT）的 Spine 替代工具。它写出 **Spine 4.3** 格式（`.json` 或二进制 `.skel`、`.atlas`、`.png`），结果经过官方 `spine-core` 运行库的校验。
+开源（MIT）的 Spine 替代工具。它写出 **Spine 4.3** 与 **Spine 3.8** 格式（`.json` 或二进制 `.skel`、`.atlas`、`.png`），结果经过官方 `spine-core` 运行库的校验。
 
 **[打开编辑器 →](https://editor.skeletal.cloud/)** 卡通冒险小人示例一键即可载入。
 直达链接：[`?demo`](https://editor.skeletal.cloud/?demo) 打开示例，[`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) 打开并播放走路循环动画。界面支持英语、俄语和简体中文：浏览器语言为中文时自动使用中文，也可以在顶部栏切换。
@@ -18,7 +18,7 @@
 - **骨架绑定：** 骨骼、插槽、加权网格（自动描边、权重笔刷）、皮肤、剪裁、边界框、路径、Photoshop（PSD）和 OpenRaster（Krita、GIMP）导入，以及为分层绘制的角色自动生成骨骼、网格和 IK 的自动绑定。
 - **约束：** IK、变换、路径、物理约束，以及 Spine 4.3 的滑块。
 - **动画：** 摄影表和支持贝塞尔曲线的曲线图、洋葱皮、事件、绘制顺序和序列关键帧、姿势库、关键帧工具。
-- **导出：** 带图集打包的 Spine 4.3 JSON 或二进制，以及面向较旧引擎的 Spine 3.8 JSON 和 3.8 格式图集；动画导出为 GIF、PNG 序列帧、视频，或带 JSON 的精灵表（用于逐帧播放的游戏）；单文件播放器页面；**网页游戏**包，附带免费播放器（单个 JavaScript 文件，MIT），可在你自己的游戏中播放角色。支持导入 Spine JSON 和二进制 3.8 – 4.3（包括 3.8.75 文件，并提示其已知导出缺陷），以及 **DragonBones** 项目（`*_ske.json` 及其图集，格式 5），并经官方 DragonBones 运行库核对。
+- **导出：** 带图集打包的 Spine 4.3 或 Spine 3.8（均支持 JSON 或二进制 `.skel`，以及面向较旧引擎的 3.8 格式图集）；动画导出为 GIF、PNG 序列帧、视频，或带 JSON 的精灵表（用于逐帧播放的游戏）；单文件播放器页面；**网页游戏**包，附带免费播放器（单个 JavaScript 文件，MIT），可在你自己的游戏中播放角色。支持导入 Spine JSON 和二进制 3.8 – 4.3（包括 3.8.75 文件，并提示其已知导出缺陷），以及 **DragonBones** 项目（`*_ske.json` 及其图集，格式 5），并经官方 DragonBones 运行库核对。
 - **审阅：** 发送一个带动画的 HTML 页面；对方单击骨骼留下评论，你再把评论导入为标记。
 - **放心尝试：** 300 步撤销、可对比和取回部分内容的检查点、自动备份。
 - **无需账号、没有服务器：** 也可以在命令行使用（`npm run cli`）。

@@ -1,5 +1,6 @@
-/** Builds a Spine export bundle (4.3 or 3.8): skeleton JSON + texture atlas (.atlas + PNG pages), zipped. */
+/** Builds a Spine export bundle (4.3 or 3.8): skeleton JSON or binary + texture atlas (.atlas + PNG pages), zipped. */
 import { jsonToBinary } from '@/core/export/spineBinary';
+import { json38ToBinary } from '@/core/export/spineBinary38';
 import { scaleSpineJson } from '@/core/export/scale';
 import { exportSpineJson } from '@/core/export/spineJson';
 import { spine43To38 } from '@/core/export/spine38';
@@ -21,7 +22,7 @@ import { canvasToBlob } from './ui/canvas';
 export interface ExportOptions {
   /** The skeleton file: Spine JSON, or the smaller binary .skel. */
   format?: 'json' | 'binary';
-  /** The Spine format of the exported data: 4.3 (default) or 3.8 (JSON only). */
+  /** The Spine format of the exported data: 4.3 (default) or 3.8. */
   spineVersion?: '4.3' | '3.8';
   /** Size of the export relative to the project: 0.5 makes half-size pictures and a skeleton to match. */
   scale?: number;
@@ -180,7 +181,6 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
   const files: ZipEntry[] = [];
   const version = opts.spineVersion ?? '4.3';
   const binary = opts.format === 'binary';
-  if (binary && version === '3.8') throw new Error('Spine 3.8 export writes JSON; choose JSON instead of binary');
   const json43 = scaleSpineJson(
     exportSpineJson(opts.cleanUp ? withCleanAnimations(doc) : doc, {
       nonessential: opts.nonessential,
@@ -194,7 +194,11 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
   const json = converted.json;
   const warnings = converted.warnings;
   const skeletonFile = binary ? `${base}.skel` : `${base}.json`;
-  const skeletonData = binary ? jsonToBinary(json) : enc.encode(JSON.stringify(json, null, opts.pretty ? 2 : 0));
+  const skeletonData = binary
+    ? version === '3.8'
+      ? json38ToBinary(json)
+      : jsonToBinary(json)
+    : enc.encode(JSON.stringify(json, null, opts.pretty ? 2 : 0));
   files.push({ name: skeletonFile, data: skeletonData });
 
   let pages: AtlasPage[] = [];
@@ -290,6 +294,7 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
         files.map((f) => f.name),
         '',
         version,
+        binary ? 'binary' : 'json',
       ),
     );
   const zip = createZip(files);
@@ -338,6 +343,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
         entries.map((e) => e.name),
         `本压缩包包含 ${list.length} 个骨架，每个骨架一个文件夹。下面的接入说明以文件夹里的文件为准（文件名与骨架同名）。`,
         opts.spineVersion ?? '4.3',
+        opts.format === 'binary' ? 'binary' : 'json',
       ),
     );
   return {

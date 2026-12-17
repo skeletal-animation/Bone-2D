@@ -21,6 +21,7 @@ import type { PackInput } from '@/core/export/atlas';
 import { findAliases, makeRegion, scaledSize, usedImages } from '@/core/export/atlasBuild';
 import { scaleSpineJson } from '@/core/export/scale';
 import { jsonToBinary } from '@/core/export/spineBinary';
+import { json38ToBinary } from '@/core/export/spineBinary38';
 import { SPINE_VERSION, exportSpineJson } from '@/core/export/spineJson';
 import { SPINE38_VERSION, spine43To38 } from '@/core/export/spine38';
 import { cleanUpAnimation, withCleanAnimations } from '@/core/cleanup';
@@ -47,7 +48,7 @@ const HELP = `Skeletal Animation Cloud command line
 
   export <project> [outDir]   write Spine skeleton data (${SPINE_VERSION} by default, or 3.8 with --version) and the pictures of a project
       --format json|binary    skeleton file format (default json)
-      --version 4.3|3.8       Spine format of the data (default 4.3); 3.8 is JSON only
+      --version 4.3|3.8       Spine format of the data (default 4.3)
       --scale <n>             scale the skeleton data (the pictures stay as they are)
       --pretty                indented JSON
       --no-nonessential       leave out names, colours and other editor-only data
@@ -144,10 +145,6 @@ function exportCommand(p: Parsed, io: Io): number {
     io.err('export: --version is 4.3 or 3.8\n');
     return 2;
   }
-  if (version === '3.8' && format === 'binary') {
-    io.err('export: Spine 3.8 export is JSON only (use --format json)\n');
-    return 2;
-  }
   const scale = p.flags.has('scale') ? Number(p.flags.get('scale')) : 1;
   if (!Number.isFinite(scale) || scale <= 0) {
     io.err('export: --scale is a number above 0\n');
@@ -190,7 +187,12 @@ function exportCommand(p: Parsed, io: Io): number {
       for (const w of converted.warnings) io.err(`warning: ${w}\n`);
     }
     const skeletonFile = `${base}.${format === 'binary' ? 'skel' : 'json'}`;
-    const bytes = format === 'binary' ? jsonToBinary(json) : Buffer.from(JSON.stringify(json, null, p.flags.has('pretty') ? 2 : 0));
+    const bytes =
+      format === 'binary'
+        ? version === '3.8'
+          ? json38ToBinary(json)
+          : jsonToBinary(json)
+        : Buffer.from(JSON.stringify(json, null, p.flags.has('pretty') ? 2 : 0));
     writeFileSync(join(outDir, skeletonFile), bytes);
     io.out(
       `${skeletonFile}  ${bytes.length} bytes  (Spine ${version === '3.8' ? SPINE38_VERSION : SPINE_VERSION}${format === 'binary' ? ', binary' : ''}${scale !== 1 ? `, scale ${scale}` : ''})\n`,
@@ -213,7 +215,7 @@ function exportCommand(p: Parsed, io: Io): number {
       chosen.length > 1 ? `本文件夹包含 ${chosen.length} 个骨架，每个骨架一组文件。下面的接入说明以每个骨架自己的文件名为准。` : '';
     const base =
       chosen.length === 1 ? (chosen[0].name || basename(input, extname(input))).replace(/[^\w-]+/g, '_') || 'skeleton' : 'skeleton';
-    writeFileSync(join(outDir, 'README.wechat.md'), wechatGuide(base, intro));
+    writeFileSync(join(outDir, 'README.wechat.md'), wechatGuide(base, intro, version, format));
     io.out('README.wechat.md  Chinese WeChat mini game setup guide\n');
   }
   if (p.flags.has('atlas')) return code;

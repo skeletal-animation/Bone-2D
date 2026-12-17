@@ -2442,9 +2442,7 @@ export const ZH: Record<string, string> = {
   'that load in the official Spine 3.8 runtimes (spine-ts, Unity, Godot, Pixi, Phaser…). Physics, sliders, sequences, draw order folders and inherit timelines are not part of Spine 3.8 and are left out with a note.':
     '，可在官方 Spine 3.8 运行库中加载（spine-ts、Unity、Godot、Pixi、Phaser…）。物理、滑块、序列帧、绘制顺序文件夹和继承时间轴不属于 Spine 3.8，会在导出时省略并给出提示。',
   'Spine 3.8 data': 'Spine 3.8 数据',
-  'Skeleton data (JSON), texture atlas and pictures': '骨架数据（JSON）、图集和图片',
-  'Spine 3.8 export writes JSON; choose JSON instead of binary': 'Spine 3.8 导出只写出 JSON；请选择 JSON 而不是二进制',
-  'Spine 3.8 export is JSON only (use --format json)': 'Spine 3.8 导出只支持 JSON（请使用 --format json）',
+  'Skeleton data (JSON or binary), texture atlas and pictures': '骨架数据（JSON 或二进制）、图集和图片',
   'export: --version is 4.3 or 3.8': 'export：--version 只能是 4.3 或 3.8',
   'The data is Spine 3.8: load it with the 3.8 runtimes. Physics, sliders, sequences, draw order folders and inherit timelines are not part of the 3.8 format and are left out of the export.':
     '数据为 Spine 3.8 格式：请用 3.8 运行库加载。物理、滑块、序列帧、绘制顺序文件夹和继承时间轴不属于 3.8 格式，已从导出中省略。',
