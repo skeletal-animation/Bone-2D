@@ -58,7 +58,7 @@ const difference = (page: Page, sheet: Buffer, single: Buffer, entry: Data['fram
     [sheet.toString('base64'), single.toString('base64'), entry] as const,
   );
 
-test('the demo fox becomes a sprite sheet with every animation, frame for frame', async ({ page }) => {
+test('the demo adventurer becomes a sprite sheet with every animation, frame for frame', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -76,7 +76,7 @@ test('the demo fox becomes a sprite sheet with every animation, frame for frame'
     )
     .toBeGreaterThan(1);
   await page.waitForTimeout(800);
-  // the fox lesson that starts by itself is put away
+  // the adventurer lesson that starts by itself is put away
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Export', exact: true }).click();
   const dialog = page.getByRole('dialog');

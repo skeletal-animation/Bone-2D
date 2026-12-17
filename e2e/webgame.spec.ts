@@ -48,7 +48,7 @@ const editorFrames = (page: Page) =>
     { urls: URLS, fps: FPS, frames: FRAMES },
   );
 
-test('the downloaded web game plays the demo fox and draws it as the editor does', async ({ page, context }) => {
+test('the downloaded web game plays the demo adventurer and draws it as the editor does', async ({ page, context }) => {
   const errors: string[] = [];
   const watch = (p: Page) => {
     p.on('pageerror', (e) => errors.push(e.message));
@@ -70,7 +70,7 @@ test('the downloaded web game plays the demo fox and draws it as the editor does
     .toBeGreaterThan(1);
   await page.waitForTimeout(800); // the demo settles: its pictures are decoded
   const wanted = await editorFrames(page);
-  expect(wanted.length).toBeGreaterThan(6);
+  expect(wanted.length).toBe(6);
 
   await page.getByRole('button', { name: 'Export', exact: true }).click();
   const dialog = page.getByRole('dialog');
@@ -78,12 +78,12 @@ test('the downloaded web game plays the demo fox and draws it as the editor does
   const waiting = page.waitForEvent('download');
   await dialog.getByRole('button', { name: 'Web game' }).click();
   const download = await waiting;
-  expect(download.suggestedFilename()).toBe('kit-web-game.zip');
+  expect(download.suggestedFilename()).toBe('Cartoon_Adventurer-web-game.zip');
   const bytes = readFileSync(await download.path());
   const zip = readZip(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
   const files = new Map<string, Buffer>();
   for (const [name, read] of zip) files.set(name, Buffer.from(await read()));
-  expect([...files.keys()].sort()).toEqual(['bone2d.d.ts', 'bone2d.js', 'index.html', 'kit.json']);
+  expect([...files.keys()].sort()).toEqual(['Cartoon_Adventurer.json', 'bone2d.d.ts', 'bone2d.js', 'index.html']);
   expect(files.get('bone2d.js')!.length).toBeLessThan(120_000);
 
   const game = await context.newPage();
@@ -109,7 +109,7 @@ test('the downloaded web game plays the demo fox and draws it as the editor does
       const view = player.createView(canvas);
       const out: { name: string; off: number; painted: number }[] = [];
       for (const want of frames) {
-        const hero = await player.loadCharacter('./kit.json');
+        const hero = await player.loadCharacter('./Cartoon_Adventurer.json');
         hero.play(want.animation, { loop: true });
         hero.update(0);
         for (let i = 0; i < want.frame; i++) hero.update(1 / fps);

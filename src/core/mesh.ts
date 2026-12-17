@@ -371,7 +371,7 @@ export function edgeProblem(points: ArrayLike<number>, hull: number, edges: read
 }
 
 /** Interior sample points of a polygon on a staggered grid, kept away from the outline. */
-export function interiorPoints(hull: [number, number][], spacing: number): [number, number][] {
+function interiorPoints(hull: [number, number][], spacing: number): [number, number][] {
   if (spacing <= 0) return [];
   let minX = Infinity;
   let minY = Infinity;
@@ -404,7 +404,7 @@ export function interiorPoints(hull: [number, number][], spacing: number): [numb
 }
 
 /** Adds points along long outline edges so triangles stay reasonably sized. */
-export function subdivideOutline(hull: [number, number][], maxEdge: number): [number, number][] {
+function subdivideOutline(hull: [number, number][], maxEdge: number): [number, number][] {
   if (maxEdge <= 0) return hull;
   const out: [number, number][] = [];
   for (let i = 0; i < hull.length; i++) {

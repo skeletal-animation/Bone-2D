@@ -205,9 +205,9 @@ test('the Export window groups its settings', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Download ZIP/ })).toBeVisible();
 });
 
-test('a link with ?demo=wave opens the fox playing the wave, without the welcome window', async ({ page }) => {
+test('a link with ?demo=walk opens the adventurer playing the walk, without the welcome window', async ({ page }) => {
   await page.addInitScript(() => localStorage.clear());
-  await page.goto('/?demo=wave');
+  await page.goto('/?demo=walk');
   await expect(page.locator('.overlay .choice.primary')).toHaveCount(0);
   await expect
     .poll(() =>
@@ -222,7 +222,7 @@ test('a link with ?demo=wave opens the fox playing the wave, without the welcome
         [UI, DOC],
       ),
     )
-    .toBe('animate:wave:true');
+    .toBe('animate:walk:true');
 });
 
 type ViewActions = typeof import('../src/store/viewActions');
@@ -353,6 +353,21 @@ test('the Metrics window runs the rig test and a click on a finding selects the 
   const metrics = page.locator('.metrics');
   // nothing is run until it is asked for
   await expect(metrics.getByText('A mesh folds over when this bone turns')).toHaveCount(0);
+  // the demo holds up at 20 degrees; a hard seam in the arm weights makes it fold at 50
+  await page.evaluate(async (url) => {
+    const { docStore } = (await import(url)) as DocModule;
+    docStore.update('Break the arm weights', (d) => {
+      const bones = d.skeleton.bones;
+      const arm = bones.find((b) => b.name === 'arm-left')!.id;
+      const elbow = bones.find((b) => b.name === 'arm-left lower')!.id;
+      const slot = d.skeleton.slots.find((s) => s.name === 'arm-left')!;
+      const mesh = d.skeleton.skins[0].attachments[slot.id].arm;
+      if (mesh.type !== 'mesh' || !mesh.weights) throw new Error('Expected the arm mesh');
+      mesh.weights = mesh.weights.map((list, i) =>
+        i < mesh.weights!.length / 2 ? [[arm, list[0][1], list[0][2], 1]] : [[elbow, list[0][1], list[0][2], 1]],
+      );
+    });
+  }, DOC);
   await metrics.getByRole('button', { name: 'Run the rig test' }).click();
   const first = metrics.locator('.warn', { hasText: 'A mesh folds over when this bone turns' }).first();
   await expect(first).toBeVisible();

@@ -54,7 +54,7 @@ test('the Export window has no sideways scroll, and its buttons stay inside it',
   await openDemo(page, 1280, 720);
   await page.evaluate(async (u) => ((await import(u.ui)) as UiModule).uiStore.patch({ exportOpen: true }), URLS);
   const dialog = page.getByRole('dialog');
-  await expect(dialog.locator('.card')).toContainText('kit.atlas');
+  await expect(dialog.locator('.card')).toContainText('Cartoon_Adventurer.atlas');
   // a wide window and one narrower than the dialog would like to be
   for (const width of [1280, 600]) {
     await page.setViewportSize({ width, height: 640 });

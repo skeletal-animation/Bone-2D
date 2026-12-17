@@ -1,4 +1,4 @@
-/** Painting weights on a posed mesh, with real drags and clicks on the demo fox. */
+/** Painting weights on a posed mesh, with real drags and clicks on the demo adventurer. */
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
@@ -8,7 +8,7 @@ type SceneModule = typeof import('../src/store/scene');
 type ActionsModule = typeof import('../src/store/actions');
 const URLS = { doc: '/src/store/doc.ts', ui: '/src/store/ui.ts', scene: '/src/store/scene.ts', actions: '/src/store/actions.ts' };
 
-/** Where things of the viewport are on the screen: the middle of a bone, and a vertex of the tail mesh that no bone is near. */
+/** Where things of the viewport are on the screen: the middle of a bone, and a vertex of the arm mesh that no bone is near. */
 const places = (page: Page) =>
   page.evaluate(async (u) => {
     const { docStore } = (await import(u.doc)) as DocModule;
@@ -27,9 +27,9 @@ const places = (page: Page) =>
       const b = skeleton.boneById(doc.bones.find((x) => x.name === name)!.id)!;
       return { id: b.data.id, from: at(b.worldX, b.worldY), to: at(b.tipX, b.tipY) };
     };
-    const slot = doc.slots.find((s) => s.name === 'tail')!;
-    const mesh = doc.skins[0].attachments[slot.id].tail;
-    if (mesh.type !== 'mesh') throw new Error('the tail is a mesh');
+    const slot = doc.slots.find((s) => s.name === 'arm-left')!;
+    const mesh = doc.skins[0].attachments[slot.id].arm;
+    if (mesh.type !== 'mesh') throw new Error('the arm is a mesh');
     const seen = mesh.weights!.map((list) => {
       let x = 0;
       let y = 0;
@@ -40,18 +40,24 @@ const places = (page: Page) =>
       }
       return at(x, y);
     });
-    const names = ['tail 1', 'tail 2', 'tail 3'].map(bone);
+    const names = ['arm-left', 'arm-left lower'].map(bone);
     const clear = (p: [number, number]) =>
       Math.min(
         ...names.map(({ from, to }) => {
           const [dx, dy] = [to[0] - from[0], to[1] - from[1]];
-          const t = Math.max(0, Math.min(1, ((p[0] - from[0]) * dx + (p[1] - from[1]) * dy) / (dx * dx + dy * dy)));
+          const len2 = dx * dx + dy * dy;
+          const t = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - from[0]) * dx + (p[1] - from[1]) * dy) / len2)) : 0;
           return Math.hypot(p[0] - from[0] - dx * t, p[1] - from[1] - dy * t);
         }),
       );
-    const vertex = seen.map((p, i) => ({ i, p, d: clear(p) })).sort((a, b) => b.d - a.d)[0];
-    const share = mesh.weights![vertex.i].find((e) => e[0] === names[1].id)?.[3] ?? 0;
-    return { tail2: names[1], vertex, share };
+    const vertex = seen
+      .map((p, i) => {
+        const share = mesh.weights![i].find((e) => e[0] === names[1].id)?.[3] ?? 0;
+        return { i, p, d: clear(p), share };
+      })
+      .filter((v) => v.share > 0 && v.share < 1)
+      .sort((a, b) => b.d - a.d)[0];
+    return { bone: names[1], vertex, share: vertex.share };
   }, URLS);
 
 const state = (page: Page) =>
@@ -61,16 +67,30 @@ const state = (page: Page) =>
     const { getViewScene } = (await import(u.scene)) as SceneModule;
     const ui = uiStore.get();
     const doc = docStore.get().skeleton;
-    const tail2 = doc.bones.find((b) => b.name === 'tail 2')!;
+    const elbow = doc.bones.find((b) => b.name === 'arm-left lower')!;
     return {
-      setup: tail2.rotation,
-      seen: getViewScene().skeleton.boneById(tail2.id)!.rotation,
+      setup: elbow.rotation,
+      seen: getViewScene().skeleton.boneById(elbow.id)!.rotation,
       posed: Object.keys(ui.testPose).length,
       brush: doc.bones.find((b) => b.id === ui.brush.bone)?.name,
       changed: docStore.canUndo,
       camera: [ui.camera.x, ui.camera.y],
     };
   }, URLS);
+
+const shareAt = (page: Page, index: number) =>
+  page.evaluate(
+    async ([u, i]) => {
+      const { docStore } = (await import(u.doc)) as DocModule;
+      const doc = docStore.get().skeleton;
+      const slot = doc.slots.find((s) => s.name === 'arm-left')!;
+      const mesh = doc.skins[0].attachments[slot.id].arm;
+      if (mesh.type !== 'mesh' || !mesh.weights) return 0;
+      const bone = doc.bones.find((b) => b.name === 'arm-left lower')!.id;
+      return mesh.weights[i].find((e) => e[0] === bone)?.[3] ?? 0;
+    },
+    [URLS, index] as const,
+  );
 
 const middle = (b: { from: [number, number]; to: [number, number] }): [number, number] => [
   (b.from[0] + b.to[0]) / 2,
@@ -115,7 +135,7 @@ test('a bone dragged with the Weights tool poses the mesh, the brush paints on i
     .poll(() =>
       page.evaluate(async (u) => {
         const { docStore } = (await import(u.doc)) as DocModule;
-        return docStore.get().skeleton.slots.some((s) => s.name === 'tail');
+        return docStore.get().skeleton.slots.some((s) => s.name === 'arm-left');
       }, URLS),
     )
     .toBe(true);
@@ -123,19 +143,19 @@ test('a bone dragged with the Weights tool poses the mesh, the brush paints on i
   await page.evaluate(async (u) => {
     const { docStore } = (await import(u.doc)) as DocModule;
     const { setSelection } = (await import(u.actions)) as ActionsModule;
-    const slot = docStore.get().skeleton.slots.find((s) => s.name === 'tail')!;
-    setSelection({ slot: slot.id, attachment: 'tail' });
+    const slot = docStore.get().skeleton.slots.find((s) => s.name === 'arm-left')!;
+    setSelection({ slot: slot.id, attachment: 'arm' });
   }, URLS);
   await page.keyboard.press('w');
 
   // a click on a bone picks it for the brush and poses nothing
   const first = await places(page);
-  await page.mouse.click(...middle(first.tail2));
-  await expect.poll(async () => (await state(page)).brush).toBe('tail 2');
+  await page.mouse.click(...middle(first.bone));
+  await expect.poll(async () => (await state(page)).brush).toBe('arm-left lower');
   expect((await state(page)).posed).toBe(0);
 
   // a drag on it turns it, on the screen only
-  const [x, y] = middle(first.tail2);
+  const [x, y] = middle(first.bone);
   await drag(page, [x, y], [x + 30, y - 50]);
   const posed = await state(page);
   expect(posed.posed).toBe(1);
@@ -148,7 +168,7 @@ test('a bone dragged with the Weights tool poses the mesh, the brush paints on i
   expect(there.share).toBeGreaterThan(0);
   await drag(page, there.vertex.p, [there.vertex.p[0] + 3, there.vertex.p[1] + 2]);
   await expect.poll(async () => (await state(page)).changed).toBe(true);
-  expect((await places(page)).share).toBeLessThan(there.share);
+  expect(await shareAt(page, there.vertex.i)).toBeLessThan(there.share);
 
   // Esc puts the bones back, and the selection stays
   await page.keyboard.press('Escape');

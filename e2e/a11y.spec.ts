@@ -37,11 +37,11 @@ for (const locale of ['en-US', 'zh-CN']) {
       expect(await scan(page)).toEqual([]);
     });
 
-    test('inspector states: Animate mode, a weighted mesh, an IK bone', async ({ page }) => {
+    test('inspector states: Animate mode, a weighted mesh, a region bone', async ({ page }) => {
       test.slow(); // three scans, and the first test of a run also waits for the dev server
       await openDemo(page);
       const seen: string[] = [];
-      for (const state of ['animate wave', 'mesh weights', 'ik bone'] as const) {
+      for (const state of ['animate walk', 'mesh weights', 'region bone'] as const) {
         await page.evaluate(
           async ([doc, actions, which]) => {
             const { docStore } = (await import(doc)) as DocModule;
@@ -52,18 +52,18 @@ for (const locale of ['en-US', 'zh-CN']) {
               if (!b) throw new Error(`no bone ${re} in ${sk.bones.map((x) => x.name).join(', ')}`);
               return b;
             };
-            if (which === 'animate wave') {
+            if (which === 'animate walk') {
               A.setMode('animate');
-              A.selectAnimation(sk.animations.find((a) => a.name === 'wave')!.id);
-              A.selectBone(bone(/tail/).id);
+              A.selectAnimation(sk.animations.find((a) => a.name === 'walk')!.id);
+              A.selectBone(bone(/arm-left/).id);
             } else if (which === 'mesh weights') {
               A.setMode('setup');
-              A.selectSlot(sk.slots.find((s) => s.name === 'tail')!.id);
+              A.selectSlot(sk.slots.find((s) => s.name === 'arm-left')!.id);
               A.setTool('mesh');
             } else {
               A.setMode('setup');
               A.setTool('select');
-              A.selectBone(bone(/ik/).id);
+              A.selectBone(bone(/head/).id);
             }
           },
           ['/src/store/doc.ts', '/src/store/actions.ts', state],

@@ -176,12 +176,12 @@ for (const locale of LOCALES) {
 
 test('a link to the demo starts the lesson once, and not again for a visitor who closed it', async ({ page }) => {
   await openFresh(page);
-  await page.goto('/?demo=wave');
+  await page.goto('/?demo=walk');
   await expect(page.locator('.learn')).toBeVisible();
   // the link opened Animate and started the playback: those steps count at once, in whatever order they happened
   await expect(page.locator('.learn .learn-count')).toHaveText(/^[2-9]\/6$/);
   await page.locator('.learn').getByRole('button', { name: 'Close the lesson' }).click();
-  await page.goto('/?demo=wave');
+  await page.goto('/?demo=walk');
   await expect(page.locator('.learn')).toHaveCount(0);
 });
 
@@ -576,7 +576,10 @@ for (const locale of LOCALES) {
       await expect(card.locator('.learn-step-title')).toHaveText(step(1).title[lang]);
 
       // 2. back to another skin by a click on its row
-      await page.locator('.row', { hasText: /^arctic$/ }).click();
+      await page
+        .locator('.row')
+        .filter({ has: page.locator('.label', { hasText: new RegExp(`^${shown(lang, 'default')}$`) }) })
+        .click();
       await expect(card.locator('.learn-step-title')).toHaveText(step(2).title[lang]);
 
       // 3. the plus of the Events section

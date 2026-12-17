@@ -21,12 +21,22 @@ async function openDemo(page: Page) {
   await expect.poll(() => page.locator('.row .label').count()).toBeGreaterThan(5);
 }
 
-/** The first row of the hierarchy with exactly this name (a slot row comes before the rows of its attachments). */
+/** The first row of the hierarchy with exactly this name (a bone row comes before the slots under it). */
 const row = (page: Page, name: string) =>
   page
     .locator('[data-learn="tree"] .row')
     .filter({ has: page.locator('.label', { hasText: new RegExp(`^${name}$`) }) })
     .first();
+
+/** The row of a slot, not a bone of the same name: only a slot row has a "Delete slot" button. */
+const slotRow = (page: Page, name: string) =>
+  page
+    .locator('[data-learn="tree"] .row')
+    .filter({ has: page.locator('.label', { hasText: new RegExp(`^${name}$`) }) })
+    .filter({ has: page.getByRole('button', { name: 'Delete slot' }) })
+    .first();
+
+const SLOT = 'arm-left';
 
 /** What is selected, by names, and the size of the skeleton. */
 const state = (page: Page) =>
@@ -36,8 +46,8 @@ const state = (page: Page) =>
     const d = docStore.get().skeleton;
     const sel = uiStore.get().selection;
     const bone = (id: string) => d.bones.find((b) => b.id === id)?.name;
-    const arm = d.slots.find((s) => s.name === 'arm far');
-    const att = arm ? d.skins[0].attachments[arm.id]?.['arm far'] : undefined;
+    const arm = d.slots.find((s) => s.name === 'arm-left');
+    const att = arm ? d.skins[0].attachments[arm.id]?.arm : undefined;
     return {
       slot: d.slots.find((s) => s.id === sel.slot)?.name ?? null,
       bones: sel.bones.map(bone),
@@ -49,28 +59,28 @@ const state = (page: Page) =>
 
 test('a mesh gets one more bone: Shift-click in the hierarchy keeps the picture selected, and Add bones uses both', async ({ page }) => {
   await openDemo(page);
-  await row(page, 'arm far').click();
-  await row(page, 'hip').click({ modifiers: ['Shift'] });
-  await expect.poll(() => state(page)).toMatchObject({ slot: 'arm far', bones: ['arm far 1', 'hip'] });
+  await slotRow(page, SLOT).click();
+  await row(page, 'body').click({ modifiers: ['Shift'] });
+  await expect.poll(() => state(page)).toMatchObject({ slot: SLOT, bones: [SLOT, 'body'] });
   // the bone that was added is highlighted next to the picture
-  await expect(row(page, 'hip')).toHaveClass(/selected/);
-  expect((await state(page)).armBones).not.toContain('hip');
+  await expect(row(page, 'body')).toHaveClass(/selected/);
+  expect((await state(page)).armBones).not.toContain('body');
   await page.getByRole('button', { name: 'Add bones' }).click();
-  await expect.poll(async () => (await state(page)).armBones).toContain('hip');
+  await expect.poll(async () => (await state(page)).armBones).toContain('body');
 });
 
 test('bones first, then Shift-click on the picture: the bones stay picked', async ({ page }) => {
   await openDemo(page);
-  await row(page, 'hip').click();
-  await row(page, 'torso').click({ modifiers: ['Control'] });
-  await row(page, 'arm far').click({ modifiers: ['Shift'] });
-  await expect.poll(() => state(page)).toMatchObject({ slot: 'arm far', bones: ['hip', 'torso'] });
+  await row(page, 'body').click();
+  await row(page, 'head').click({ modifiers: ['Shift'] });
+  await slotRow(page, SLOT).click({ modifiers: ['Shift'] });
+  await expect.poll(() => state(page)).toMatchObject({ slot: SLOT, bones: ['body', 'head'] });
 });
 
 for (const tool of ['select', 'mesh'] as const)
   test(`Shift-click on a bone in the viewport adds it to the selected picture (${tool} tool)`, async ({ page }) => {
     await openDemo(page);
-    await row(page, 'arm far').click();
+    await slotRow(page, SLOT).click();
     if (tool === 'mesh') await page.keyboard.press('m');
     // a bone that can be hit in the middle, not covered by another bone or by a window over the viewport
     const target = await page.evaluate(async (u) => {
@@ -88,7 +98,7 @@ for (const tool of ['select', 'mesh'] as const)
         return false;
       };
       for (const b of scene.skeleton.bones) {
-        if (b.data.name === 'arm far 1' || b.data.length < 10) continue;
+        if (b.data.name === 'arm-left' || b.data.length < 10) continue;
         const wx = b.worldX + (b.a * b.data.length) / 2;
         const wy = b.worldY + (b.c * b.data.length) / 2;
         if (onPoint(wx, wy) || hitBone(scene, new Set(), wx, wy, cam.zoom, 6)?.id !== b.data.id) continue;
@@ -104,33 +114,33 @@ for (const tool of ['select', 'mesh'] as const)
     await page.keyboard.down('Shift');
     await page.mouse.click(target!.x, target!.y);
     await page.keyboard.up('Shift');
-    await expect.poll(() => state(page)).toMatchObject({ slot: 'arm far', bones: ['arm far 1', target!.name] });
+    await expect.poll(() => state(page)).toMatchObject({ slot: SLOT, bones: [SLOT, target!.name] });
   });
 
 test('with points of a mesh picked, Delete never goes on to remove the picture or a bone', async ({ page }) => {
   await openDemo(page);
   const before = await state(page);
-  await row(page, 'arm far').click();
+  await slotRow(page, SLOT).click();
   await page.keyboard.press('w');
   await page.evaluate(async (u) => {
     const { uiStore } = (await import(u.ui)) as UiModule;
     uiStore.patch({ selection: { ...uiStore.get().selection, vertices: [0] } });
   }, URLS);
   await page.keyboard.press('Delete');
-  expect(await state(page)).toMatchObject({ slot: 'arm far', slotCount: before.slotCount, boneCount: before.boneCount });
+  expect(await state(page)).toMatchObject({ slot: SLOT, slotCount: before.slotCount, boneCount: before.boneCount });
 });
 
 test('a plain click on a bone still selects only the bone', async ({ page }) => {
   await openDemo(page);
-  await row(page, 'arm far').click();
-  await row(page, 'hip').click();
-  await expect.poll(() => state(page)).toMatchObject({ slot: null, bones: ['hip'] });
+  await slotRow(page, SLOT).click();
+  await row(page, 'body').click();
+  await expect.poll(() => state(page)).toMatchObject({ slot: null, bones: ['body'] });
 });
 
 test('Delete with a picture selected removes the picture and leaves its bone, however often it is pressed', async ({ page }) => {
   await openDemo(page);
   const before = await state(page);
-  await row(page, 'arm far').click();
+  await slotRow(page, SLOT).click();
   await page.keyboard.press('Delete');
   await expect.poll(async () => (await state(page)).slotCount).toBe(before.slotCount - 1);
   expect((await state(page)).boneCount).toBe(before.boneCount);
@@ -143,7 +153,7 @@ test('Delete with a picture selected removes the picture and leaves its bone, ho
 test('the trash button of the hierarchy removes the selected picture, not its bone', async ({ page }) => {
   await openDemo(page);
   const before = await state(page);
-  await row(page, 'arm far').click();
+  await slotRow(page, SLOT).click();
   await page.locator('[data-learn="tree"] .panel-head button').last().click();
   await expect.poll(async () => (await state(page)).slotCount).toBe(before.slotCount - 1);
   expect((await state(page)).boneCount).toBe(before.boneCount);
@@ -152,7 +162,7 @@ test('the trash button of the hierarchy removes the selected picture, not its bo
 test('Delete with bones selected still removes the bones', async ({ page }) => {
   await openDemo(page);
   const before = await state(page);
-  await row(page, 'tail 3').click();
+  await row(page, 'arm-left lower').click();
   await page.keyboard.press('Delete');
   await expect.poll(async () => (await state(page)).boneCount).toBeLessThan(before.boneCount);
 });
@@ -166,7 +176,7 @@ test('the whole path of the mesh lesson: make a mesh, Shift-click one more bone,
     const s = d.slots.find((x) => x.attachment && d.skins[0].attachments[x.id]?.[x.attachment]?.type === 'region' && x.name !== 'head')!;
     return { name: s.name, bone: d.bones.find((b) => b.id === s.bone)!.name };
   }, URLS);
-  expect(slot.bone).not.toBe('hip');
+  expect(slot.bone).not.toBe('body');
   // the slot row, not a bone of the same name: only a slot row has a "Delete slot" button
   await page
     .locator('[data-learn="tree"] .row')
@@ -175,7 +185,7 @@ test('the whole path of the mesh lesson: make a mesh, Shift-click one more bone,
     .click();
   await expect.poll(async () => (await state(page)).slot).toBe(slot.name);
   await page.getByRole('button', { name: 'Quad', exact: true }).click();
-  await row(page, 'hip').click({ modifiers: ['Shift'] });
+  await row(page, 'body').click({ modifiers: ['Shift'] });
   await page.getByRole('button', { name: 'Bind to 2 selected bones' }).click();
   const bound = await page.evaluate(
     async ({ u, name }) => {
@@ -187,5 +197,5 @@ test('the whole path of the mesh lesson: make a mesh, Shift-click one more bone,
     },
     { u: URLS, name: slot.name },
   );
-  expect(bound).toEqual(['hip', slot.bone].sort());
+  expect(bound).toEqual(['body', slot.bone].sort());
 });
