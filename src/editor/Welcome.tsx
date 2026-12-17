@@ -51,8 +51,8 @@ export function WelcomeDialog() {
     <Dialog title="Welcome to Skeletal Animation Cloud" width={680} onClose={close}>
       <div className="welcome-intro">
         <p className="hint-text flush">
-          A 2D skeletal animation editor that runs in the browser and exports Spine 4.3 files. Nothing to install: everything stays on your
-          computer.
+          A 2D skeletal animation editor that runs in the browser: import Spine 3.8–4.3 files, export Spine 4.3 or 3.8 files. Nothing to
+          install: everything stays on your computer.
         </p>
         <LangToggle />
       </div>
@@ -72,7 +72,7 @@ export function WelcomeDialog() {
         <Choice
           icon={FolderOpen}
           title="Import from Spine or DragonBones"
-          text="A Spine .json or .skel, or a DragonBones *_ske.json, with its atlas and images"
+          text="A Spine .json or .skel (3.8–4.3), or a DragonBones *_ske.json, with its atlas and images"
           onClick={go(openSpineImport)}
         />
       </div>

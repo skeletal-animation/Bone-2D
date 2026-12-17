@@ -20,10 +20,10 @@ export const WECHAT_PRESET: Partial<ExportSettings> = {
 const GUIDE_FILE = 'README.wechat.md';
 
 /** The Chinese setup guide that goes into the export ZIP. `intro` is an optional first paragraph (used for multi-skeleton exports). */
-export function wechatGuide(base: string, intro = ''): string {
+export function wechatGuide(base: string, intro = '', spineVersion: '4.3' | '3.8' = '4.3'): string {
   return `${intro ? `${intro}\n\n` : ''}# 微信小游戏接入说明
 
-这个压缩包/文件夹由 [Skeletal Animation Cloud](https://editor.skeletal.cloud/) 导出，包含 Spine 4.3 数据（\`${base}.json\`）、纹理图集（\`${base}.atlas\` + PNG 页）和图片。
+这个压缩包/文件夹由 [Skeletal Animation Cloud](https://editor.skeletal.cloud/) 导出，包含 Spine ${spineVersion} 数据（\`${base}.json\`）、${spineVersion === '3.8' ? 'Spine 3.8 格式纹理图集' : '纹理图集'}（\`${base}.atlas\` + PNG 页）和图片。
 
 ## 微信小游戏平台限制
 
@@ -33,7 +33,7 @@ export function wechatGuide(base: string, intro = ''): string {
 
 ## 怎么在游戏里播放
 
-用官方 **spine-ts**（或你引擎对应的 Spine 运行时）加载本包数据，在微信小游戏的 Canvas 上渲染：
+用官方 **spine-ts**（请使用与数据版本对应的 Spine ${spineVersion} 运行时）加载本包数据，在微信小游戏的 Canvas 上渲染：
 
 \`\`\`js
 // 示例：微信小游戏里用 spine-ts 加载本包
@@ -66,21 +66,22 @@ const atlas = new spine.TextureAtlas(
 }
 
 /** The same guide as a ZIP entry, added after the existing entries (name is made unique if needed). */
-export function wechatGuideEntry(base: string, taken: Iterable<string> = [], intro = ''): ZipEntry {
+export function wechatGuideEntry(base: string, taken: Iterable<string> = [], intro = '', spineVersion: '4.3' | '3.8' = '4.3'): ZipEntry {
   const used = new Set(Array.from(taken, (n) => n.toLowerCase()));
   let name = GUIDE_FILE;
   for (let n = 2; used.has(name.toLowerCase()); n++) name = GUIDE_FILE.replace(/\.md$/, `-${n}.md`);
-  return { name, data: new TextEncoder().encode(wechatGuide(base, intro)) };
+  return { name, data: new TextEncoder().encode(wechatGuide(base, intro, spineVersion)) };
 }
 
 /** Adds the WeChat guide to the entries of an export ZIP (after the other files). */
-export function withWechatGuide(entries: ZipEntry[], base: string, intro = ''): ZipEntry[] {
+export function withWechatGuide(entries: ZipEntry[], base: string, intro = '', spineVersion: '4.3' | '3.8' = '4.3'): ZipEntry[] {
   return [
     ...entries,
     wechatGuideEntry(
       base,
       entries.map((e) => e.name),
       intro,
+      spineVersion,
     ),
   ];
 }

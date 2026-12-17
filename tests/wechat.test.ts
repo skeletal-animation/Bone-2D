@@ -19,6 +19,17 @@ describe('wechatGuide', () => {
     expect(text.startsWith('三个骨架。\n\n# 微信小游戏接入说明')).toBe(true);
   });
 
+  it('names the Spine data version and the matching runtime in the guide', () => {
+    const text38 = wechatGuide('hero', '', '3.8');
+    expect(text38).toContain('Spine 3.8 数据');
+    expect(text38).toContain('Spine 3.8 格式纹理图集');
+    expect(text38).toContain('Spine 3.8 运行时');
+    expect(text38).not.toContain('4.3');
+    const text43 = wechatGuide('hero');
+    expect(text43).toContain('Spine 4.3 数据');
+    expect(text43).toContain('Spine 4.3 运行时');
+  });
+
   it('uses a unique file name when the name is taken', () => {
     const e1 = wechatGuideEntry('hero');
     expect(e1.name).toBe('README.wechat.md');

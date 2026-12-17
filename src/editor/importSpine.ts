@@ -123,7 +123,9 @@ async function importSkeletonFiles(files: File[], add = false): Promise<void> {
     else if (!json) [json, skeleton] = [f, read];
   }
   if (!json)
-    throw new Error('Select a skeleton file (Spine .json or .skel, DragonBones *_ske.json) together with its atlas and image files');
+    throw new Error(
+      'Select a skeleton file (Spine 3.8–4.3 .json or .skel, DragonBones *_ske.json) together with its atlas and image files',
+    );
   const dragon = isDragonBones(skeleton);
   const { result, decoded, warnings } = dragon
     ? await readDragonBones(skeleton, atlases, files, json.name)

@@ -1,4 +1,4 @@
-/** Builds a Spine 4.3 export bundle: skeleton JSON + texture atlas (.atlas + PNG pages), zipped. */
+/** Builds a Spine export bundle (4.3 or 3.8): skeleton JSON + texture atlas (.atlas + PNG pages), zipped. */
 import { jsonToBinary } from '@/core/export/spineBinary';
 import { scaleSpineJson } from '@/core/export/scale';
 import { exportSpineJson } from '@/core/export/spineJson';
@@ -288,6 +288,8 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
       wechatGuideEntry(
         base,
         files.map((f) => f.name),
+        '',
+        version,
       ),
     );
   const zip = createZip(files);
@@ -335,6 +337,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
         'skeleton',
         entries.map((e) => e.name),
         `本压缩包包含 ${list.length} 个骨架，每个骨架一个文件夹。下面的接入说明以文件夹里的文件为准（文件名与骨架同名）。`,
+        opts.spineVersion ?? '4.3',
       ),
     );
   return {

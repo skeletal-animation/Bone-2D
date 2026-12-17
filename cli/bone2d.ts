@@ -45,7 +45,7 @@ export interface Io {
 
 const HELP = `Skeletal Animation Cloud command line
 
-  export <project> [outDir]   write the Spine ${SPINE_VERSION} skeleton data and the pictures of a project
+  export <project> [outDir]   write Spine skeleton data (${SPINE_VERSION} by default, or 3.8 with --version) and the pictures of a project
       --format json|binary    skeleton file format (default json)
       --version 4.3|3.8       Spine format of the data (default 4.3); 3.8 is JSON only
       --scale <n>             scale the skeleton data (the pictures stay as they are)

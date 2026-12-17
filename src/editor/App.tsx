@@ -164,7 +164,7 @@ function TopBar() {
             </MenuItem>
             <div className="menu-sep" />
             <MenuItem icon={Download} close={close} hotkey={KEYS.export} onClick={() => uiStore.patch({ exportOpen: true })}>
-              Export for Spine 4.3…
+              Export for Spine…
             </MenuItem>
             <MenuItem icon={FolderOpen} close={close} onClick={() => openSpineImport()}>
               Import Spine or DragonBones data…
@@ -587,7 +587,7 @@ function HelpDialog() {
     <Dialog title="Skeletal Animation Cloud — shortcuts" onClose={() => uiStore.patch({ helpOpen: false })} width={720}>
       <p className="hint-text flush mb">
         Skeletal Animation Cloud is a browser-based 2D skeletal animation editor. Build a rig in <b>Setup</b>, pose and key it in{' '}
-        <b>Animate</b>, then export a Spine 4.3 compatible skeleton + atlas.
+        <b>Animate</b>, then export a Spine-compatible skeleton + atlas (4.3 or 3.8).
       </p>
       <h3 className="section-label">Lessons</h3>
       <div className="hstack wrap mb">

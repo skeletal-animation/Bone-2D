@@ -7,7 +7,7 @@ export const ZH: Record<string, string> = {
   'New project': '新建项目',
   'Open…': '打开…',
   Save: '保存',
-  'Export for Spine 4.3…': '导出为 Spine 4.3…',
+  'Export for Spine…': '导出为 Spine…',
   'Import Spine or DragonBones data…': '导入 Spine 或 DragonBones 数据…',
   'Load demo rig': '载入示例骨架',
   File: '文件',
@@ -76,7 +76,8 @@ export const ZH: Record<string, string> = {
   'Skeletal Animation Cloud is a browser-based 2D skeletal animation editor. Build a rig in':
     'Skeletal Animation Cloud 是一款在浏览器中运行的 2D 骨骼动画编辑器。在',
   ', pose and key it in': '模式中搭建骨架，在',
-  ', then export a Spine 4.3 compatible skeleton + atlas.': '模式中摆姿势并打关键帧，然后导出兼容 Spine 4.3 的骨架和图集。',
+  ', then export a Spine-compatible skeleton + atlas (4.3 or 3.8).':
+    '模式中摆姿势并打关键帧，然后导出兼容 Spine 的骨架和图集（4.3 或 3.8）。',
   'Translate · Rotate · Scale': '移动 · 旋转 · 缩放',
   'Setup ⇄ Animate': '装配 ⇄ 动画',
   'Play / pause': '播放 / 暂停',
@@ -122,7 +123,7 @@ export const ZH: Record<string, string> = {
   'Timeline zoom': '缩放时间轴',
   'Ctrl + wheel': 'Ctrl + 滚轮',
   'Save · Open · Export': '保存 · 打开 · 导出',
-  'Export for Spine 4.3': '导出为 Spine 4.3',
+  'Export for Spine': '导出为 Spine',
   Close: '关闭',
   'Download ZIP': '下载 ZIP',
   Produces: '生成',
@@ -435,8 +436,8 @@ export const ZH: Record<string, string> = {
   'Imported layers: {#} from {}, hidden alternates: {#} ({#} hidden skipped)':
     '已导入图层：{} 个，来自 {}，隐藏变体：{} 个（跳过 {} 个隐藏图层）',
   'Import from Spine or DragonBones': '从 Spine 或 DragonBones 导入',
-  'A Spine .json or .skel, or a DragonBones *_ske.json, with its atlas and images':
-    'Spine .json 或 .skel，或 DragonBones *_ske.json，连同图集和图片',
+  'A Spine .json or .skel (3.8–4.3), or a DragonBones *_ske.json, with its atlas and images':
+    'Spine .json 或 .skel（3.8–4.3），或 DragonBones *_ske.json，连同图集和图片',
   'Import notes': '导入说明',
   'The character is open. These parts of the file did not carry over exactly:': '角色已打开。文件中以下内容未能完全转换：',
   'Got it': '知道了',
@@ -446,8 +447,8 @@ export const ZH: Record<string, string> = {
   'region "{}" could not be cut out of "{}"': '无法从“{2}”中切出区域“{1}”',
   'no *_tex.json atlas or pictures were selected: the attachments have no images yet': '未选择 *_tex.json 图集或图片：附件暂时没有图像',
   'no .atlas file was selected: the attachments have no images yet': '未选择 .atlas 文件：附件暂时没有图像',
-  'Select a skeleton file (Spine .json or .skel, DragonBones *_ske.json) together with its atlas and image files':
-    '请同时选择骨架文件（Spine .json 或 .skel，DragonBones *_ske.json）及其图集和图片文件',
+  'Select a skeleton file (Spine 3.8–4.3 .json or .skel, DragonBones *_ske.json) together with its atlas and image files':
+    '请同时选择骨架文件（Spine 3.8–4.3 .json 或 .skel，DragonBones *_ske.json）及其图集和图片文件',
   'image "{}" is not in the atlas': '图集中没有图片“{}”',
   '{#} picture already in the project kept the pixels they had': '项目中已有的 {} 张图片保留原有像素',
   '{#} pictures already in the project kept the pixels they had': '项目中已有的 {} 张图片保留原有像素',
@@ -546,7 +547,7 @@ export const ZH: Record<string, string> = {
   'Not a Spine skeleton: no bones': '不是 Spine 骨架：没有骨骼',
   'Spine {} file: converted to the 4.3 structure': 'Spine {} 文件：已转换为 4.3 结构',
   'older than 4.3': '早于 4.3',
-  'The file was exported by Spine {}; only 4.3 files import faithfully': '该文件由 Spine {} 导出；只有 4.3 文件能准确导入',
+  'The file was exported by Spine {}; only 3.8 to 4.3 files import faithfully': '该文件由 Spine {} 导出；只有 3.8 到 4.3 文件能准确导入',
   'Spine {} files were exported before 3.8.20; some data may be missing': 'Spine {} 文件在 3.8.20 之前导出；部分数据可能缺失',
   'Spine 3.8.75 exports are known to be faulty in places (fixed in 3.8.76); if an animation looks wrong, export again with Spine 3.8.76 or newer':
     'Spine 3.8.75 的导出在部分内容上有已知缺陷（3.8.76 已修复）；如果动画显示异常，请用 Spine 3.8.76 或更新版本重新导出',
@@ -1969,8 +1970,8 @@ export const ZH: Record<string, string> = {
   'Welcome to Skeletal Animation Cloud': '欢迎使用 Skeletal Animation Cloud',
   'Welcome window': '欢迎窗口',
   'Shown when the editor starts with an empty project': '编辑器以空项目启动时显示',
-  'A 2D skeletal animation editor that runs in the browser and exports Spine 4.3 files. Nothing to install: everything stays on your computer.':
-    '在浏览器中运行、可导出 Spine 4.3 文件的 2D 骨骼动画编辑器。无需安装：所有内容都保存在你的电脑上。',
+  'A 2D skeletal animation editor that runs in the browser: import Spine 3.8–4.3 files, export Spine 4.3 or 3.8 files. Nothing to install: everything stays on your computer.':
+    '在浏览器中运行的 2D 骨骼动画编辑器：可导入 Spine 3.8–4.3 文件，导出 Spine 4.3 或 3.8 文件。无需安装：所有内容都保存在你的电脑上。',
   'Try the demo rig': '试用示例骨架',
   'A cartoon adventurer with a walk cycle': '带有走路循环动画的卡通冒险小人',
   'An empty skeleton: drop PNGs, draw bones': '空骨架：拖入 PNG，绘制骨骼',

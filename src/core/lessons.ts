@@ -550,8 +550,8 @@ export const EXPORT_LESSON: Lesson = {
   id: 'export',
   title: { en: 'Out to the game', zh: '导出到游戏' },
   intro: {
-    en: 'The last step of the work: take the animation out as files that a game engine loads. Spine 4.3 data works in Unity, Godot, Pixi, Phaser and others.',
-    zh: '工作的最后一步：把动画导出为游戏引擎能加载的文件。Spine 4.3 数据可用于 Unity、Godot、Pixi、Phaser 等。',
+    en: 'The last step of the work: take the animation out as files that a game engine loads. Spine 4.3 or 3.8 data works in Unity, Godot, Pixi, Phaser and others.',
+    zh: '工作的最后一步：把动画导出为游戏引擎能加载的文件。Spine 4.3 或 3.8 数据可用于 Unity、Godot、Pixi、Phaser 等。',
   },
   outro: {
     en: 'That is the whole way: a picture, a bone, a mesh, a motion, a look, a signal and a file for the game. Draw your own character now.',
