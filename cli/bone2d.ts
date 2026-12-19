@@ -22,8 +22,10 @@ import { findAliases, makeRegion, scaledSize, usedImages } from '@/core/export/a
 import { scaleSpineJson } from '@/core/export/scale';
 import { jsonToBinary } from '@/core/export/spineBinary';
 import { json38ToBinary } from '@/core/export/spineBinary38';
+import { json42ToBinary } from '@/core/export/spineBinary42';
 import { SPINE_VERSION, exportSpineJson } from '@/core/export/spineJson';
 import { SPINE38_VERSION, spine43To38 } from '@/core/export/spine38';
+import { SPINE42_VERSION, spine43To42 } from '@/core/export/spine42';
 import { cleanUpAnimation, withCleanAnimations } from '@/core/cleanup';
 import { parseAtlas } from '@/core/import/atlas';
 import { skeletonBinaryToJson } from '@/core/import/spineBinary';
@@ -46,9 +48,9 @@ export interface Io {
 
 const HELP = `Skeletal Animation Cloud command line
 
-  export <project> [outDir]   write Spine skeleton data (${SPINE_VERSION} by default, or 3.8 with --version) and the pictures of a project
+  export <project> [outDir]   write Spine skeleton data (${SPINE_VERSION} by default, or 4.2 / 3.8 with --version) and the pictures of a project
       --format json|binary    skeleton file format (default json)
-      --version 4.3|3.8       Spine format of the data (default 4.3)
+      --version 4.3|4.2|3.8   Spine format of the data (default 4.3)
       --scale <n>             scale the skeleton data (the pictures stay as they are)
       --pretty                indented JSON
       --no-nonessential       leave out names, colours and other editor-only data
@@ -141,8 +143,8 @@ function exportCommand(p: Parsed, io: Io): number {
     return 2;
   }
   const version = String(p.flags.get('version') ?? '4.3');
-  if (version !== '4.3' && version !== '3.8') {
-    io.err('export: --version is 4.3 or 3.8\n');
+  if (version !== '4.3' && version !== '4.2' && version !== '3.8') {
+    io.err('export: --version is 4.3, 4.2 or 3.8\n');
     return 2;
   }
   const scale = p.flags.has('scale') ? Number(p.flags.get('scale')) : 1;
@@ -181,8 +183,8 @@ function exportCommand(p: Parsed, io: Io): number {
       scale,
     );
     let json = raw43;
-    if (version === '3.8') {
-      const converted = spine43To38(raw43);
+    if (version === '3.8' || version === '4.2') {
+      const converted = version === '3.8' ? spine43To38(raw43) : spine43To42(raw43);
       json = converted.json;
       for (const w of converted.warnings) io.err(`warning: ${w}\n`);
     }
@@ -191,11 +193,13 @@ function exportCommand(p: Parsed, io: Io): number {
       format === 'binary'
         ? version === '3.8'
           ? json38ToBinary(json)
-          : jsonToBinary(json)
+          : version === '4.2'
+            ? json42ToBinary(json)
+            : jsonToBinary(json)
         : Buffer.from(JSON.stringify(json, null, p.flags.has('pretty') ? 2 : 0));
     writeFileSync(join(outDir, skeletonFile), bytes);
     io.out(
-      `${skeletonFile}  ${bytes.length} bytes  (Spine ${version === '3.8' ? SPINE38_VERSION : SPINE_VERSION}${format === 'binary' ? ', binary' : ''}${scale !== 1 ? `, scale ${scale}` : ''})\n`,
+      `${skeletonFile}  ${bytes.length} bytes  (Spine ${version === '3.8' ? SPINE38_VERSION : version === '4.2' ? SPINE42_VERSION : SPINE_VERSION}${format === 'binary' ? ', binary' : ''}${scale !== 1 ? `, scale ${scale}` : ''})\n`,
     );
     const mixText = p.flags.has('no-mixes')
       ? null
@@ -246,7 +250,7 @@ function atlasStep(
   scale: number,
   outDir: string,
   io: Io,
-  version: '4.3' | '3.8' = '4.3',
+  version: '4.3' | '4.2' | '3.8' = '4.3',
 ): number {
   const number = (name: string, fallback: number, min: number): number | null => {
     if (!p.flags.has(name)) return fallback;

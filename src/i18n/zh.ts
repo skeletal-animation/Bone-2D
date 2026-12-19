@@ -76,8 +76,8 @@ export const ZH: Record<string, string> = {
   'Skeletal Animation Cloud is a browser-based 2D skeletal animation editor. Build a rig in':
     'Skeletal Animation Cloud 是一款在浏览器中运行的 2D 骨骼动画编辑器。在',
   ', pose and key it in': '模式中搭建骨架，在',
-  ', then export a Spine-compatible skeleton + atlas (4.3 or 3.8).':
-    '模式中摆姿势并打关键帧，然后导出兼容 Spine 的骨架和图集（4.3 或 3.8）。',
+  ', then export a Spine-compatible skeleton + atlas (4.3, 4.2 or 3.8).':
+    '模式中摆姿势并打关键帧，然后导出兼容 Spine 的骨架和图集（4.3、4.2 或 3.8）。',
   'Translate · Rotate · Scale': '移动 · 旋转 · 缩放',
   'Setup ⇄ Animate': '装配 ⇄ 动画',
   'Play / pause': '播放 / 暂停',
@@ -1970,8 +1970,8 @@ export const ZH: Record<string, string> = {
   'Welcome to Skeletal Animation Cloud': '欢迎使用 Skeletal Animation Cloud',
   'Welcome window': '欢迎窗口',
   'Shown when the editor starts with an empty project': '编辑器以空项目启动时显示',
-  'A 2D skeletal animation editor that runs in the browser: import Spine 3.8–4.3 files, export Spine 4.3 or 3.8 files. Nothing to install: everything stays on your computer.':
-    '在浏览器中运行的 2D 骨骼动画编辑器：可导入 Spine 3.8–4.3 文件，导出 Spine 4.3 或 3.8 文件。无需安装：所有内容都保存在你的电脑上。',
+  'A 2D skeletal animation editor that runs in the browser: import Spine 3.8–4.3 files, export Spine 4.3, 4.2 or 3.8 files. Nothing to install: everything stays on your computer.':
+    '在浏览器中运行的 2D 骨骼动画编辑器：可导入 Spine 3.8–4.3 文件，导出 Spine 4.3、4.2 或 3.8 文件。无需安装：所有内容都保存在你的电脑上。',
   'Try the demo rig': '试用示例骨架',
   'A cartoon adventurer with a walk cycle': '带有走路循环动画的卡通冒险小人',
   'An empty skeleton: drop PNGs, draw bones': '空骨架：拖入 PNG，绘制骨骼',
@@ -2443,7 +2443,7 @@ export const ZH: Record<string, string> = {
     '，可在官方 Spine 3.8 运行库中加载（spine-ts、Unity、Godot、Pixi、Phaser…）。物理、滑块、序列帧、绘制顺序文件夹和继承时间轴不属于 Spine 3.8，会在导出时省略并给出提示。',
   'Spine 3.8 data': 'Spine 3.8 数据',
   'Skeleton data (JSON or binary), texture atlas and pictures': '骨架数据（JSON 或二进制）、图集和图片',
-  'export: --version is 4.3 or 3.8': 'export：--version 只能是 4.3 或 3.8',
+  'export: --version is 4.3, 4.2 or 3.8': 'export：--version 只能是 4.3、4.2 或 3.8',
   'The data is Spine 3.8: load it with the 3.8 runtimes. Physics, sliders, sequences, draw order folders and inherit timelines are not part of the 3.8 format and are left out of the export.':
     '数据为 Spine 3.8 格式：请用 3.8 运行库加载。物理、滑块、序列帧、绘制顺序文件夹和继承时间轴不属于 3.8 格式，已从导出中省略。',
   'animation "{}": the curves of "{}" differ; one shared curve was written': '动画“{1}”：{2} 的曲线不同；已写入一条共享曲线',
@@ -2476,4 +2476,29 @@ export const ZH: Record<string, string> = {
     '路径约束“{}”在 X、Y 上的混合值不同；Spine 3.8 只有一个平移混合值（将使用平均值）',
   'physics constraint "{}" is not supported in Spine 3.8 and was skipped': 'Spine 3.8 不支持物理约束“{}”，已跳过',
   'slider constraint "{}" is not supported in Spine 3.8 and was skipped': 'Spine 3.8 不支持滑块约束“{}”，已跳过',
+
+  'The data is Spine 4.2: load it with the 4.2 runtimes. Sliders, draw order folders, inverse clipping and transform constraint mappings are not part of the 4.2 format and are left out or approximated in the export.':
+    '数据为 Spine 4.2 格式：请用 4.2 运行库加载。滑块、绘制顺序文件夹、反向剪裁和变换约束映射不属于 4.2 格式，会在导出时省略或近似处理。',
+  'Spine 4.2 (older 4.x engines)': 'Spine 4.2（较旧的 4.x 引擎）',
+  'Spine 4.2 data': 'Spine 4.2 数据',
+  'that load in the official Spine 4.2 runtimes (spine-ts, Unity, Godot, Cocos, Pixi, Phaser…). Sliders, draw order folders, inverse clipping and transform constraint mappings are not part of Spine 4.2 and are left out or approximated with a note.':
+    '，可在官方 Spine 4.2 运行库中加载（spine-ts、Unity、Godot、Cocos、Pixi、Phaser…）。滑块、绘制顺序文件夹、反向剪裁和变换约束映射不属于 Spine 4.2，会在导出时省略或近似处理并给出提示。',
+  'IK constraint "{}": preserve volume is not supported in Spine 4.2 and only the X axis is scaled':
+    'IK 约束“{}”：Spine 4.2 不支持保持体积，仅缩放 X 轴',
+  'transform constraint "{}" has different local source and target settings; Spine 4.2 has one local setting':
+    '变换约束“{}”的局部源和局部目标设置不同；Spine 4.2 只有一个局部设置',
+  'transform constraint "{}" clamps its values; Spine 4.2 cannot clamp and the clamp was dropped':
+    '变换约束“{}”会限制取值；Spine 4.2 无法限制，该限制已移除',
+  'transform constraint "{}" maps properties in a way Spine 4.2 cannot express; only matching offsets and mixes were kept':
+    '变换约束“{}”的属性映射无法用 Spine 4.2 表达；仅保留对应的偏移和混合值',
+  'physics constraint "{}": scale Y mode is not supported in Spine 4.2 and was dropped':
+    '物理约束“{}”：Spine 4.2 不支持 Y 轴缩放模式，已移除',
+  'slider constraint "{}" is not supported in Spine 4.2 and was skipped': 'Spine 4.2 不支持滑块约束“{}”，已跳过',
+  'skin "{}": slider constraints are not supported in Spine 4.2 and were skipped': '皮肤“{}”：Spine 4.2 不支持滑块约束，已跳过',
+  'linked mesh "{}" was written as a mesh copy: Spine 4.2 cannot link a mesh in another slot':
+    '链接网格“{}”已写为独立网格副本：Spine 4.2 无法链接其他插槽中的网格',
+  'clipping "{}": convex and inverse are not supported in Spine 4.2 and were dropped':
+    '剪裁“{}”：Spine 4.2 不支持凸多边形和反向剪裁，已移除',
+  'animation "{}": slider timelines are not supported in Spine 4.2 and were skipped': '动画“{1}”：Spine 4.2 不支持滑块时间轴，已跳过',
+  'animation "{}": draw order folders are not supported in Spine 4.2 and were skipped': '动画“{1}”：Spine 4.2 不支持绘制顺序文件夹，已跳过',
 };

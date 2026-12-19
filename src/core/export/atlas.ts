@@ -268,7 +268,7 @@ export type AtlasFilter = 'Linear' | 'Nearest';
 export function writeAtlas(
   pages: AtlasPage[],
   pageFile: (index: number) => string,
-  opts: { pma?: boolean; filter?: AtlasFilter; version?: '4.3' | '3.8' } = {},
+  opts: { pma?: boolean; filter?: AtlasFilter; version?: '4.3' | '4.2' | '3.8' } = {},
 ): string {
   const lines: string[] = [];
   const filter = opts.filter ?? 'Linear';

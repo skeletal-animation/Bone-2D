@@ -253,12 +253,12 @@ export function ExportDialog() {
         options={[
           {
             value: 'data',
-            label: spineVersion === '3.8' ? 'Spine 3.8 data' : 'Spine 4.3 data',
+            label: spineVersion === '3.8' ? 'Spine 3.8 data' : spineVersion === '4.2' ? 'Spine 4.2 data' : 'Spine 4.3 data',
             tone: 'plain',
             title:
-              spineVersion === '3.8'
-                ? 'Skeleton data (JSON or binary), texture atlas and pictures'
-                : 'Skeleton data (JSON or binary), texture atlas and a preview page',
+              spineVersion === '4.3'
+                ? 'Skeleton data (JSON or binary), texture atlas and a preview page'
+                : 'Skeleton data (JSON or binary), texture atlas and pictures',
           },
           { value: 'animation', label: 'Animation (GIF / PNG / video)', tone: 'plain', title: 'Render an animation to pictures' },
         ]}
@@ -272,6 +272,12 @@ export function ExportDialog() {
               Produces <b>{format === 'binary' ? '.skel' : '.json'} + .atlas + .png</b> that load in the official Spine 3.8 runtimes
               (spine-ts, Unity, Godot, Pixi, Phaser…). Physics, sliders, sequences, draw order folders and inherit timelines are not part of
               Spine 3.8 and are left out with a note.
+            </p>
+          ) : spineVersion === '4.2' ? (
+            <p className="hint-text flush">
+              Produces <b>{format === 'binary' ? '.skel' : '.json'} + .atlas + .png</b> that load in the official Spine 4.2 runtimes
+              (spine-ts, Unity, Godot, Cocos, Pixi, Phaser…). Sliders, draw order folders, inverse clipping and transform constraint
+              mappings are not part of Spine 4.2 and are left out or approximated with a note.
             </p>
           ) : (
             <p className="hint-text flush">
@@ -302,6 +308,7 @@ export function ExportDialog() {
               value={spineVersion}
               options={[
                 { value: '4.3', label: 'Spine 4.3 (latest)' },
+                { value: '4.2', label: 'Spine 4.2 (older 4.x engines)' },
                 { value: '3.8', label: 'Spine 3.8 (older engines)' },
               ]}
               onChange={(v) => change({ spineVersion: v })}
@@ -373,7 +380,7 @@ export function ExportDialog() {
               onChange={(v) => change({ mixes: v })}
               title="Write the crossfade times between animations as a JSON file for the game (only when the mix table has any)"
             />
-            {spineVersion !== '3.8' && (
+            {spineVersion === '4.3' && (
               <>
                 <label>Preview page</label>
                 <Toggle

@@ -813,7 +813,7 @@ describe('CLI 3.8 export', () => {
     expect(imported.project.skeleton.animations[0].name).toBe('idle');
     const r2 = io();
     expect(run(['export', path, join(dir, 'o2'), '--version', '2.0'], r2)).toBe(2);
-    expect(r2.e.join('')).toContain('--version is 4.3 or 3.8');
+    expect(r2.e.join('')).toContain('--version is 4.3, 4.2 or 3.8');
     rmSync(dir, { recursive: true, force: true });
   });
 

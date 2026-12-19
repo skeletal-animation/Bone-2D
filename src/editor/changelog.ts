@@ -19,11 +19,13 @@ export const CHANGELOG: Release[] = [
       'Import of Spine 3.8 JSON and binary files, including files exported by Spine 3.8.75: constraints, colours, deform keys and curves are converted to the 4.3 structure. 3.8.75 files carry a note about their known export defects (fixed in 3.8.76).',
       'Spine 4.0, 4.1 and 4.2 binary (.skel) files are imported like their JSON: constraints, skins, every attachment kind, sequences, physics constraints and timelines are converted to the 4.3 structure.',
       'Export for older engines: Spine 3.8 as JSON or binary `.skel`, plus the 3.8 atlas format (Export → Spine version → 3.8, or `--version 3.8` on the command line). Physics, sliders, sequences, draw order folders, inherit timelines and per-channel curves are not part of 3.8; what had to be left out or approximated is listed in the export window and on the command line.',
+      'Export for Spine 4.2 engines (such as Cocos2d-HTML5) as JSON or binary `.skel` (Export → Spine version → 4.2, or `--version 4.2` on the command line): physics constraints, sequences and inherit timelines are kept, while sliders, draw order folders, inverse clipping and transform-constraint mappings that 4.2 cannot express are left out or approximated with a note. A Spine 3.8 project can be imported and exported as 4.2.',
     ],
     zh: [
       '支持导入 Spine 3.8（含 3.8.75）的 JSON 和二进制文件：约束、颜色、网格变形关键帧与曲线都会转换为 4.3 结构；3.8.75 文件会提示其已知导出缺陷（3.8.76 已修复）。',
       '支持导入 Spine 4.0、4.1、4.2 的二进制（.skel）文件，导入效果与对应版本的 JSON 相同：约束、皮肤、各类附件、序列帧、物理约束及时间轴都会转换为 4.3 结构。',
       '支持导出面向较旧引擎的 Spine 3.8 JSON 或二进制 `.skel`，以及 3.8 格式图集（导出 → Spine 版本 → 3.8，或在命令行使用 `--version 3.8`）。物理、滑块、序列帧、绘制顺序文件夹、继承时间轴和逐通道曲线不属于 Spine 3.8；被省略或近似的部分会在导出窗口和命令行中列出。',
+      '支持导出面向 Spine 4.2 引擎（如 Cocos2d-HTML5）的 JSON 或二进制 `.skel`（导出 → Spine 版本 → 4.2，或在命令行使用 `--version 4.2`）：保留物理约束、序列帧和继承时间轴；滑块、绘制顺序文件夹、反向剪裁和 4.2 无法表达的变换约束映射会省略或近似处理并给出提示。Spine 3.8 项目也可以导入后直接导出为 4.2。',
     ],
   },
   {

@@ -587,7 +587,7 @@ function HelpDialog() {
     <Dialog title="Skeletal Animation Cloud — shortcuts" onClose={() => uiStore.patch({ helpOpen: false })} width={720}>
       <p className="hint-text flush mb">
         Skeletal Animation Cloud is a browser-based 2D skeletal animation editor. Build a rig in <b>Setup</b>, pose and key it in{' '}
-        <b>Animate</b>, then export a Spine-compatible skeleton + atlas (4.3 or 3.8).
+        <b>Animate</b>, then export a Spine-compatible skeleton + atlas (4.3, 4.2 or 3.8).
       </p>
       <h3 className="section-label">Lessons</h3>
       <div className="hstack wrap mb">

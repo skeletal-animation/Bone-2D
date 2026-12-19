@@ -20,7 +20,12 @@ export const WECHAT_PRESET: Partial<ExportSettings> = {
 const GUIDE_FILE = 'README.wechat.md';
 
 /** The Chinese setup guide that goes into the export ZIP. `intro` is an optional first paragraph (used for multi-skeleton exports). */
-export function wechatGuide(base: string, intro = '', spineVersion: '4.3' | '3.8' = '4.3', format: 'json' | 'binary' = 'json'): string {
+export function wechatGuide(
+  base: string,
+  intro = '',
+  spineVersion: '4.3' | '4.2' | '3.8' = '4.3',
+  format: 'json' | 'binary' = 'json',
+): string {
   const dataFile = `${base}.${format === 'binary' ? 'skel' : 'json'}`;
   const loadData =
     format === 'binary'
@@ -76,7 +81,7 @@ export function wechatGuideEntry(
   base: string,
   taken: Iterable<string> = [],
   intro = '',
-  spineVersion: '4.3' | '3.8' = '4.3',
+  spineVersion: '4.3' | '4.2' | '3.8' = '4.3',
   format: 'json' | 'binary' = 'json',
 ): ZipEntry {
   const used = new Set(Array.from(taken, (n) => n.toLowerCase()));
@@ -90,7 +95,7 @@ export function withWechatGuide(
   entries: ZipEntry[],
   base: string,
   intro = '',
-  spineVersion: '4.3' | '3.8' = '4.3',
+  spineVersion: '4.3' | '4.2' | '3.8' = '4.3',
   format: 'json' | 'binary' = 'json',
 ): ZipEntry[] {
   return [
