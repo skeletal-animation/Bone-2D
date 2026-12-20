@@ -86,6 +86,7 @@ export function buildCommands(): Command[] {
     { id: 'file.unpack', group: 'File', title: 'Unpack an atlas into pictures…', run: () => openAtlasUnpack() },
     { id: 'edit.autorig', group: 'Edit', title: 'Auto-rig the layers…', run: () => openAutoRig() },
     { id: 'file.demo', group: 'File', title: 'Load demo rig', run: () => void loadSample() },
+    { id: 'file.demoPack', group: 'File', title: 'Load cartoon character pack', run: () => void loadSample('stick-walk') },
     { id: 'file.welcome', group: 'File', title: 'Welcome screen', run: open('welcomeOpen') },
     { id: 'edit.selback', group: 'Edit', title: 'Previous selection', run: () => void selectionBack() },
     { id: 'edit.selforward', group: 'Edit', title: 'Next selection', run: () => void selectionForward() },

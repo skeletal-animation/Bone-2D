@@ -1,5 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Bell, BookOpen, FilePlus2, FileText, FolderOpen, GraduationCap, Keyboard, MessageSquareText, Sparkles, X } from 'lucide-react';
+import {
+  Bell,
+  BookOpen,
+  FilePlus2,
+  FileText,
+  FolderOpen,
+  GraduationCap,
+  Keyboard,
+  MessageSquareText,
+  PersonStanding,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { loadSample } from '@/store/sample';
 import { offerLesson, openLesson } from '@/store/learn';
 import { newProject, openProjectFile, openRecentProject } from '@/store/project';
@@ -74,6 +86,15 @@ export function WelcomeDialog() {
           title="Import from Spine or DragonBones"
           text="A Spine .json or .skel (3.8–4.3), or a DragonBones *_ske.json, with its atlas and images"
           onClick={go(openSpineImport)}
+        />
+        <Choice
+          icon={PersonStanding}
+          title="Try the cartoon character pack"
+          text="A cartoon character with walk, run, jump and idle animations"
+          onClick={go(async () => {
+            await loadSample('stick-walk');
+            offerLesson('adventurer');
+          })}
         />
       </div>
       {recent.length > 0 && (

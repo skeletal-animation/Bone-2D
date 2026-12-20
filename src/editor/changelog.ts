@@ -13,6 +13,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.8.1',
+    date: '2026-12-21',
+    en: [
+      'A second built-in demo rig, the cartoon character pack: a cartoon character with walk, run, jump and idle animations. Load it from the Welcome window, the File menu or a link (?demo=stick-walk).',
+    ],
+    zh: [
+      '新增第二个内置示例骨架——卡通小人动作包：带有走路、奔跑、跳跃和待机动画的卡通小人。可在欢迎窗口、文件菜单或通过链接（?demo=stick-walk）载入。',
+    ],
+  },
+  {
     version: '1.8',
     date: '2026-12-18',
     en: [

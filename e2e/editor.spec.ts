@@ -225,6 +225,27 @@ test('a link with ?demo=walk opens the adventurer playing the walk, without the 
     .toBe('animate:walk:true');
 });
 
+test('a link with ?demo=stick-walk opens the cartoon character pack playing its walk, without the welcome window', async ({ page }) => {
+  await page.addInitScript(() => localStorage.clear());
+  await page.goto('/?demo=stick-walk');
+  await expect(page.locator('.overlay .choice.primary')).toHaveCount(0);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        async (urls) => {
+          const { uiStore } = (await import(urls[0])) as UiModule;
+          const { docStore } = (await import(urls[1])) as DocModule;
+          const ui = uiStore.get();
+          const doc = docStore.get();
+          const anim = doc.skeleton.animations.find((a) => a.id === ui.animationId);
+          return `${doc.name}:${ui.mode}:${anim?.name}:${ui.playing}`;
+        },
+        [UI, DOC],
+      ),
+    )
+    .toBe('Cartoon Character Motion Pack:animate:walk:true');
+});
+
 type ViewActions = typeof import('../src/store/viewActions');
 const VIEWS = '/src/store/viewActions.ts';
 

@@ -28,6 +28,7 @@ import {
   Link2,
   Map as MapIcon,
   Maximize,
+  PersonStanding,
   Play,
   Redo2,
   Route,
@@ -178,6 +179,9 @@ function TopBar() {
             <div className="menu-sep" />
             <MenuItem icon={Sparkles} close={close} onClick={() => loadSample()}>
               Load demo rig
+            </MenuItem>
+            <MenuItem icon={PersonStanding} close={close} onClick={() => loadSample('stick-walk')}>
+              Load cartoon character pack
             </MenuItem>
             <MenuItem icon={Home} close={close} onClick={() => uiStore.patch({ welcomeOpen: true })}>
               Welcome screen

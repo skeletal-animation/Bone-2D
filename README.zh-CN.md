@@ -10,8 +10,8 @@
 开源（MIT）的 Spine 替代工具。它写出 **Spine 4.3**、**Spine 4.2** 与 **Spine 3.8** 格式（`.json` 或二进制 `.skel`、`.atlas`、`.png`），结果经过官方 `spine-core` 运行库的校验。
 
 **[打开编辑器 →](https://editor.skeletal.cloud/)** 卡通冒险小人示例一键即可载入。
-直达链接：[`?demo`](https://editor.skeletal.cloud/?demo) 打开示例，[`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) 打开并播放走路循环动画。界面支持英语、俄语和简体中文：浏览器语言为中文时自动使用中文，也可以在顶部栏切换。
-第一次打开示例时，两分钟的互动课程（“让冒险小人动起来”）会带你走一遍主要流程；在“帮助”中可以再次打开，“学习”菜单里共有七课（绑定、网格、IK、曲线、皮肤与事件、导出）。
+直达链接：[`?demo`](https://editor.skeletal.cloud/?demo) 打开示例，[`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) 打开并播放走路循环动画，[`?demo=stick-walk`](https://editor.skeletal.cloud/?demo=stick-walk) 打开卡通小人动作包并播放走路动画（动画列表中还有奔跑、跳跃和待机）。界面支持英语、俄语和简体中文：浏览器语言为中文时自动使用中文，也可以在顶部栏切换。
+第一次打开示例时，两分钟的互动课程（“让角色动起来”）会带你走一遍主要流程；在“帮助”中可以再次打开，“学习”菜单里共有七课（绑定、网格、IK、曲线、皮肤与事件、导出）。
 
 ## 功能
 

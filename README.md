@@ -10,8 +10,8 @@
 An open-source (MIT) Spine alternative. It writes the **Spine 4.3**, **Spine 4.2** and **Spine 3.8** formats (`.json` or binary `.skel`, `.atlas`, `.png`); the results are checked against the official `spine-core` runtimes.
 
 **[Open the editor →](https://editor.skeletal.cloud/)** The cartoon adventurer demo is one click away.
-Direct links: [`?demo`](https://editor.skeletal.cloud/?demo) opens the demo, [`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) opens it playing its walk cycle. The interface is in English and Simplified Chinese.
-The first time you open the demo, a two-minute interactive lesson ("Bring the adventurer to life") leads you through the main loop; Help brings it back, and the Learn menu holds seven lessons in all (rigging, meshes, IK, curves, skins and events, export).
+Direct links: [`?demo`](https://editor.skeletal.cloud/?demo) opens the demo, [`?demo=walk`](https://editor.skeletal.cloud/?demo=walk) opens it playing its walk cycle, and [`?demo=stick-walk`](https://editor.skeletal.cloud/?demo=stick-walk) opens the cartoon character pack playing its walk (run, jump and idle are in the animation list). The interface is in English and Simplified Chinese.
+The first time you open a demo, a two-minute interactive lesson ("Bring the character to life") leads you through the main loop; Help brings it back, and the Learn menu holds seven lessons in all (rigging, meshes, IK, curves, skins and events, export).
 
 ## Features
 
