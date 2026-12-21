@@ -20,6 +20,7 @@ import { setAxesSplit } from '@/store/axisActions';
 import { openAutoRig } from '@/store/autoRigDialog';
 import { selectionBack, selectionForward } from '@/store/selHistory';
 import { hideUnkeyedBones, mirrorCurrentCycle } from '@/store/animToolActions';
+import { createEvent, keyEvent } from '@/store/eventActions';
 import { addMarkerAtPlayhead, goToMarker, splitAtMarkersAction } from '@/store/markerActions';
 import { decodeKey } from '@/core/keyrefs';
 import { docStore } from '@/store/doc';
@@ -57,6 +58,8 @@ export interface Command {
   /** Where it lives in the interface; shown dimmed next to the title. */
   group: string;
   keys?: string;
+  /** Words that find the command although its title does not say them (what other engines call it). Not shown. */
+  keywords?: string;
   run: () => void;
 }
 
@@ -141,6 +144,7 @@ export function buildCommands(): Command[] {
       run: () => void pasteKeys(uiStore.get().time, true),
     },
     { id: 'anim.keyconstrained', group: 'Animation', title: 'Key the pose after the constraints', run: () => keyConstrainedBones() },
+    { id: 'anim.event.new', group: 'Animation', title: 'New event', keywords: 'frame event signal', run: () => void createEvent() },
     { id: 'anim.marker.add', group: 'Animation', title: 'Add a marker at the playhead', run: () => void addMarkerAtPlayhead() },
     { id: 'anim.marker.next', group: 'Animation', title: 'Go to the next marker', run: () => goToMarker(1) },
     { id: 'anim.marker.prev', group: 'Animation', title: 'Go to the previous marker', run: () => goToMarker(-1) },
@@ -274,6 +278,14 @@ export function buildCommands(): Command[] {
   list.push({ id: 'edit.saveset', group: 'Edit', title: 'Keep the selected bones as a selection set', run: () => void saveSelectionSet() });
   for (const s of doc.selectionSets ?? [])
     list.push({ id: `set.${s.id}`, group: 'Selection sets', title: `Select set: ${s.name}`, run: () => selectSet(s.id) });
+  for (const ev of doc.events)
+    list.push({
+      id: `event.${ev.id}`,
+      group: 'Animation',
+      title: `Fire the event: ${ev.name}`,
+      keywords: 'frame event signal key',
+      run: () => keyEvent(ev.id),
+    });
   for (const a of doc.animations)
     list.push({ id: `anim.${a.id}`, group: 'Animations', title: a.name, run: () => (selectAnimation(a.id), setMode('animate')) });
   return list;
@@ -286,7 +298,7 @@ export function filterCommands(all: Command[], query: string, translate: (s: str
   const scored: { c: Command; score: number }[] = [];
   for (const c of all) {
     const title = translate(c.title).toLowerCase();
-    const hay = `${title} ${translate(c.group).toLowerCase()} ${c.title.toLowerCase()}`;
+    const hay = `${title} ${translate(c.group).toLowerCase()} ${c.title.toLowerCase()} ${c.keywords ?? ''}`;
     if (!words.every((w) => hay.includes(w))) continue;
     scored.push({ c, score: (title.startsWith(words[0]) ? 0 : 100) + title.length });
   }
