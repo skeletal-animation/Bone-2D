@@ -16,13 +16,10 @@ import type { ExportResult } from './exportSpine';
 import { Button, Dialog, SelectField, Toggle } from './ui/controls';
 import { Segmented } from './ui/Segmented';
 import { ExportAnimation } from './ExportAnimation';
-import { isCloudMode } from './cloud';
 
 export function ExportDialog() {
   const project = useProject();
   const lang = useLang();
-  // The cloud product must not offer the preview page that loads the official Spine web player.
-  const cloudMode = isCloudMode();
   const [which, setWhich] = useState<string>('edited'); // 'edited', 'all', or the index of a skeleton
   const skeletons = skeletonList(project);
   const many = skeletonCount(project) > 1;
@@ -39,7 +36,6 @@ export function ExportDialog() {
     pretty,
     nonessential,
     pot,
-    includePreview,
     trim,
     rotate,
     filter,
@@ -54,7 +50,6 @@ export function ExportDialog() {
     editorSkins,
   } = settings;
   const change = (patch: Partial<ExportSettings>) => setSettings((s) => ({ ...s, ...patch }));
-  const previewEnabled = !cloudMode && includePreview;
   const [excluded, setExcluded] = useState<string[]>([]);
   const [wechat, setWechat] = useState(false);
   const wechatEnabled = lang === 'zh' && wechat;
@@ -80,7 +75,6 @@ export function ExportDialog() {
       pretty,
       nonessential,
       pot,
-      includePreview: previewEnabled,
       trim,
       rotate,
       filter,
@@ -112,7 +106,6 @@ export function ExportDialog() {
     pretty,
     nonessential,
     pot,
-    previewEnabled,
     trim,
     rotate,
     filter,
@@ -261,7 +254,7 @@ export function ExportDialog() {
             tone: 'plain',
             title:
               spineVersion === '4.3'
-                ? 'Skeleton data (JSON or binary), texture atlas and a preview page'
+                ? 'Skeleton data (JSON or binary) and texture atlas'
                 : 'Skeleton data (JSON or binary), texture atlas and pictures',
           },
           { value: 'animation', label: 'Animation (GIF / PNG / video)', tone: 'plain', title: 'Render an animation to pictures' },
@@ -384,16 +377,6 @@ export function ExportDialog() {
               onChange={(v) => change({ mixes: v })}
               title="Write the crossfade times between animations as a JSON file for the game (only when the mix table has any)"
             />
-            {spineVersion === '4.3' && !cloudMode && (
-              <>
-                <label>Preview page</label>
-                <Toggle
-                  on={includePreview}
-                  onChange={(v) => change({ includePreview: v })}
-                  title="A page that plays the export with the official Spine player"
-                />
-              </>
-            )}
             {lang === 'zh' && (
               <>
                 <label>WeChat mini game</label>

@@ -152,7 +152,7 @@ export const ZH: Record<string, string> = {
   'Skeleton file': '骨架文件',
   'JSON (.json)': 'JSON（.json）',
   'Binary (.skel), smaller': '二进制（.skel），体积更小',
-  'Skeleton data (JSON or binary), texture atlas and a preview page': '骨架数据（JSON 或二进制）、纹理图集和一个预览页面',
+  'Skeleton data (JSON or binary) and texture atlas': '骨架数据（JSON 或二进制）和纹理图集',
   'Select a Spine skeleton (.json or .skel) — optionally together with its .atlas and image files':
     '选择 Spine 骨架（.json 或 .skel），可同时选择它的 .atlas 和图片文件',
   'Packing atlas…': '正在打包图集…',
@@ -1941,7 +1941,6 @@ export const ZH: Record<string, string> = {
   'Nothing to clean up: every key does something': '无需清理：每个关键帧都有作用',
   'Spine 4.3 data': 'Spine 4.3 数据',
   'Animation (GIF / PNG / video)': '动画（GIF / PNG / 视频）',
-  'Skeleton JSON, texture atlas and a preview page': '骨架 JSON、纹理图集和预览页面',
   'Render an animation to pictures': '将动画渲染为图片',
   'One animated picture that plays anywhere. 256 colors, transparency is on or off.': '一张到处都能播放的动图。256 色，透明度只有开或关。',
   'A video, recorded in real time by the browser (it takes as long as the animation). It has no transparency.':
@@ -1963,7 +1962,6 @@ export const ZH: Record<string, string> = {
   'Animation exported': '动画已导出',
   'Power-of-two pages': '2 的幂页面',
   'Atlas page sizes are powers of two': '图集页尺寸为 2 的幂',
-  'Preview page': '预览页面',
   'WeChat mini game': '微信小游戏',
   'Recommended atlas settings for WeChat mini games (2048 px page, power of two, aliasing, padding 2) and a Chinese README.wechat.md with the platform limits and the setup guide':
     '针对微信小游戏推荐的图集设置（2048 px 页面、2 的幂、相同图片合并、内边距 2），并附带中文 README.wechat.md：平台限制与接入指南',

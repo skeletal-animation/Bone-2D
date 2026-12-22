@@ -11,7 +11,6 @@ export interface ExportSettings {
   pretty: boolean;
   nonessential: boolean;
   pot: boolean;
-  includePreview: boolean;
   /** Cut the empty border off the pictures. */
   trim: boolean;
   /** Turn pictures a quarter turn on the pages when it saves room. */
@@ -50,7 +49,6 @@ export const DEFAULT_EXPORT_SETTINGS: ExportSettings = {
   pretty: false,
   nonessential: true,
   pot: true,
-  includePreview: true,
   trim: false,
   rotate: false,
   filter: 'Linear',
@@ -82,7 +80,6 @@ export function readExportSettings(raw: unknown): ExportSettings {
     pretty: flag(o.pretty, d.pretty),
     nonessential: flag(o.nonessential, d.nonessential),
     pot: flag(o.pot, d.pot),
-    includePreview: flag(o.includePreview, d.includePreview),
     trim: flag(o.trim, d.trim),
     rotate: flag(o.rotate, d.rotate),
     filter: oneOf(o.filter, ['Linear', 'Nearest'] as const, d.filter),

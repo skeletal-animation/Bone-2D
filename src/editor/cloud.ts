@@ -31,11 +31,6 @@ interface CloudMessage {
   comments?: unknown;
 }
 
-/** True when the editor was opened for the cloud shell (`?cloud=1`), embedded or not. */
-export function isCloudMode(search: string = typeof window === 'undefined' ? '' : window.location.search): boolean {
-  return new URLSearchParams(search).has('cloud');
-}
-
 /** Registers the cloud protocol. Does nothing unless the page is embedded and asked for it. */
 export function initCloud(search: string) {
   const params = new URLSearchParams(search);
