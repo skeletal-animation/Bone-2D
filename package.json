@@ -34,6 +34,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip",
+    "check:spine-runtime": "node scripts/check-no-spine-runtime.mjs",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "e2e": "playwright test"
   },
