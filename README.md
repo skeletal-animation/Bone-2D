@@ -4,7 +4,7 @@
 
 <p align="center"><img src="public/adventurer.gif" alt="The cartoon adventurer demo walking" width="154"></p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/iamgatz/Bone-2D/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/skeletal-animation/editor/actions/workflows/ci.yml/badge.svg)
 
 **A free 2D skeletal animation editor that runs in your browser.** Open a link, rig, animate, export. Nothing to install, and your files never leave your machine.
 An open-source (MIT) Spine alternative. It writes the **Spine 4.3**, **Spine 4.2** and **Spine 3.8** formats (`.json` or binary `.skel`, `.atlas`, `.png`); the results are checked against the official `spine-core` runtimes.

@@ -16,10 +16,10 @@
   "homepage": "https://editor.skeletal.cloud/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iamgatz/Bone-2D.git"
+    "url": "git+https://github.com/skeletal-animation/editor.git"
   },
   "bugs": {
-    "url": "https://github.com/iamgatz/Bone-2D/issues"
+    "url": "https://github.com/skeletal-animation/editor/issues"
   },
   "type": "module",
   "scripts": {

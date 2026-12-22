@@ -1359,5 +1359,5 @@ export const CHANGELOG: Release[] = [
 
 export const LATEST = CHANGELOG[0].version;
 
-export const REPO = 'skeletal-animation/Bone-2D';
+export const REPO = 'skeletal-animation/editor';
 export const SITE = 'https://editor.skeletal.cloud/';

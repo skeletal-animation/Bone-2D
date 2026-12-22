@@ -4,7 +4,7 @@
 
 <p align="center"><img src="public/adventurer.gif" alt="卡通冒险小人示例走路动画" width="154"></p>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/iamgatz/Bone-2D/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![CI](https://github.com/skeletal-animation/editor/actions/workflows/ci.yml/badge.svg)
 
 **在浏览器中运行的免费 2D 骨骼动画编辑器。** 打开链接即可绑定骨骼、制作动画、导出。无需安装，你的文件不会离开你的电脑。
 开源（MIT）的 Spine 替代工具。它写出 **Spine 4.3**、**Spine 4.2** 与 **Spine 3.8** 格式（`.json` 或二进制 `.skel`、`.atlas`、`.png`），结果经过官方 `spine-core` 运行库的校验。
