@@ -289,7 +289,7 @@ export async function buildSpineExport(opts: ExportOptions): Promise<ExportResul
   files.push({
     name: 'README.txt',
     data: enc.encode(
-      `Exported from Skeletal Animation Cloud.\n\n${skeletonFile.padEnd(base.length + 5)}  Spine ${version} skeleton data (${binary ? 'binary' : 'JSON'})\n${atlasFiles.length > 1 ? `${atlasFiles.join(', ')}  texture atlases, one for the default skin and one for each other skin (load the default one and the one of the skin you show; ${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})` : `${base}.atlas         texture atlas (${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})`}\n${version === '4.3' ? `${base}-preview.html  open in a browser: plays the animations with the official Spine 4.3 web player (needs internet for the player script)\n` : ''}${opts.nonessential ? 'images/  the pictures one by one: after Import Data in the Spine editor, set the path of the Images node to this folder\n' : ''}${mixText ? `${base}.mixes.json  crossfade times between animations (defaultMix and setMix of AnimationStateData)\n` : ''}\nLoad with the official Spine ${version} runtimes (spine-ts, Unity, Godot, ...).\n`,
+      `Exported from Skeletal Animation Cloud.\n\n${skeletonFile.padEnd(base.length + 5)}  Spine ${version} skeleton data (${binary ? 'binary' : 'JSON'})\n${atlasFiles.length > 1 ? `${atlasFiles.join(', ')}  texture atlases, one for the default skin and one for each other skin (load the default one and the one of the skin you show; ${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})` : `${base}.atlas         texture atlas (${opts.pma ? 'premultiplied alpha, pma:true' : 'straight alpha, pma:false'})`}\n${preview ? `${base}-preview.html  open in a browser: plays the animations with the official Spine 4.3 web player (needs internet for the player script)\n` : ''}${opts.nonessential ? 'images/  the pictures one by one: after Import Data in the Spine editor, set the path of the Images node to this folder\n' : ''}${mixText ? `${base}.mixes.json  crossfade times between animations (defaultMix and setMix of AnimationStateData)\n` : ''}\nLoad with the official Spine ${version} runtimes (spine-ts, Unity, Godot, ...).\n`,
     ),
   });
   if (opts.wechat)
@@ -338,7 +338,7 @@ export async function buildAllSkeletonsExport(opts: ExportOptions): Promise<Expo
   entries.push({
     name: 'README.txt',
     data: new TextEncoder().encode(
-      `Exported from Skeletal Animation Cloud: ${list.length} skeletons, one folder each. Every folder holds Spine ${opts.spineVersion ?? '4.3'} skeleton data, its texture atlas${(opts.spineVersion ?? '4.3') === '4.3' ? ' and a preview page' : ''}.\n`,
+      `Exported from Skeletal Animation Cloud: ${list.length} skeletons, one folder each. Every folder holds Spine ${opts.spineVersion ?? '4.3'} skeleton data, its texture atlas${(opts.spineVersion ?? '4.3') === '4.3' && opts.includePreview !== false ? ' and a preview page' : ''}.\n`,
     ),
   });
   if (opts.wechat)
