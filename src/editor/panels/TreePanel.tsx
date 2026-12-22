@@ -527,7 +527,7 @@ export function TreePanel() {
           </>
         )}
 
-        {(doc.events.length > 0 || doc.slots.length > 0) && (!match.active || match.events.size > 0) && (
+        {(!match.active || match.events.size > 0) && (
           <>
             <div className="section-label bar">
               <span className="grow">Events</span>

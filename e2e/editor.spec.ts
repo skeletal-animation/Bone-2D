@@ -408,3 +408,11 @@ test('the Metrics window runs the rig test and a click on a finding selects the 
   }, DOC);
   await expect(metrics.getByText('The rig was edited after this test: run it again.')).toBeVisible();
 });
+
+test('an empty project already has the Events section with its plus button', async ({ page }) => {
+  await page.addInitScript(() => localStorage.clear());
+  await page.goto('/');
+  await page.locator('.overlay .choice').first().waitFor();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'New event' })).toBeVisible();
+});
